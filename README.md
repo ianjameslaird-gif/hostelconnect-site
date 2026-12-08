@@ -2,7 +2,7 @@
 
 Clickable front-end prototype for **Hostel Connect**, a social network for people staying in hostels (chat, photos, ideas and meetups). It is **not** a booking platform.
 
-- Live demo: https://ianjameslaird-gif.github.io/hostelconnect-site/
+- Live site: https://hostelconnect.org/ (also served at https://ianjameslaird-gif.github.io/hostelconnect-site/, which redirects to the custom domain)
 - All people, posts, photos and messages are **fictional demo content**; illustrations are original SVG artwork.
 - Interactions (check-in, ideas, photo preview, chat, DMs, report/block) run client-side and are stored in `localStorage` only. Nothing is sent anywhere.
 - Singapore hostels are listed by name and area only from public information; they are not partners.

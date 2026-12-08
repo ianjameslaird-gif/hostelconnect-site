@@ -1,7 +1,7 @@
 /* Hostel Connect – DEMO data. Every person, post, photo and message below is fictional. */
 (function(root){
 const HC = {};
-HC.base = 'https://ianjameslaird-gif.github.io/hostelconnect-site/';
+HC.base = 'https://hostelconnect.org/';
 HC.email = 'hello@lightboxasia.com';
 
 /* Singapore hostels: name + area only, from public information. Not affiliated, no ratings, no prices. */

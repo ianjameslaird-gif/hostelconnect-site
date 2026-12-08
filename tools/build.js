@@ -162,7 +162,7 @@ w('guidelines.html',page({title:'Community guidelines, privacy & safety | Hostel
 <h2>Contact</h2><p>Questions or concerns? <a href="mailto:${EMAIL}">${EMAIL}</a></p></div></div>`));
 
 /* ---------- 404 ---------- */
-w('404.html',page({title:'Page not found | Hostel Connect',desc:'Page not found.',file:'404.html',index:false,rp:'/hostelconnect-site/',cur:''},`<div class="wrap center" style="padding:80px 0"><div style="font-size:4rem">🧳</div><h1>Lost your bunk?</h1><p class="muted">That page doesn't exist.</p><a class="btn sun" href="/hostelconnect-site/">Back to home</a></div>`));
+w('404.html',page({title:'Page not found | Hostel Connect',desc:'Page not found.',file:'404.html',index:false,rp:'/',cur:''},`<div class="wrap center" style="padding:80px 0"><div style="font-size:4rem">🧳</div><h1>Lost your bunk?</h1><p class="muted">That page doesn't exist.</p><a class="btn sun" href="/">Back to home</a></div>`));
 
 /* ---------- seo files ---------- */
 const urls=['','explore.html','join.html','guidelines.html'];

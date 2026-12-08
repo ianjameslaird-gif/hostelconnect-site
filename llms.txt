@@ -12,10 +12,10 @@
 - Hostels in Singapore are listed by name and area only from public information; they are not partners.
 
 ## Pages
-- [Home](https://ianjameslaird-gif.github.io/hostelconnect-site/): what Hostel Connect is, how it works, FAQ
-- [Explore Singapore hostels](https://ianjameslaird-gif.github.io/hostelconnect-site/explore.html): hostels by area
-- [Check in (demo sign-up)](https://ianjameslaird-gif.github.io/hostelconnect-site/join.html)
-- [Community guidelines, privacy and safety](https://ianjameslaird-gif.github.io/hostelconnect-site/guidelines.html)
+- [Home](https://hostelconnect.org/): what Hostel Connect is, how it works, FAQ
+- [Explore Singapore hostels](https://hostelconnect.org/explore.html): hostels by area
+- [Check in (demo sign-up)](https://hostelconnect.org/join.html)
+- [Community guidelines, privacy and safety](https://hostelconnect.org/guidelines.html)
 
 ## FAQ
 ### Is Hostel Connect a booking site?

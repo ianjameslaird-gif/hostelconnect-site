@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ianjameslaird-gif.github.io/hostelconnect-site/sitemap.xml
+Sitemap: https://hostelconnect.org/sitemap.xml
