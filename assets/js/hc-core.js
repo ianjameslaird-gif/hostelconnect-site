@@ -231,13 +231,13 @@ const P={};
 P.stories=async function(){
   const sel=$('#sfilter'); sel.innerHTML='<option value="">All hostels</option>'+HC.hostels.map(h=>`<option value="${h.slug}">${esc(h.name)} (${esc(h.area)})</option>`).join('');
   const pre=new URLSearchParams(location.search).get('h'); if(pre&&hostelBySlug(pre)) sel.value=pre;
-  const feed=$('#feed'); const run=()=>listStories(feed,{hostel:sel.value||null,limit:10,empty:'No stories here yet. Be the first to share one!'});
+  const feed=$('#feed'); const run=()=>listStories(feed,{hostel:sel.value||null,limit:10,empty:'<div class="big" aria-hidden="true">✍️</div><h3>No stories yet. Be the first to share your stay.</h3><p class="muted">Rate a hostel, tell your story and add up to 3 photos. Stories appear after a quick check.</p>'+'<div class="row cta-row"><a class="btn sun" href="#story-form">✍️ Share your stay</a>'+(A.profile?'':'<button class="btn ghost" type="button" data-auth="in">Sign in</button><button class="btn" type="button" data-auth="up">Join free</button>')+'</div>'});
   sel.onchange=run; run(); storyForm($('#story-form'),{});
   $('#share').onclick=()=>$('#story-form').scrollIntoView({behavior:'smooth'});
 };
 P.hostelStories=async function(){
   const slug=document.body.dataset.slug; const feed=$('#hc-stories'); if(!feed) return;
-  listStories(feed,{hostel:slug,noHostel:true,limit:10,empty:'No traveller stories for this hostel yet. Stayed here? Be the first to share!'});
+  listStories(feed,{hostel:slug,noHostel:true,anchor:'hc-story-form',limit:10,empty:'<div class="big" aria-hidden="true">✍️</div><h3>No stories yet. Be the first to share your stay.</h3><p class="muted">Stayed here? Rate it, tell your story and add up to 3 photos. Stories appear after a quick check.</p>'+'<div class="row cta-row"><a class="btn sun" href="#hc-story-form">✍️ Share your stay</a>'+(A.profile?'':'<button class="btn ghost" type="button" data-auth="in">Sign in</button><button class="btn" type="button" data-auth="up">Join free</button>')+'</div>'});
   storyForm($('#hc-story-form'),{hostel:slug});
   hostelStats().then(st=>{ const s=st[slug]; const el=$('#story-stats'); if(el&&s) el.innerHTML=`<span class="stars" aria-hidden="true">★</span> <b>${s.avg}</b>/5 from ${s.count} traveller ${s.count===1?'story':'stories'}`; });
 };
@@ -248,7 +248,7 @@ P.member=async function(){
     if(!m){ host.innerHTML='<div class="empty card">We could not find that member.</div>'; return; }
     document.title=`${m.display_name} (@${m.username}) | Hostel Connect`;
     host.innerHTML=`<div class="card mprof"><div class="row" style="gap:16px;align-items:center">${avatarHtml(m,80)}<div><h1 style="font-size:2rem;margin:0">${esc(m.display_name)} ${flagOf(m.home_country)}</h1><div class="muted">@${esc(m.username)}${m.home_country?` · ${esc(HC.countryName(m.home_country))}`:''} · Joined ${fmtDate(m.created_at)}</div></div></div>${m.bio?`<p style="margin:14px 0 0">${esc(m.bio).replace(/\n/g,'<br>')}</p>`:''}<p class="muted small" style="margin:12px 0 0">${m.story_count} approved ${m.story_count==1?'story':'stories'}</p></div><h2 style="font-size:1.4rem;margin:26px 0 12px">Stories</h2><div id="mstories" class="stack"></div>`;
-    listStories($('#mstories'),{member:m.username,limit:10,empty:'No approved stories yet.'});
+    listStories($('#mstories'),{member:m.username,limit:10,empty:(o&&o.member?'':'')+'No approved stories yet.'});
   }catch(e){ host.innerHTML='<div class="empty card">Could not load this profile right now.</div>'; }
 };
 P.account=function(){
