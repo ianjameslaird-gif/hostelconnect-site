@@ -1,20 +1,24 @@
 # Hostel Connect
 
-> Hostel Connect is a social network for travellers staying in hostels. People chat with others at their hostel, share photos, and suggest meetups and activities. It is NOT a booking platform and does not take payments. Launching in Singapore first, with a global vision. This site is a clickable prototype and all people, posts, photos and messages shown are fictional demo content.
+> Hostel Connect is a social network for travellers staying in hostels. People chat with others at their hostel, share photos, and suggest meetups and activities. It is NOT a booking platform and does not take payments. Launching in Singapore first, with a global vision. The hostel directory and traveller stories are real; people, chats and ideas marked Sample are fictional examples.
 
 ## Key facts
-- Status: prototype (demo), launching in Singapore first
+- Status: prototype in active development, launching in Singapore first
 - Audience: travellers aged 18+ staying in hostels
 - Features: hostel and city group chat, direct messages, photo wall, ideas and meetups board, traveller profiles
 - Safety: 18+, first name only, room hidden, report and block everywhere
 - Not a booking site: book your bed anywhere, then use Hostel Connect to meet people
 - Contact: hello@lightboxasia.com
-- Hostels in Singapore are listed by name and area only from public information; they are not partners.
+- Hostel directory: 58 Singapore hostels with address, nearest MRT, ratings, photos and an interactive map; listings are compiled from public information and hostels are not affiliated unless marked. The country picker covers every country; more countries are coming soon.
+- Traveller stories: members rate hostels and share stories and up to 3 photos; posts appear after moderation.
 
 ## Pages
 - [Home](https://hostelconnect.org/): what Hostel Connect is, how it works, FAQ
-- [Explore Singapore hostels](https://hostelconnect.org/explore.html): hostels by area
-- [Check in (demo sign-up)](https://hostelconnect.org/join.html)
+- [The Ultimate Hostel Guide](https://hostelconnect.org/explore.html): hostels by country, city and area with a map
+- [Traveller stories](https://hostelconnect.org/stories.html): real hostel experiences
+- [Privacy Policy](https://hostelconnect.org/privacy.html)
+- [Terms of Use](https://hostelconnect.org/terms.html)
+- [Check in (sample sign-up)](https://hostelconnect.org/join.html)
 - [Community guidelines, privacy and safety](https://hostelconnect.org/guidelines.html)
 
 ## FAQ
@@ -25,7 +29,7 @@ No. Hostel Connect is not a booking platform and does not take payments. It is a
 Travellers aged 18 and over who are staying in, or about to stay in, a hostel. You use your first name only and your exact room is never shown.
 
 ### Is it live?
-Not yet. This is a clickable prototype with fictional demo people, posts and photos. We are launching in Singapore first, then building out city by city.
+The hostel guide, map and traveller stories are live, and you can join with just a username and password. Other features, such as chat and who is here, are still a prototype with sample (fictional) people. We are launching in Singapore first, then building out city by city.
 
 ### How do I check in to a hostel?
 You pick the hostel you are staying at and confirm your stay. Check-in is yours to control. You can hide yourself at any time, and nobody sees your room number.
@@ -34,10 +38,10 @@ You pick the hostel you are staying at and confirm your stay. Check-in is yours 
 Everyone is 18+, only first names are shown, rooms are hidden and every profile, photo and message has Report and Block. Our community guidelines set out what is not allowed, and reports are reviewed by people.
 
 ### Which hostels are on it?
-Hostels listed in the prototype are real Singapore hostels shown by name and area only, from public information, so we can show how city pages will work. They are not partners and have not endorsed Hostel Connect.
+The Ultimate Hostel Guide lists real Singapore hostels, backpacker hostels and capsule hostels with their address, nearest MRT, ratings, photos and a map. Listings are compiled from public information. Hostels are not affiliated with Hostel Connect unless marked.
 
 ### Does it cost anything?
-The prototype is free. We have not set pricing for the live version and we will always say clearly what is free.
+It is free to use. We have not set pricing for the live version and we will always say clearly what is free.
 
 ### Is Hostel Connect available outside Singapore?
 Not yet. The plan is global. Singapore comes first, followed by other major backpacker cities. Join the waitlist and tell us where you are heading.

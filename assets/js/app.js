@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 const HC = window.HC;
-const KEY = 'hc.demo.v1';
+const KEY = 'hc.sample.v1';
 const $ = (s,r=document)=>r.querySelector(s);
 const $$ = (s,r=document)=>Array.from(r.querySelectorAll(s));
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -21,7 +21,7 @@ const me = () => S.me ? Object.assign({id:'me'}, S.me) : {id:'me', name:'You', f
 const person = id => id==='me' ? me() : HC.person(id);
 const av = (p,sz=40,cls='avatar') => `<img class="${cls}" src="${HC.avatar(p)}" width="${sz}" height="${sz}" alt="" loading="lazy">`;
 const isBlocked = id => S.blocked.includes(id);
-const demoTag = '<span class="demo-tag">Demo</span>';
+const sampleTag = '<span class="sample-tag">Sample</span>';
 
 /* ---------- ui helpers ---------- */
 let toastT;
@@ -41,8 +41,8 @@ function reportDialog(kind, label, blockId){
   <div class="field" style="margin-top:12px"><label for="rn">Anything else we should know? (optional)</label><textarea id="rn" maxlength="300"></textarea></div>
   ${blockId?`<label class="check"><input type="checkbox" id="rb" checked>Also block this person</label>`:''}
   <div class="row"><button class="btn" type="submit">Send report</button><button class="btn ghost" type="button" data-close>Cancel</button></div>
-  <p class="hint">Demo: nothing is sent. In the live version a trained person reviews every report and you will never be named to the person you report.</p></form>`,
-  sh=>{ $('[data-close]',sh).onclick=closeModal; $('#rpt',sh).onsubmit=e=>{ e.preventDefault(); S.reports.push({kind,label,why:$('input[name=why]:checked',sh).value,t:Date.now()}); const b=$('#rb',sh); if(blockId&&b&&b.checked&&!isBlocked(blockId)) S.blocked.push(blockId); save(); closeModal(); toast('Thanks. Report noted (demo).'); document.dispatchEvent(new Event('hc:refresh')); }; });
+  <p class="hint">Sample: nothing is sent. In the live version a trained person reviews every report and you will never be named to the person you report.</p></form>`,
+  sh=>{ $('[data-close]',sh).onclick=closeModal; $('#rpt',sh).onsubmit=e=>{ e.preventDefault(); S.reports.push({kind,label,why:$('input[name=why]:checked',sh).value,t:Date.now()}); const b=$('#rb',sh); if(blockId&&b&&b.checked&&!isBlocked(blockId)) S.blocked.push(blockId); save(); closeModal(); toast('Thanks. Report noted (sample).'); document.dispatchEvent(new Event('hc:refresh')); }; });
 }
 function blockDialog(id){
   const p=person(id); modal(`<h3>Block ${esc(p.name)}?</h3><p>You will not see their messages, photos or ideas, and they will not be able to message you. You can unblock from your profile any time.</p><div class="row"><button class="btn danger" id="bk">Block ${esc(p.name)}</button><button class="btn ghost" data-close>Cancel</button></div>`,
@@ -63,14 +63,15 @@ function paintBadge(){ const d=$('.tabbar .dot'); if(!d) return; const n=unreadC
 const cover = h => `background-image:url(${scene(HC.scenes[(HC.hostels.indexOf(h)+3)%HC.scenes.length].id)})`;
 function hostelCard(h){
   const here=(HC.here[h.slug]||[]).filter(i=>!isBlocked(i)); const stack=here.slice(0,4).map(i=>`<img src="${HC.avatar(HC.person(i))}" alt="">`).join('');
-  return `<a class="card hcard" href="${ROOT}h/${h.slug}.html"><div class="cover" style="${cover(h)}" role="img" aria-label="Decorative illustration"></div><div class="body"><span class="chip">${esc(h.area)}</span><h3 style="margin-top:8px">${esc(h.name)}</h3><div class="row" style="gap:8px"><div class="avstack">${stack}</div><span class="small muted">${here.length} travellers here ${demoTag}</span></div></div></a>`;
+  return `<a class="card hcard" href="${ROOT}h/${h.slug}.html"><div class="cover" style="${cover(h)}" role="img" aria-label="Decorative illustration"></div><div class="body"><span class="chip">${esc(h.area)}</span><h3 style="margin-top:8px">${esc(h.name)}</h3><div class="row" style="gap:8px"><div class="avstack">${stack}</div><span class="small muted">${here.length} travellers here ${sampleTag}</span></div></div></a>`;
 }
-function allIdeas(){ return S.ideas.concat(HC.ideas.filter(i=>!S.deleted.includes(i.id))); }
+let REAL=[]; function allIdeas(){ return REAL.concat(S.ideas, HC.ideas.filter(i=>!S.deleted.includes(i.id))); }
 function goingList(i){ const g=(i.going||[]).slice(); if(S.joined[i.id] && !g.includes('me')) g.push('me'); return g.filter(x=>x==='me'||!isBlocked(x)); }
 function ideaCard(i){
+  if(i.real) return window.HCreal?window.HCreal.realIdeaCard(i):'';
   if(isBlocked(i.by)) return '';
   const p=person(i.by), h=HC.hostel(i.hostel), g=goingList(i), mine=S.joined[i.id], own=i.by==='me';
-  return `<article class="card idea" data-id="${i.id}"><div class="top"><div><span class="chip ${({food:'sun',night:'pink',outdoors:'mint',culture:'sky',chill:'',games:'sun'})[i.type]||''}">${HC.typeEmoji[i.type]||''} ${esc(HC.types[i.type]||'Idea')}</span> ${i.custom?'':demoTag}</div>
+  return `<article class="card idea" data-id="${i.id}"><div class="top"><div><span class="chip ${({food:'sun',night:'pink',outdoors:'mint',culture:'sky',chill:'',games:'sun'})[i.type]||''}">${HC.typeEmoji[i.type]||''} ${esc(HC.types[i.type]||'Idea')}</span> ${i.custom?'':sampleTag}</div>
   ${own?`<button class="kebab" data-del="${i.id}" aria-label="Delete your idea">🗑</button>`:`<button class="kebab" data-menu="${i.by}" data-kind="idea" data-label="${esc(i.title)}" aria-label="More actions">⋯</button>`}</div>
   <h3>${esc(i.title)}</h3><div class="when">${esc(i.when)}</div>
   <p class="muted" style="margin:0">${esc(i.desc||'')}</p>
@@ -79,64 +80,41 @@ function ideaCard(i){
   <span class="row" style="gap:8px"><span class="small muted">${g.length} going</span><button class="btn sm ${mine?'mint':''}" data-join="${i.id}" aria-pressed="${!!mine}">${mine?'✓ You\'re in':'I\'m in'}</button></span></div></article>`;
 }
 document.addEventListener('click',e=>{
-  const j=e.target.closest('[data-join]'); if(j){ const id=j.dataset.join; S.joined[id]=!S.joined[id]; if(!S.joined[id]) delete S.joined[id]; save(); toast(S.joined[id]?'You\'re in (demo). People see your first name only.':'Removed.'); document.dispatchEvent(new Event('hc:refresh')); }
+  const j=e.target.closest('[data-join]'); if(j){ const id=j.dataset.join; S.joined[id]=!S.joined[id]; if(!S.joined[id]) delete S.joined[id]; save(); toast(S.joined[id]?'You\'re in (sample). People see your first name only.':'Removed.'); document.dispatchEvent(new Event('hc:refresh')); }
   const d=e.target.closest('[data-del]'); if(d){ const id=d.dataset.del; S.ideas=S.ideas.filter(x=>x.id!==id); save(); document.dispatchEvent(new Event('hc:refresh')); toast('Idea deleted.'); }
 });
-function ideaForm(defaultHostel, cityWide){
-  const m=me(); modal(`<h3>Suggest an idea</h3><form id="nf">
-  <div class="field"><label for="nt">What's the plan?</label><input id="nt" required maxlength="70" placeholder="e.g. Sunset walk at the waterfront"></div>
-  <div class="field"><label for="ntype">Type</label><select id="ntype">${Object.entries(HC.types).map(([k,v])=>`<option value="${k}">${HC.typeEmoji[k]} ${v}</option>`).join('')}</select></div>
-  <div class="field"><label for="nh">Where is it open to?</label><select id="nh">${cityWide?'<option value="">Whole city (all hostels)</option>':''}${HC.hostels.map(h=>`<option value="${h.slug}" ${h.slug===defaultHostel?'selected':''}>${esc(h.name)}</option>`).join('')}${cityWide?'':''}</select></div>
-  <div class="field"><label for="nw">When?</label><input id="nw" required maxlength="40" placeholder="e.g. Tomorrow · 6:00 pm"></div>
-  <div class="field"><label for="np">Meeting point</label><input id="np" maxlength="60" placeholder="Public place or hostel lobby"><div class="hint">Tip: meet in public or in the common area, never in a private room.</div></div>
-  <div class="field"><label for="nd">Details</label><textarea id="nd" maxlength="240" placeholder="What to bring, who it's for, rough cost"></textarea></div>
-  <div class="row"><button class="btn" type="submit">Post idea</button><button class="btn ghost" type="button" data-close>Cancel</button></div>
-  <p class="hint">Posting as <b>${esc(m.name)}</b>. Demo: your idea is saved only in this browser.</p></form>`,
-  sh=>{ $('[data-close]',sh).onclick=closeModal; $('#nf',sh).onsubmit=e=>{ e.preventDefault();
-    S.ideas.unshift({id:'u'+Date.now(), custom:true, hostel:$('#nh',sh).value, by:'me', type:$('#ntype',sh).value, title:$('#nt',sh).value.trim(), when:$('#nw',sh).value.trim(), where:$('#np',sh).value.trim()||'To be agreed in chat', desc:$('#nd',sh).value.trim(), going:['me']});
-    S.joined['u'+S.ideas[0].id.slice(1)]=true; S.joined[S.ideas[0].id]=true; save(); closeModal(); toast('Idea posted (demo).'); document.dispatchEvent(new Event('hc:refresh')); }; });
-}
+function ideaForm(defaultHostel, cityWide){ if(window.HCreal) window.HCreal.ideaForm(defaultHostel, cityWide); }
+function loadReal(hostel){ if(!window.HCreal) return; window.HCreal.realIdeas(hostel).then(l=>{ REAL=l; document.dispatchEvent(new Event('hc:refresh')); }); }
 
 /* ---------- pages ---------- */
 const pages = {};
 
 pages.landing = function(){
   const f=$('#wl'); if(f){ f.onsubmit=e=>{ e.preventDefault(); const em=$('#wl-email').value.trim(), c=$('#wl-city').value; S.waitlist.push({em,c,t:Date.now()}); save();
-    f.innerHTML=`<div class="notice"><b>You're on the demo list. 🎉</b><br>This prototype stores nothing outside your browser. To really hear when we launch, email <a href="mailto:${HC.email}?subject=Hostel%20Connect%20waitlist&body=Please%20add%20me%20to%20the%20waitlist.%20I%27m%20heading%20to%3A%20${encodeURIComponent(c)}">${HC.email}</a>.</div>`; }; }
-  const g=$('#sg-cards'); if(g) g.innerHTML=HC.hostels.slice(0,8).map(hostelCard).join('');
-};
-
-pages.explore = function(){
-  const wrap=$('#hostel-list'), chips=$('#area-chips'); let area='All';
-  chips.innerHTML=['All'].concat(HC.areas).map(a=>`<button class="chip btnlike" aria-pressed="${a==='All'}" data-a="${a}">${a}</button>`).join('');
-  const q=$('#hq');
-  function paint(){ const term=q.value.trim().toLowerCase(); const list=HC.hostels.filter(h=>(area==='All'||h.area===area)&&(!term||(h.name+' '+h.area).toLowerCase().includes(term)));
-    wrap.innerHTML=list.length?list.map(hostelCard).join(''):'<div class="empty">No hostels match. Try another area.</div>'; $('#count').textContent=list.length+' hostel'+(list.length===1?'':'s'); $('#blurb').textContent=area==='All'?'Singapore is small, so travellers move between areas all day. Pick the hostel you are in, or just browse.':HC.areaBlurb[area]; }
-  chips.addEventListener('click',e=>{ const b=e.target.closest('[data-a]'); if(!b) return; area=b.dataset.a; $$('[data-a]',chips).forEach(x=>x.setAttribute('aria-pressed',x===b)); paint(); });
-  q.addEventListener('input',paint); paint();
+    f.innerHTML=`<div class="notice"><b>You're on the sample list. 🎉</b><br>This prototype stores nothing outside your browser. To really hear when we launch, email <a href="mailto:${HC.email}?subject=Hostel%20Connect%20waitlist&body=Please%20add%20me%20to%20the%20waitlist.%20I%27m%20heading%20to%3A%20${encodeURIComponent(c)}">${HC.email}</a>.</div>`; }; }
 };
 
 pages.hostel = function(){
-  const slug=document.body.dataset.slug, h=HC.hostel(slug); let tab=(location.hash||'#people').slice(1);
-  const tabs=['people','photos','ideas','chat']; if(!tabs.includes(tab)) tab='people';
+  const slug=document.body.dataset.slug, h=HC.hostel(slug); let tab=(location.hash||'#stories').slice(1);
+  const tabs=['stories','people','photos','ideas','chat']; if(!tabs.includes(tab)) tab='stories';
   const hereIds=()=>HC.here[slug].filter(i=>!isBlocked(i));
   function setTab(t){ tab=t; $$('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t)); $$('.panel').forEach(p=>p.hidden=p.id!=='tab-'+t); history.replaceState(null,'','#'+t); if(t==='chat') scrollChat(); }
   $$('.tab').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
   // check in
   const cib=$('#checkin'); function paintCI(){ const checked=S.me&&S.me.hostel===slug; cib.textContent=checked?'✓ Checked in here':'Check in here'; cib.className='btn '+(checked?'mint':'sun'); }
-  cib.onclick=()=>{ if(!S.me){ location.href=ROOT+'join.html?h='+slug; return; } S.me.hostel=(S.me.hostel===slug)?'':slug; save(); paintCI(); renderPeople(); toast(S.me.hostel?'Checked in (demo). Others see your first name only; your room stays hidden.':'You are no longer shown here.'); };
+  cib.onclick=()=>{ if(!S.me){ location.href=ROOT+'join.html?h='+slug; return; } S.me.hostel=(S.me.hostel===slug)?'':slug; save(); paintCI(); renderPeople(); toast(S.me.hostel?'Checked in (sample). Others see your first name only; your room stays hidden.':'You are no longer shown here.'); };
   function renderPeople(){ paintCI(); const ids=hereIds(); const meHere=S.me&&S.me.hostel===slug&&!S.me.hidden;
     $('#here-count').textContent=ids.length+(meHere?1:0);
     $('#people-list').innerHTML=(meHere?`<div class="card person">${av(me(),56)}<div><h3>${esc(S.me.name)} <span class="chip mint">You</span></h3><div class="meta">${S.me.flag||''} Visible to people at this hostel</div></div><div class="acts"><a class="btn sm ghost" href="${ROOT}profile.html">Edit</a></div></div>`:'')+
-      ids.map(i=>{ const p=HC.person(i); return `<div class="card person">${av(p,56)}<div><h3>${esc(p.name)} ${p.flag} ${demoTag}</h3><div class="meta">${esc(p.age)} · ${esc(p.from)}</div><div class="meta"><span class="private">🔒 Room hidden</span> ${p.tags.slice(0,2).map(t=>`<span class="chip">${esc(t)}</span>`).join(' ')}</div></div><div class="acts"><a class="btn sm" href="${ROOT}messages.html#${p.id}">Say hi</a><a class="btn sm ghost" href="${ROOT}profile.html?u=${p.id}">Profile</a><button class="kebab" data-menu="${p.id}" data-kind="profile" data-label="${esc(p.name)}'s profile" aria-label="More actions for ${esc(p.name)}">⋯</button></div></div>`; }).join('')||'<div class="empty">Nobody visible right now.</div>'; }
+      ids.map(i=>{ const p=HC.person(i); return `<div class="card person">${av(p,56)}<div><h3>${esc(p.name)} ${p.flag} ${sampleTag}</h3><div class="meta">${esc(p.age)} · ${esc(p.from)}</div><div class="meta"><span class="private">🔒 Room hidden</span> ${p.tags.slice(0,2).map(t=>`<span class="chip">${esc(t)}</span>`).join(' ')}</div></div><div class="acts"><a class="btn sm" href="${ROOT}messages.html#${p.id}">Say hi</a><a class="btn sm ghost" href="${ROOT}profile.html?u=${p.id}">Profile</a><button class="kebab" data-menu="${p.id}" data-kind="profile" data-label="${esc(p.name)}'s profile" aria-label="More actions for ${esc(p.name)}">⋯</button></div></div>`; }).join('')||'<div class="empty">Nobody visible right now.</div>'; }
   // photos
   function photoList(){ const base=HC.scenes.map((sc,i)=>({id:'p'+i,src:scene(sc.id),cap:sc.cap,alt:sc.alt,by:HC.here[slug][i%HC.here[slug].length],seed:true})); const base2=base.slice((HC.hostels.indexOf(h))%4).concat(base.slice(0,(HC.hostels.indexOf(h))%4)).slice(0,6); return (S.photos[slug]||[]).concat(base2).filter(p=>!isBlocked(p.by)); }
-  function renderPhotos(){ $('#wall').innerHTML=photoList().map(p=>{ const pr=person(p.by); return `<figure><img src="${p.src}" alt="${esc(p.alt||p.cap)}" loading="lazy"><figcaption><span class="who">${av(pr,22,'')}${esc(pr.name)} ${p.seed?demoTag:''}</span>${p.by==='me'?`<button class="kebab" data-delp="${p.id}" aria-label="Delete photo">🗑</button>`:`<button class="kebab" data-menu="${p.by}" data-kind="photo" data-label="Photo: ${esc(p.cap)}" aria-label="More actions">⋯</button>`}</figcaption></figure>`; }).join(''); }
+  function renderPhotos(){ $('#wall').innerHTML=photoList().map(p=>{ const pr=person(p.by); return `<figure><img src="${p.src}" alt="${esc(p.alt||p.cap)}" loading="lazy"><figcaption><span class="who">${av(pr,22,'')}${esc(pr.name)} ${p.seed?sampleTag:''}</span>${p.by==='me'?`<button class="kebab" data-delp="${p.id}" aria-label="Delete photo">🗑</button>`:`<button class="kebab" data-menu="${p.by}" data-kind="photo" data-label="Photo: ${esc(p.cap)}" aria-label="More actions">⋯</button>`}</figcaption></figure>`; }).join(''); }
   document.addEventListener('click',e=>{ const d=e.target.closest('[data-delp]'); if(d){ S.photos[slug]=(S.photos[slug]||[]).filter(p=>p.id!==d.dataset.delp); save(); renderPhotos(); toast('Photo deleted.'); }});
   $('#upload').onchange=function(){ const f=this.files[0]; if(!f) return; if(!/^image\//.test(f.type)){ toast('Please choose an image.'); return; }
     const rd=new FileReader(); rd.onload=()=>{ const img=new Image(); img.onload=()=>{ const max=720, r=Math.min(1,max/Math.max(img.width,img.height)); const c=document.createElement('canvas'); c.width=Math.round(img.width*r); c.height=Math.round(img.height*r); c.getContext('2d').drawImage(img,0,0,c.width,c.height); const src=c.toDataURL('image/jpeg',.72);
-      modal(`<h3>Share to the photo wall</h3><img src="${src}" alt="Preview of your photo" style="border-radius:14px;border:2px solid var(--ink);margin-bottom:12px;max-height:300px;width:auto"><div class="field"><label for="pc">Caption</label><input id="pc" maxlength="60" placeholder="What's happening?"></div><label class="check"><input type="checkbox" id="pok">This is my photo, and anyone clearly shown is happy for me to share it.</label><div class="row"><button class="btn" id="pp" disabled>Post photo</button><button class="btn ghost" data-close>Cancel</button></div><p class="hint">Demo: this photo stays in your browser only. It is not uploaded anywhere.</p>`,
-      sh=>{ $('[data-close]',sh).onclick=closeModal; $('#pok',sh).onchange=e=>$('#pp',sh).disabled=!e.target.checked; $('#pp',sh).onclick=()=>{ (S.photos[slug]=S.photos[slug]||[]).unshift({id:'m'+Date.now(),src,cap:$('#pc',sh).value.trim()||'My photo',alt:'Photo shared by you',by:'me'}); if(save()){ closeModal(); renderPhotos(); toast('Photo posted (demo).'); } else S.photos[slug].shift(); }; }); };
+      modal(`<h3>Share to the photo wall</h3><img src="${src}" alt="Preview of your photo" style="border-radius:14px;border:2px solid var(--ink);margin-bottom:12px;max-height:300px;width:auto"><div class="field"><label for="pc">Caption</label><input id="pc" maxlength="60" placeholder="What's happening?"></div><label class="check"><input type="checkbox" id="pok">This is my photo, and anyone clearly shown is happy for me to share it.</label><div class="row"><button class="btn" id="pp" disabled>Post photo</button><button class="btn ghost" data-close>Cancel</button></div><p class="hint">Sample: this photo stays in your browser only. It is not uploaded anywhere.</p>`,
+      sh=>{ $('[data-close]',sh).onclick=closeModal; $('#pok',sh).onchange=e=>$('#pp',sh).disabled=!e.target.checked; $('#pp',sh).onclick=()=>{ (S.photos[slug]=S.photos[slug]||[]).unshift({id:'m'+Date.now(),src,cap:$('#pc',sh).value.trim()||'My photo',alt:'Photo shared by you',by:'me'}); if(save()){ closeModal(); renderPhotos(); toast('Photo posted (sample).'); } else S.photos[slug].shift(); }; }); };
       img.src=rd.result; }; rd.readAsDataURL(f); this.value=''; };
   // ideas
   function renderIdeas(){ const l=allIdeas().filter(i=>i.hostel===slug||(!i.hostel)); $('#ideas-list').innerHTML=l.map(ideaCard).join('')||'<div class="empty">No ideas yet. Be the first. 👇</div>'; }
@@ -145,15 +123,15 @@ pages.hostel = function(){
   const log=$('#log');
   function chatMsgs(){ if(!S.chat[slug]) S.chat[slug]=HC.chatSeed(slug); return S.chat[slug]; }
   function scrollChat(){ setTimeout(()=>{ log.scrollTop=log.scrollHeight; },30); }
-  function renderChat(){ log.innerHTML='<div class="sysmsg">Demo chat · fictional travellers · first names only</div>'+chatMsgs().filter(m=>m.by==='me'||!isBlocked(m.by)).map(m=>{ const p=person(m.by); const mine=m.by==='me';
-    return `<div class="msg ${mine?'me':''}">${mine?'':av(p,30)}<div><div class="by">${mine?'You':esc(p.name)+' '+p.flag} ${m.demo!==false&&!mine?demoTag:''}</div><div class="bub"><p>${esc(m.text)}</p><div class="t">${esc(m.t)}</div></div></div>${mine?'':`<button class="kebab mk" data-menu="${m.by}" data-kind="message" data-label="Message: ${esc(m.text.slice(0,60))}" aria-label="Report or block">⚑</button>`}</div>`; }).join(''); scrollChat(); }
+  function renderChat(){ log.innerHTML='<div class="sysmsg">Sample chat · fictional travellers · first names only</div>'+chatMsgs().filter(m=>m.by==='me'||!isBlocked(m.by)).map(m=>{ const p=person(m.by); const mine=m.by==='me';
+    return `<div class="msg ${mine?'me':''}">${mine?'':av(p,30)}<div><div class="by">${mine?'You':esc(p.name)+' '+p.flag} ${m.sample!==false&&!mine?sampleTag:''}</div><div class="bub"><p>${esc(m.text)}</p><div class="t">${esc(m.t)}</div></div></div>${mine?'':`<button class="kebab mk" data-menu="${m.by}" data-kind="message" data-label="Message: ${esc(m.text.slice(0,60))}" aria-label="Report or block">⚑</button>`}</div>`; }).join(''); scrollChat(); }
   const replies=['Sounds good to me!','Count me in 🙌','Nice one, see you downstairs.','Ooh, good idea. What time?','Welcome! First time in the city?','I will bring snacks.','Anyone else keen? The more the merrier.'];
-  $('#chat-form').onsubmit=e=>{ e.preventDefault(); const inp=$('#chat-in'); const txt=inp.value.trim(); if(!txt) return; chatMsgs().push({id:'c'+Date.now(),by:'me',text:txt,t:'Just now',demo:false}); inp.value=''; save(); renderChat();
+  $('#chat-form').onsubmit=e=>{ e.preventDefault(); const inp=$('#chat-in'); const txt=inp.value.trim(); if(!txt) return; chatMsgs().push({id:'c'+Date.now(),by:'me',text:txt,t:'Just now',sample:false}); inp.value=''; save(); renderChat();
     const pool=hereIds(); if(pool.length){ const who=pool[Math.floor(Math.random()*pool.length)]; $('#typing').textContent=HC.person(who).name+' is typing…';
       setTimeout(()=>{ $('#typing').textContent=''; chatMsgs().push({id:'r'+Date.now(),by:who,text:replies[Math.floor(Math.random()*replies.length)],t:'Just now'}); save(); renderChat(); },1500); } };
-  $('#clear-chat').onclick=()=>{ delete S.chat[slug]; save(); renderChat(); toast('Demo chat reset.'); };
+  $('#clear-chat').onclick=()=>{ delete S.chat[slug]; save(); renderChat(); toast('Sample chat reset.'); };
   const all=()=>{ renderPeople(); renderPhotos(); renderIdeas(); renderChat(); };
-  document.addEventListener('hc:refresh',all); all(); setTab(tab);
+  document.addEventListener('hc:refresh',all); all(); setTab(tab); loadReal(slug);
 };
 
 pages.meetups = function(){
@@ -164,7 +142,7 @@ pages.meetups = function(){
   function paint(){ let l=allIdeas(); if(type!=='all') l=l.filter(i=>i.type===type); if(scope==='mine') l=l.filter(i=>i.hostel===S.me.hostel||!i.hostel); else if(scope!=='all') l=l.filter(i=>i.hostel===scope);
     $('#feed').innerHTML=l.map(ideaCard).join('')||'<div class="empty">Nothing here yet. Suggest something! ✨</div>'; }
   $('#new-idea').onclick=()=>ideaForm(S.me&&S.me.hostel||'',true);
-  document.addEventListener('hc:refresh',paint); paint();
+  document.addEventListener('hc:refresh',paint); paint(); loadReal(null);
 };
 
 pages.messages = function(){
@@ -173,11 +151,11 @@ pages.messages = function(){
   function ids(){ const set=new Set(HC.dmSeed.map(d=>d.with)); Object.keys(S.dms).forEach(k=>set.add(k)); return Array.from(set).filter(i=>!isBlocked(i)&&HC.person(i)); }
   function paintList(){ list.innerHTML=ids().map(i=>{ const p=HC.person(i), m=convo(i), last=m[m.length-1]; const unread=!S.read[i]&&last&&!last.me&&HC.dmSeed.some(d=>d.with===i); return `<button class="dmitem" data-id="${i}" aria-current="${cur===i}">${av(p,44)}<div><b>${esc(p.name)} ${p.flag} ${unread?'<span class="chip pink">New</span>':''}</b><span>${last?esc((last.me?'You: ':'')+last.text):'Say hi 👋'}</span></div></button>`; }).join('')||'<div class="empty">No conversations. Say hi to someone at your hostel.</div>'; paintBadge(); }
   function open(id){ cur=id; S.read[id]=true; save(); dm.classList.add('thread'); const p=HC.person(id); location.hash=id; paintList();
-    pane.innerHTML=`<div class="card" style="padding:0;display:flex;flex-direction:column;height:min(66vh,560px);overflow:hidden"><div class="row" style="padding:12px 14px;border-bottom:2px solid var(--ink)"><button class="btn sm ghost backbtn" id="back">←</button>${av(p,40)}<div><b>${esc(p.name)} ${p.flag}</b> ${demoTag}<div class="small muted">First name only · room hidden</div></div><div style="margin-left:auto" class="row"><a class="btn sm ghost" href="${ROOT}profile.html?u=${id}">Profile</a><button class="kebab" data-menu="${id}" data-kind="conversation" data-label="Conversation with ${esc(p.name)}" aria-label="Report or block">⋯</button></div></div>
+    pane.innerHTML=`<div class="card" style="padding:0;display:flex;flex-direction:column;height:min(66vh,560px);overflow:hidden"><div class="row" style="padding:12px 14px;border-bottom:2px solid var(--ink)"><button class="btn sm ghost backbtn" id="back">←</button>${av(p,40)}<div><b>${esc(p.name)} ${p.flag}</b> ${sampleTag}<div class="small muted">First name only · room hidden</div></div><div style="margin-left:auto" class="row"><a class="btn sm ghost" href="${ROOT}profile.html?u=${id}">Profile</a><button class="kebab" data-menu="${id}" data-kind="conversation" data-label="Conversation with ${esc(p.name)}" aria-label="Report or block">⋯</button></div></div>
     <div class="log" id="dlog" style="flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px"></div><div class="typing" id="dtyping"></div>
     <form id="dform" style="display:flex;gap:8px;padding:10px;border-top:2px solid var(--ink)"><input id="din" placeholder="Message ${esc(p.name)}…" maxlength="400" autocomplete="off" aria-label="Message"><button class="btn" type="submit">Send</button></form></div>`;
     $('#back').onclick=()=>{ dm.classList.remove('thread'); cur=null; history.replaceState(null,'',location.pathname); paintList(); };
-    const paintLog=()=>{ const l=$('#dlog'); l.innerHTML='<div class="sysmsg">Demo conversation</div>'+convo(id).map(m=>`<div class="msg ${m.me?'me':''}"><div><div class="bub"><p>${esc(m.text)}</p></div></div></div>`).join(''); l.scrollTop=l.scrollHeight; }; paintLog();
+    const paintLog=()=>{ const l=$('#dlog'); l.innerHTML='<div class="sysmsg">Sample conversation</div>'+convo(id).map(m=>`<div class="msg ${m.me?'me':''}"><div><div class="bub"><p>${esc(m.text)}</p></div></div></div>`).join(''); l.scrollTop=l.scrollHeight; }; paintLog();
     $('#dform').onsubmit=e=>{ e.preventDefault(); const t=$('#din').value.trim(); if(!t) return; convo(id).push({me:true,text:t}); $('#din').value=''; save(); paintLog(); paintList(); $('#dtyping').textContent=p.name+' is typing…';
       setTimeout(()=>{ if(cur!==id) return; $('#dtyping').textContent=''; convo(id).push({me:false,text:replies[Math.floor(Math.random()*replies.length)]}); save(); paintLog(); paintList(); },1600); }; }
   const replies=['Haha love that. Let\'s do it.','Sounds great, see you in the lobby!','Thanks for the message 😊','Which area are you exploring today?','Yes! I was just about to suggest the same.'];
@@ -191,7 +169,7 @@ pages.profile = function(){
   function row(label,val){ return `<div class="switch"><span>${label}</span><b>${val}</b></div>`; }
   function paint(){
     if(u&&u!=='me'&&HC.person(u)){ const p=HC.person(u), bl=isBlocked(u);
-      box.innerHTML=`<div class="prof"><div class="card center">${av(p,132,'avatar big')}<h1 style="font-size:2rem;margin-bottom:6px">${esc(p.name)} ${p.flag}</h1><div class="muted">${esc(p.age)} · from ${esc(p.from)}</div><div style="margin:10px 0"><span class="demo-tag">Demo profile</span></div>
+      box.innerHTML=`<div class="prof"><div class="card center">${av(p,132,'avatar big')}<h1 style="font-size:2rem;margin-bottom:6px">${esc(p.name)} ${p.flag}</h1><div class="muted">${esc(p.age)} · from ${esc(p.from)}</div><div style="margin:10px 0"><span class="sample-tag">Sample profile</span></div>
       <div class="private">🔒 First name only · room hidden</div><div class="row" style="justify-content:center;margin-top:16px">${bl?`<button class="btn ghost" id="unb">Unblock</button>`:`<a class="btn" href="${ROOT}messages.html#${p.id}">Message</a><button class="btn ghost" data-menu="${p.id}" data-kind="profile" data-label="${esc(p.name)}'s profile">⋯ Report / Block</button>`}</div></div>
       <div class="grid"><div class="card"><h3>About</h3><p>${esc(p.bio)}</p><h3>Into</h3><div class="pill-list">${p.tags.map(t=>`<span class="chip sun">${esc(t)}</span>`).join('')}</div></div><div class="card"><h3>Places</h3><div class="pill-list">${p.trips.map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div></div>
       <div class="card"><h3>Where they are</h3>${(()=>{const h=HC.hostels.find(h=>HC.here[h.slug].includes(p.id)); return h?`<a href="${ROOT}h/${h.slug}.html">${esc(h.name)}</a> <span class="muted">· ${esc(h.area)}</span>`:'Hidden';})()}</div></div></div>`;
@@ -201,11 +179,11 @@ pages.profile = function(){
     <div class="grid">${S.me?`<form class="card" id="pf"><h3>Edit profile</h3><div class="field"><label for="pb">About you</label><textarea id="pb" maxlength="200">${esc(S.me.bio||'')}</textarea></div><div class="field"><label for="pt">Interests (comma separated)</label><input id="pt" value="${esc((S.me.tags||[]).join(', '))}" maxlength="80"></div><button class="btn" type="submit">Save</button></form>
     <div class="card"><h3>Privacy</h3><div class="switch"><span>Show my first name only<div class="hint">Always on. Last names are never collected.</div></span><input type="checkbox" checked disabled aria-label="First name only, always on"></div><div class="switch"><span>Hide my exact room<div class="hint">Always on. Rooms and bed numbers are never shown.</div></span><input type="checkbox" checked disabled aria-label="Room hidden, always on"></div><div class="switch"><label for="vis" style="margin:0">Show me in 'Who's here'<div class="hint">Turn off to browse invisibly.</div></label><input id="vis" type="checkbox" ${S.me.hidden?'':'checked'}></div></div>
     <div class="card"><h3>Blocked people</h3>${S.blocked.length?S.blocked.map(id=>{const p=HC.person(id); return `<div class="switch"><span class="row">${av(p,32)}<b>${esc(p.name)}</b></span><button class="btn sm ghost" data-unb="${id}">Unblock</button></div>`}).join(''):'<p class="muted">Nobody blocked.</p>'}</div>
-    <div class="card"><h3>Demo controls</h3><p class="muted small">Everything lives in this browser only.</p><button class="btn danger sm" id="reset">Reset demo data</button></div>`:`<div class="card"><h3>Blocked people</h3>${S.blocked.length?S.blocked.map(id=>{const p=HC.person(id); return `<div class="switch"><span class="row">${av(p,32)}<b>${esc(p.name)}</b></span><button class="btn sm ghost" data-unb="${id}">Unblock</button></div>`}).join(''):'<p class="muted">Nobody blocked.</p>'}</div>`}</div></div>`;
+    <div class="card"><h3>Sample controls</h3><p class="muted small">Everything lives in this browser only.</p><button class="btn danger sm" id="reset">Reset sample data</button></div>`:`<div class="card"><h3>Blocked people</h3>${S.blocked.length?S.blocked.map(id=>{const p=HC.person(id); return `<div class="switch"><span class="row">${av(p,32)}<b>${esc(p.name)}</b></span><button class="btn sm ghost" data-unb="${id}">Unblock</button></div>`}).join(''):'<p class="muted">Nobody blocked.</p>'}</div>`}</div></div>`;
     const pf=$('#pf'); if(pf) pf.onsubmit=e=>{ e.preventDefault(); S.me.bio=$('#pb').value.trim(); S.me.tags=$('#pt').value.split(',').map(s=>s.trim()).filter(Boolean).slice(0,6); save(); toast('Profile saved.'); };
     const v=$('#vis'); if(v) v.onchange=()=>{ S.me.hidden=!v.checked; save(); toast(v.checked?'You are visible at your hostel.':'You are hidden.'); };
     $$('[data-unb]').forEach(b=>b.onclick=()=>{ S.blocked=S.blocked.filter(x=>x!==b.dataset.unb); save(); paint(); toast('Unblocked.'); });
-    const r=$('#reset'); if(r) r.onclick=()=>{ localStorage.removeItem(KEY); load(); toast('Demo data reset.'); setTimeout(()=>location.reload(),600); };
+    const r=$('#reset'); if(r) r.onclick=()=>{ localStorage.removeItem(KEY); load(); toast('Sample data reset.'); setTimeout(()=>location.reload(),600); };
   }
   document.addEventListener('hc:refresh',paint); paint();
 };
@@ -227,8 +205,8 @@ pages.join = function(){
     if(step===3) f.innerHTML=bar()+`<h2>What are you into?</h2><p class="muted">Pick up to 5. It helps people find a plan that fits.</p><form id="s3"><div class="pill-list" id="ints">${interests.map(t=>`<button type="button" class="chip btnlike" aria-pressed="${d.tags.includes(t)}" data-t="${t}">${t}</button>`).join('')}</div><div class="row" style="margin-top:20px"><button class="btn ghost" type="button" id="bk">Back</button><button class="btn" type="submit">Next</button></div></form>`;
     if(step===4){ const h=HC.hostel(d.hostel); f.innerHTML=bar()+`<h2>Check in 🎉</h2><div class="card"><div class="row nowrap">${av(avatars[d.avatar],64)}<div><h3 style="margin:0">${esc(d.name)}</h3><div class="muted">${esc(h.name)} · ${esc(h.area)}</div></div></div></div>
     <div class="notice" style="margin:16px 0"><b>Your privacy</b><ul style="margin:6px 0 0;padding-left:18px"><li>Only your first name and age range are shown.</li><li>Your room and bed are never shown to anyone.</li><li>You can hide yourself or leave a hostel any time.</li></ul></div>
-    <form id="s4"><div class="row"><button class="btn ghost" type="button" id="bk">Back</button><button class="btn sun" type="submit">Check in (demo)</button></div></form>`; }
-    if(step===5){ const h=HC.hostel(S.me.hostel); f.innerHTML=`<div class="center"><div style="font-size:3.4rem">🎒</div><h2>You're checked in, ${esc(S.me.name)}!</h2><p class="muted">Demo account saved in this browser. Here's what to do next.</p><div class="grid"><a class="btn" href="${ROOT}h/${h.slug}.html#chat">Say hi in the ${esc(h.name)} chat</a><a class="btn ghost" href="${ROOT}meetups.html">See today's ideas</a><a class="btn ghost" href="${ROOT}h/${h.slug}.html#people">See who's here</a></div></div>`; }
+    <form id="s4"><div class="row"><button class="btn ghost" type="button" id="bk">Back</button><button class="btn sun" type="submit">Check in (sample)</button></div></form>`; }
+    if(step===5){ const h=HC.hostel(S.me.hostel); f.innerHTML=`<div class="center"><div style="font-size:3.4rem">🎒</div><h2>You're checked in, ${esc(S.me.name)}!</h2><p class="muted">Sample account saved in this browser. Here's what to do next.</p><div class="grid"><a class="btn" href="${ROOT}h/${h.slug}.html#chat">Say hi in the ${esc(h.name)} chat</a><a class="btn ghost" href="${ROOT}meetups.html">See today's ideas</a><a class="btn ghost" href="${ROOT}h/${h.slug}.html#people">See who's here</a></div></div>`; }
     wire(); window.scrollTo({top:0});
   }
   function wire(){
