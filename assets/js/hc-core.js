@@ -227,7 +227,7 @@ function signinPanel(host,o){
         <div class="field"><label for="ap">Password</label><input id="ap" type="password" autocomplete="current-password" maxlength="72" required></div>
         <div class="err" id="unerr" role="alert"></div>
         <button class="btn ghost sm" type="submit" id="unbtn">Sign in</button>
-        <p class="hint">For members who joined with a username and password. Forgot your password? Email <a href="mailto:${HC.email}?subject=Hostel%20Connect%20password%20reset">${HC.email}</a> with your username.</p>
+        <p class="hint">For members who joined with a username and password.</p>
       </form>
     </details>
     <p class="hint">By continuing you agree to the <a href="${ROOT}terms.html" target="_blank" rel="noopener">Terms</a> and <a href="${ROOT}privacy.html" target="_blank" rel="noopener">Privacy Policy</a>. Hostel Connect is 18+.</p>
@@ -370,7 +370,7 @@ P.account=function(){
      <div class="field"><label>Profile photo</label><div class="row" style="gap:12px"><span id="pav">${avatarHtml(p,48)}</span><div id="pap"></div></div></div>
      <div class="err" id="pe" role="alert"></div><div class="row"><button class="btn" type="submit">Save profile</button></div></form>
     <h3 style="margin:26px 0 10px">Your stories</h3><div id="mys" class="stack"></div><h3 style="margin:26px 0 10px">Your ideas</h3><div id="myf" class="stack"></div>
-    <p class="muted small" style="margin-top:22px">Your username is private to your sign-in and public on your posts. We never show an email because we never ask for one. To delete your account, email <a href="mailto:${HC.email}?subject=Delete%20my%20Hostel%20Connect%20account">${HC.email}</a>. See our <a href="${ROOT}privacy.html">Privacy Policy</a>.</p>`;
+    <p class="muted small" style="margin-top:22px">Your username is private to your sign-in and public on your posts. We never show an email because we never ask for one. See our <a href="${ROOT}privacy.html">Privacy Policy</a>.</p>`;
     const cp=countryPicker($('#pc'),{value:p.home_country||'',placeholder:'Select a country',allLabel:'Not shown'});
     const pbEl=$('#pb'); const cnt=()=>$('#pbc').textContent=pbEl.value.length+'/300'; pbEl.oninput=cnt; cnt();
     let newAvatar=null; const ap=photoPicker($('#pap'),1);

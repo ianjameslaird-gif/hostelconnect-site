@@ -8,7 +8,6 @@
 - Features: hostel guide with an interactive map, traveller stories with ratings and photos, ideas and meetups board, member accounts (sign in with Google or email; username and password still works for earlier members)
 - Safety: 18+, email never shown publicly, room never shown, posts reviewed before they appear
 - Not a booking site: book your bed anywhere, then use Hostel Connect to meet people
-- Contact: hello@lightboxasia.com
 - Hostel directory: 58 Singapore hostels with address, nearest MRT, ratings, photos and an interactive map; listings are compiled from public information and hostels are not affiliated unless marked. The country picker covers every country; more countries are coming soon.
 - Traveller stories: members rate hostels and share stories and up to 3 photos; posts appear after moderation.
 

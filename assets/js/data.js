@@ -2,7 +2,6 @@
 (function(root){
 const HC = {};
 HC.base = 'https://hostelconnect.org/';
-HC.email = 'hello@lightboxasia.com';
 
 /* Hostel directory. Listings are compiled from public information; hostels are not affiliated unless marked.
    country = ISO 3166-1 alpha-2, city = city name. photo = '' means no official photo yet (a placeholder is shown).

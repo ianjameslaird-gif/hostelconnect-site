@@ -51,7 +51,7 @@ function renderList(){
   const name=HC.countryName(st.country), flag=HC.countryFlag(st.country);
   if(!counts[st.country]){
     hd.innerHTML=`<h2 class="dir-h">${flag} ${esc(name)}</h2>`; L.className='';
-    L.innerHTML=`<div class="card soon"><div class="big" aria-hidden="true">🧳</div><h3>No hostels listed yet. Coming soon.</h3><p class="muted">We are launching in Singapore first and adding more countries soon. Know a great hostel in ${esc(name)}? <a href="mailto:${HC.email}?subject=${encodeURIComponent('Hostel suggestion: '+name)}">Tell us</a>.</p><button class="btn sun" type="button" data-country="SG">Browse Singapore hostels</button></div>`;
+    L.innerHTML=`<div class="card soon"><div class="big" aria-hidden="true">🧳</div><h3>No hostels listed yet. Coming soon.</h3><p class="muted">We are launching in Singapore first and adding more countries soon.</p><button class="btn sun" type="button" data-country="SG">Browse Singapore hostels</button></div>`;
     cnt.textContent=''; return; }
   const list=filtered(); const cities=Array.from(new Set(list.map(h=>h.city)));
   hd.innerHTML=`<h2 class="dir-h">${flag} ${esc(name)}${st.city?' · '+esc(st.city):''}${st.area?' · '+esc(st.area):''}</h2>${st.area&&HC.areaBlurb[st.area]?`<p class="muted">${esc(HC.areaBlurb[st.area])}</p>`:''}`;
