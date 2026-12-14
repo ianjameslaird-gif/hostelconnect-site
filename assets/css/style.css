@@ -212,8 +212,25 @@ textarea{min-height:90px;resize:vertical}.field{margin-bottom:14px}.hint{font-si
 #hc-story-form,#hc-stories{margin-top:14px}
 .mprof{margin-bottom:6px}
 
-.visits{margin:14px 0 0;font-size:.85rem;font-weight:700;color:var(--ink2);min-height:1.2em}
+.visits{margin:18px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;min-height:1.2em}
+.visits-badge{display:inline-flex;align-items:center;gap:.35em;padding:.25em 1em;border-radius:999px;background:var(--sun);color:var(--ink);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-size:1.9rem;font-weight:800;line-height:1.25;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.visits-label{font-size:.9rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;opacity:.85}
+@media(max-width:520px){.visits{margin-top:14px}.visits-badge{font-size:1.55rem;padding:.22em .85em;box-shadow:2px 2px 0 var(--ink)}.visits-label{font-size:.8rem}}
 @media(max-width:520px){.hc-img{aspect-ratio:16/8}}
 
 .empty-cta{text-align:center;padding:30px 20px}.empty-cta .big{font-size:2.6rem}.empty-cta h3{font-size:1.3rem}
 .empty-cta .cta-row,.empty.card .cta-row{justify-content:center;margin-top:14px}.empty.card h3{font-size:1.3rem}.empty.card .big{font-size:2.4rem}
+/* sign-in: Google, email link, username */
+.signin-panel{display:grid;gap:10px}
+.sp-title{font-size:1.6rem;margin:0}
+.google-btn{background:#fff;color:var(--ink);width:100%;font-size:1.05rem;padding:14px 20px}
+.google-btn:hover{color:var(--ink);background:#f3f3ff}
+.google-btn svg{flex:none}
+.sp-full{width:100%}
+.sp-or{display:flex;align-items:center;gap:10px;color:var(--ink2);font-size:.85rem;font-weight:700}
+.sp-or:before,.sp-or:after{content:"";flex:1;height:2px;background:var(--line)}
+.sp-user{border-top:2px solid var(--line);padding-top:10px;margin-top:4px}
+.sp-user summary{cursor:pointer;font-weight:700;font-size:.9rem;color:var(--ink2)}
+.sp-user form{margin-top:10px}
+.sp-sent{text-align:center}.sp-sent .big{font-size:3rem}
+.signin-cta .signin-panel{max-width:440px}

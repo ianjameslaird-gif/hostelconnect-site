@@ -1,7 +1,7 @@
 // Static page generator for Hostel Connect. Run: node tools/build.js
 const fs=require('fs'),path=require('path');
 const HC=require('../assets/js/data.js');
-const BASE=HC.base, EMAIL=HC.email, V='2';
+const BASE=HC.base, EMAIL=HC.email, V='3';
 const root=path.join(__dirname,'..');
 const w=(f,c)=>{const p=path.join(root,f);fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,c)};
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -82,7 +82,7 @@ const landing=`
 <div class="card"><div class="icon-blob" style="background:#FFF1C2">⭐</div><h3>Traveller stories</h3><p class="muted">Rate a hostel, tell your story and add up to 3 photos of your stay.</p></div>
 <div class="card"><div class="icon-blob" style="background:#FFD9E6">💡</div><h3>Ideas &amp; meetups</h3><p class="muted">Suggest anything from brunch to bike rides for other travellers to see.</p></div>
 <div class="card"><div class="icon-blob" style="background:#D9F3FC">🧑‍🤝‍🧑</div><h3>Member profiles</h3><p class="muted">A display name, home country and short bio, plus your approved stories. Username and password only.</p></div>
-<div class="card"><div class="icon-blob" style="background:#E6E2FF">🔒</div><h3>Privacy first</h3><p class="muted">No email address needed. We never show room numbers.</p></div>
+<div class="card"><div class="icon-blob" style="background:#E6E2FF">🔒</div><h3>Privacy first</h3><p class="muted">Your email is never shown publicly. We never show room numbers.</p></div>
 <div class="card"><div class="icon-blob" style="background:#FFE2D2">🛡️</div><h3>Reviewed before publishing</h3><p class="muted">New stories and ideas are checked before they appear.</p></div></div></div></section>
 
 <section class="band"><div class="wrap"><span class="eyebrow" style="color:var(--sun)">Singapore launch</span><h2>We're starting in Singapore 🇸🇬</h2>
@@ -91,10 +91,10 @@ const landing=`
 <a class="btn sun" href="explore.html">Open the hostel guide</a>
 <h3 style="margin-top:36px;color:#fff">Next up</h3><div class="row">${HC.cities.slice(1).map(c=>`<span class="chip">${c.flag} ${esc(c.name)}</span>`).join('')||'<span class="chip">🌍 More countries soon</span>'}</div></div></section>
 
-<section><div class="wrap grid g2" style="align-items:center;gap:30px"><div><span class="eyebrow">Safety</span><h2>Built to feel safe for solo travellers</h2><p class="muted">Meeting new people should feel easy. Hostel Connect is 18+, asks for no email address and never shows your room. New posts are reviewed before they appear, and you can ask us to remove content at any time.</p><a class="btn ghost" href="guidelines.html">Community guidelines</a></div>
-<div class="card tilt"><ul style="margin:0;padding-left:20px"><li>18+ only</li><li>No email address needed</li><li>Room and bed never shown</li><li>Posts reviewed before they appear</li><li>Delete your own posts any time</li><li>Meet in public places</li></ul></div></div></section>
+<section><div class="wrap grid g2" style="align-items:center;gap:30px"><div><span class="eyebrow">Safety</span><h2>Built to feel safe for solo travellers</h2><p class="muted">Meeting new people should feel easy. Hostel Connect is 18+, never shows your email address and never shows your room. New posts are reviewed before they appear, and you can ask us to remove content at any time.</p><a class="btn ghost" href="guidelines.html">Community guidelines</a></div>
+<div class="card tilt"><ul style="margin:0;padding-left:20px"><li>18+ only</li><li>Your email is never shown publicly</li><li>Room and bed never shown</li><li>Posts reviewed before they appear</li><li>Delete your own posts any time</li><li>Meet in public places</li></ul></div></div></section>
 
-<section id="join" class="band"><div class="wrap" style="max-width:640px;text-align:center"><span class="eyebrow" style="color:var(--sun)">Join</span><h2>Join the crew</h2><p class="muted">Create a free account with just a username and password. No email needed. Then share your hostel story or suggest an idea.</p>
+<section id="join" class="band"><div class="wrap" style="max-width:640px;text-align:center"><span class="eyebrow" style="color:var(--sun)">Join</span><h2>Join the crew</h2><p class="muted">Create a free account with Google or your email, then pick a username. share your hostel story or suggest an idea.</p>
 <div class="row" style="justify-content:center"><button class="btn sun" type="button" data-auth="up">Join free</button><button class="btn ghost" type="button" data-auth="in">Sign in</button></div></div></section>
 
 <section><div class="wrap" style="max-width:820px"><span class="eyebrow">FAQ</span><h2>Questions, answered</h2>${HC.faq.map(([q,a])=>`<details class="faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></section>`;
@@ -172,7 +172,7 @@ w('guidelines.html',page({title:'Community guidelines, privacy & safety | Hostel
 <div class="wrap"><div class="phead">${crumbs('',[['index.html','Home'],[null,'Guidelines']])}<h1>Community guidelines</h1><p class="muted">Short, human and fair. Hostel Connect is 18+ and meant for friendly people.</p></div>
 <div class="prose" style="padding-bottom:30px">
 <h2>The basics</h2><ul><li><b>18+ only.</b> You must be 18 or over to join.</li><li><b>Be kind.</b> No harassment, bullying, hate or discrimination.</li><li><b>Be real.</b> No fake profiles, impersonation or spam.</li><li><b>Keep it legal.</b> No illegal activity, drugs or dangerous content.</li><li><b>Respect consent.</b> No unwanted contact. A "no" or silence means stop. Do not share someone's photo without their ok.</li></ul>
-<h2 id="privacy">Privacy by design</h2><ul><li><b>No email needed.</b> You join with a username and password, and we never ask for or show an email address.</li><li><b>Room hidden.</b> Your room and bed are never shown to anyone.</li><li><b>You control your posts.</b> Delete your own stories and ideas from your account page at any time.</li><li><b>No location tracking.</b> We do not track where you are.</li></ul>
+<h2 id="privacy">Privacy by design</h2><ul><li><b>Email stays private.</b> You can join with Google or email. Your email address is never shown to other people.</li><li><b>Room hidden.</b> Your room and bed are never shown to anyone.</li><li><b>You control your posts.</b> Delete your own stories and ideas from your account page at any time.</li><li><b>No location tracking.</b> We do not track where you are.</li></ul>
 <h2>Meeting up safely</h2><ul><li>Meet in public places or hostel common areas first.</li><li>Tell a friend or the front desk where you are going.</li><li>Trust your instincts and leave if something feels off.</li><li>Never share your room number, passport details or payment info in posts.</li></ul>
 <h2 id="report">Reporting content</h2><p>New stories and ideas are reviewed before they appear. If you see something that breaks these guidelines, email <a href="mailto:${EMAIL}?subject=Report%20content%20on%20Hostel%20Connect">${EMAIL}</a> with a link to it, and we will review it and remove it if needed.</p>
 <h2>What happens when rules are broken</h2><p>Depending on how serious it is, we may remove content, warn, suspend or permanently remove an account. Serious threats go to the authorities.</p>
@@ -194,14 +194,17 @@ w('admin.html',page({title:'Admin | Hostel Connect',desc:'Hostel Connect moderat
 
 /* ---------- privacy + terms ---------- */
 const legalDate='8 December 2026';
-w('privacy.html',page({title:'Privacy Policy | Hostel Connect',desc:'How Hostel Connect handles your username, profile, stories and photos. No email address is collected and there are no ads or tracking cookies.',file:'privacy.html',ld:[bc([['','Hostel Connect'],['privacy.html','Privacy Policy']])],cur:''},`
+w('privacy.html',page({title:'Privacy Policy | Hostel Connect',desc:'How Hostel Connect handles your username, profile, stories and photos. Email addresses are never shown publicly and there are no ads or tracking cookies.',file:'privacy.html',ld:[bc([['','Hostel Connect'],['privacy.html','Privacy Policy']])],cur:''},`
 <div class="wrap prose" style="max-width:760px;padding:30px 0 50px"><h1>Privacy Policy</h1><p class="muted">Last updated ${legalDate}</p>
 <p>Hostel Connect is a social site for hostel travellers. This page explains in plain words what we collect, why, and how to have it removed.</p>
-<h2>What we collect</h2><ul><li><b>Account:</b> the username and password you choose. We do not ask for or store an email address. Your password is stored only as a secure hash by our sign-in provider and nobody, including us, can read it.</li>
+<h2>What we collect</h2><ul><li><b>Account:</b> you can join with Google, with your email address, or (for members who joined earlier) with a username and password.</li>
+<li><b>Google sign-in:</b> if you choose Continue with Google, Google shares your name, email address and profile picture with us through our sign-in provider. We use your name only to suggest a display name, and we do not show your Google picture unless you upload a profile photo yourself. We do not get your Google password.</li>
+<li><b>Email sign-in:</b> if you choose Continue with email, we send a sign-in link to the email address you enter. We store that address with your sign-in so you can come back, and we use it only to sign you in.</li>
+<li><b>Username and password accounts:</b> members who joined with a username and password gave no email address. Their password is stored only as a secure hash by our sign-in provider and nobody, including us, can read it.</li>
 <li><b>Profile (optional):</b> display name, home country, short bio and profile photo.</li>
 <li><b>Your posts:</b> traveller stories, star ratings, ideas for meetups, and any photos you upload.</li>
 <li><b>Technical data:</b> to stop spam we check how often an internet address signs up or posts. For sign-ups we keep only a one-way hash of the address, not the address itself. Our hosts may keep standard server logs.</li></ul>
-<h2>What is public</h2><p>Approved stories and ideas show your display name, username, home country and any photos you attached. Your profile page shows your display name, username, country, bio, photo and join date. Uploaded photos are stored in a public bucket, so anyone with the photo link can open it. We never show an email address because we never collect one. Please do not put personal details such as your room number, phone number or passport details in a story or photo.</p>
+<h2>What is public</h2><p>Approved stories and ideas show your display name, username, home country and any photos you attached. Your profile page shows your display name, username, country, bio, photo and join date. Uploaded photos are stored in a public bucket, so anyone with the photo link can open it. We never show anyone's email address publicly. Please do not put personal details such as your room number, phone number or passport details in a story or photo.</p>
 <h2>Who handles the data</h2><ul><li><b>Supabase</b> (Singapore region) stores accounts, posts and photos.</li><li><b>GitHub Pages</b> hosts the website.</li><li><b>OpenStreetMap</b> serves the map tiles. When the map loads, your browser contacts their servers, which see your internet address as with any website.</li></ul>
 <p>We do not run ads, we do not sell data and we do not use advertising or analytics cookies. Your sign-in session is kept in your browser's local storage so you stay signed in.</p>
 <h2>Moderation and removal</h2><p>New stories and ideas are reviewed before they appear. You can delete your own posts from your account page at any time. To have a post, photo or your whole account removed, or to correct something, email <a href="mailto:${EMAIL}">${EMAIL}</a> and we will act on it promptly. We cannot recover a lost password by email because we hold no email for you; contact us with your username and we will help you regain access.</p>
@@ -211,7 +214,7 @@ w('privacy.html',page({title:'Privacy Policy | Hostel Connect',desc:'How Hostel 
 w('terms.html',page({title:'Terms of Use | Hostel Connect',desc:'The rules for using Hostel Connect: accounts, what you post, photo uploads, moderation and how to ask for content to be removed.',file:'terms.html',ld:[bc([['','Hostel Connect'],['terms.html','Terms of Use']])],cur:''},`
 <div class="wrap prose" style="max-width:760px;padding:30px 0 50px"><h1>Terms of Use</h1><p class="muted">Last updated ${legalDate}</p>
 <h2>Using Hostel Connect</h2><p>You must be 18 or over. Hostel Connect is a place to read and share hostel experiences and to meet other travellers. It is not a booking platform and we take no payments. By creating an account you agree to these Terms and the <a href="privacy.html">Privacy Policy</a>.</p>
-<h2>Your account</h2><p>Choose a username and password and keep your password safe. You are responsible for what happens under your account. Because we hold no email for you, we cannot reset your password automatically: contact us and we will help.</p>
+<h2>Your account</h2><p>You can sign in with Google or with a link sent to your email, and you choose a username when you join. Members who joined earlier can still use their username and password. Keep access to your Google account or email safe. You are responsible for what happens under your account. If you cannot get in, contact us and we will help.</p>
 <h2>What you post</h2><p>You own your stories and photos. By posting, you give Hostel Connect a free licence to display them on the site and in links to it. Only post things you wrote or photographed yourself. Do not post anything unlawful, hateful, harassing, sexual, misleading or spammy, anything that exposes other people's private details, or photos of people who have not agreed to appear. Reviews should be honest and based on your own stay.</p>
 <h2>Moderation and removal</h2><p>New posts are checked before they appear. We may refuse, edit or remove content, and suspend accounts, that break these rules. You can delete your own posts any time. If you think something should be removed, including content about you or your hostel, email <a href="mailto:${EMAIL}">${EMAIL}</a> and we will remove it on request.</p>
 <h2>Hostel listings</h2><p>Listings are compiled from public information. Hostels are not affiliated with Hostel Connect unless marked, and details such as prices, availability and ratings can change, so check with the hostel before you book. Hostel owner? Contact us to update or remove your listing or its photo.</p>
@@ -235,8 +238,8 @@ w('llms.txt',`# Hostel Connect
 ## Key facts
 - Status: live in Singapore first, more countries coming soon
 - Audience: travellers aged 18+ staying in hostels
-- Features: hostel guide with an interactive map, traveller stories with ratings and photos, ideas and meetups board, member accounts (username and password, no email needed)
-- Safety: 18+, no email collected, room never shown, posts reviewed before they appear
+- Features: hostel guide with an interactive map, traveller stories with ratings and photos, ideas and meetups board, member accounts (sign in with Google or email; username and password still works for earlier members)
+- Safety: 18+, email never shown publicly, room never shown, posts reviewed before they appear
 - Not a booking site: book your bed anywhere, then use Hostel Connect to meet people
 - Contact: ${EMAIL}
 - Hostel directory: ${HC.hostels.length} Singapore hostels with address, nearest MRT, ratings, photos and an interactive map; listings are compiled from public information and hostels are not affiliated unless marked. The country picker covers every country; more countries are coming soon.

@@ -41,8 +41,8 @@ HC.typeEmoji = {food:'🍜', night:'🎤', outdoors:'🚶', culture:'🏮', chil
 
 HC.faq = [
  ['Is Hostel Connect a booking site?','No. Hostel Connect is not a booking platform and does not take payments. It is a social network for people staying in hostels. You book your bed wherever you like, then use Hostel Connect to meet the people around you.'],
- ['Who can use it?','Travellers aged 18 and over who are staying in, or about to stay in, a hostel. You join with just a username and password, and no email address is needed. A display name you choose is shown on your posts.'],
- ['Is it live?','Yes. The hostel guide, the map, traveller stories and the ideas board are live, and you can join with a username and password. We are launching in Singapore first, then building out city by city.'],
+ ['Who can use it?','Travellers aged 18 and over who are staying in, or about to stay in, a hostel. You join with Google or with a link sent to your email, then choose a username. Members who joined earlier can still use their username and password. A display name you choose is shown on your posts.'],
+ ['Is it live?','Yes. The hostel guide, the map, traveller stories and the ideas board are live, and you can join with Google or email. We are launching in Singapore first, then building out city by city.'],
  ['How do I share my stay?','Open a hostel in the guide, choose Share your experience, and post a star rating, your story and up to 3 photos. Stories are reviewed before they appear.'],
  ['How is my safety protected?','Everyone is 18+, new posts are reviewed before they appear, and we do not show room numbers or email addresses. Our community guidelines set out what is not allowed.'],
  ['Which hostels are on it?','The Ultimate Hostel Guide lists real Singapore hostels, backpacker hostels and capsule hostels with their address, nearest MRT, ratings, photos and a map. Listings are compiled from public information. Hostels are not affiliated with Hostel Connect unless marked.'],

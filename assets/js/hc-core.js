@@ -23,7 +23,7 @@ const errText = e => { const m=(e&&e.message)||''; if(/cooldown/i.test(m)) retur
 /* ---------- Supabase (lazy loaded) ---------- */
 let sbP=null;
 function loadScript(src){ return new Promise((res,rej)=>{ const s=document.createElement('script'); s.src=src; s.onload=res; s.onerror=()=>rej(new Error('load '+src)); document.head.appendChild(s); }); }
-function sb(){ if(!sbP) sbP = loadScript(ROOT+'assets/vendor/supabase/supabase.js?v=2').then(()=>window.supabase.createClient(CFG.url,CFG.key,{auth:{storageKey:'hc-auth',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}})); return sbP; }
+function sb(){ if(!sbP) sbP = loadScript(ROOT+'assets/vendor/supabase/supabase.js?v=2').then(()=>window.supabase.createClient(CFG.url,CFG.key,{auth:{storageKey:'hc-auth',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}})); return sbP; }
 async function rpc(name,args){ const c=await sb(); const {data,error}=await c.rpc(name,args||{}); if(error) throw error; return data; }
 async function fn(name,body,withAuth){
   const c=await sb(); let token=CFG.key;
@@ -42,11 +42,15 @@ function emit(){ A.cbs.forEach(cb=>{ try{cb(A);}catch(e){console.error(e);} }); 
 async function loadProfile(){ try{ A.profile = await rpc('hc_my_profile'); }catch(e){ A.profile=null; } try{ if(A.profile) localStorage.setItem('hc-me',JSON.stringify({u:A.profile.username})); else localStorage.removeItem('hc-me'); }catch(e){} }
 async function initAuth(){
   paintAuth();
-  if(localStorage.getItem('hc-auth')){
+  const back = /(^|[#&?])(access_token|error_description|error_code)=/.test(location.hash+location.search);
+  A.callbackError = back ? callbackError() : '';
+  if(localStorage.getItem('hc-auth') || back){
     try{ const c=await sb(); const {data}=await c.auth.getSession(); if(data.session){ A.user=data.session.user; await loadProfile(); } }catch(e){}
-    try{ (await sb()).auth.onAuthStateChange((ev)=>{ if(ev==='SIGNED_OUT'){ A.user=null; A.profile=null; paintAuth(); emit(); } }); }catch(e){}
+    try{ (await sb()).auth.onAuthStateChange((ev,sess)=>{ if(ev==='SIGNED_OUT'){ A.user=null; A.profile=null; paintAuth(); emit(); } else if(sess&&sess.user&&(!A.user||A.user.id!==sess.user.id)){ A.user=sess.user; loadProfile().then(()=>{ paintAuth(); emit(); maybeOnboard(); }); } }); }catch(e){}
   }
   A.ready=true; paintAuth(); emit();
+  if(A.callbackError){ cleanUrl(); setTimeout(()=>{ toast(A.callbackError); },400); }
+  maybeOnboard();
 }
 async function signInUser(username,password){
   if(!USER_RE.test(username)) throw new Error('Wrong username or password.');
@@ -62,13 +66,89 @@ async function signInEmail(email,password){
   A.user=data.user; await loadProfile(); paintAuth(); emit(); return data.user;
 }
 async function signOut(){ try{ const c=await sb(); await c.auth.signOut(); }catch(e){} A.user=null; A.profile=null; try{localStorage.removeItem('hc-me');}catch(e){} paintAuth(); emit(); }
+/* ---------- Google and email sign-in ---------- */
+const SITE_HOSTS=['hostelconnect.org','www.hostelconnect.org'];
+function returnUrl(){ // the page the person was on, on hostelconnect.org (hash dropped: tabs use it)
+  const host=SITE_HOSTS.includes(location.hostname)?location.hostname:'hostelconnect.org';
+  return 'https://'+host+location.pathname+location.search;
+}
+function callbackError(){
+  const q=new URLSearchParams((location.hash||'').replace(/^#/,'')+'&'+(location.search||'').replace(/^\?/,''));
+  const code=q.get('error_code')||'', desc=(q.get('error_description')||'').replace(/\+/g,' '), err=q.get('error')||'';
+  if(!err && !code && !desc) return '';
+  if(/expired|otp_expired/i.test(code+' '+desc)) return 'That sign-in link has expired or was already used. Please ask for a new one.';
+  if(/access_denied/i.test(err)) return 'Sign-in was cancelled.';
+  return 'Sign-in did not finish. Please try again.';
+}
+function cleanUrl(){ try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} }
+function friendlyAuthError(e,kind){
+  const m=((e&&(e.message||e.error_description))||'')+' '+((e&&e.code)||''); const st=e&&e.status;
+  if(/provider is not enabled|unsupported provider|provider.*disabled/i.test(m)) return kind==='google'?'Google sign-in is not switched on yet. Please use email for now, or try again later.':'This sign-in method is not available yet.';
+  if(/redirect/i.test(m) && /not allowed|invalid/i.test(m)) return 'Sign-in is not allowed from this address yet. Please try again from hostelconnect.org.';
+  if(/rate limit|too many|over_email_send_rate_limit|429/i.test(m) || st===429) return 'Too many attempts. Please wait a few minutes and try again.';
+  if(/invalid.*email|email.*invalid|unable to validate email/i.test(m)) return 'Please enter a valid email address.';
+  if(/signups not allowed|signup_disabled/i.test(m)) return 'New sign-ups are paused right now. Please try again later.';
+  if(/failed to fetch|networkerror|load failed/i.test(m)) return 'Could not reach the sign-in service. Check your connection and try again.';
+  if(/smtp|error sending|email.*send/i.test(m)) return 'We could not send the email right now. Please try again in a few minutes.';
+  return 'Something went wrong. Please try again.';
+}
+const EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+async function googleSignIn(){
+  const c=await sb();
+  const {data,error}=await c.auth.signInWithOAuth({provider:'google',options:{redirectTo:returnUrl(),skipBrowserRedirect:true,queryParams:{prompt:'select_account'}}});
+  if(error) throw error;
+  if(!data||!data.url) throw new Error('no url');
+  // make sure the provider is really available before leaving the page, so a disabled provider shows a friendly message
+  try{ const r=await fetch(data.url,{method:'GET',redirect:'manual'}); if(r.type!=='opaque' && r.status>=400){ let j={}; try{ j=await r.json(); }catch(x){} const er=new Error(j.msg||j.error_description||j.message||('HTTP '+r.status)); er.status=r.status; throw er; } }catch(e){ if(e && e.status) throw e; }
+  location.assign(data.url);
+}
+async function emailLinkSignIn(email){
+  const c=await sb();
+  const {error}=await c.auth.signInWithOtp({email,options:{emailRedirectTo:returnUrl(),shouldCreateUser:true}});
+  if(error) throw error;
+}
+
+/* ---------- onboarding for first-time Google / email users ---------- */
+const OWNER_EMAIL='ianjameslaird@gmail.com';
+function needsOnboarding(){ return !!(A.user && !A.profile && !/@members\.hostelconnect\.org$/i.test(A.user.email||'') && (A.user.email||'').toLowerCase()!==OWNER_EMAIL); }
+function googleName(){ const m=(A.user&&A.user.user_metadata)||{}; let n=m.full_name||m.name||[m.given_name,m.family_name].filter(Boolean).join(' ')||''; n=String(n).trim().slice(0,40); return n; }
+let onboardingShown=false;
+function maybeOnboard(){ if(!A.ready||!needsOnboarding()||onboardingShown) return; if(document.body.dataset.page==='admin') return; onboardingShown=true; onboardingModal(); }
+function onboardingModal(){
+  const html=`<h3>Welcome! Finish setting up</h3><p class="muted small">Choose how you appear on Hostel Connect. Your email address is never shown.</p>
+  <form id="obf" novalidate>
+   <div class="field"><label for="ou">Username</label><input id="ou" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" required placeholder="3 to 20 letters, numbers, _ or ."><div class="hint" id="ou-h"></div></div>
+   <div class="field"><label for="od">Display name <span class="muted small">(shown on your posts)</span></label><input id="od" maxlength="40" autocomplete="nickname" value="${esc(googleName())}"></div>
+   <div class="field"><label>Home country <span class="muted small">(optional)</span></label><div id="oc"></div></div>
+   <label class="check"><input type="checkbox" id="oa" required>I agree to the <a href="${ROOT}terms.html" target="_blank" rel="noopener">Terms</a> and <a href="${ROOT}privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and I am 18 or over.</label>
+   <div class="err" id="oe" role="alert"></div>
+   <div class="row"><button class="btn" type="submit" id="osub">Create my profile</button><button class="btn ghost" type="button" id="ocancel">Cancel and sign out</button></div>
+  </form>`;
+  ui().modal(html,sh=>{
+    const cp=countryPicker($('#oc',sh),{placeholder:'Select a country'}); const ou=$('#ou',sh); ou.focus();
+    ou.onblur=async()=>{ const v=ou.value.trim(); const h=$('#ou-h',sh); if(!v){h.textContent='';return;} if(!USER_RE.test(v)){ h.textContent='3 to 20 characters: letters, numbers, underscore or dot.'; h.className='hint bad'; return; } try{ const ok=await rpc('hc_username_available',{p_username:v}); h.textContent=ok?'\u2713 Available':'That username is taken.'; h.className='hint '+(ok?'good':'bad'); }catch(e){} };
+    $('#ocancel',sh).onclick=async()=>{ ui().closeModal(); onboardingShown=false; await signOut(); toast('Signed out. You can finish setting up next time you sign in.'); };
+    $('#obf',sh).onsubmit=async e=>{ e.preventDefault(); const err=$('#oe',sh); err.textContent=''; const u=ou.value.trim(); const btn=$('#osub',sh);
+      if(!USER_RE.test(u)){ err.textContent='Username must be 3 to 20 characters: letters, numbers, underscore or dot.'; return; }
+      if(!$('#oa',sh).checked){ err.textContent='Please tick the box to agree to the Terms and Privacy Policy.'; return; }
+      btn.disabled=true; btn.textContent='One moment\u2026';
+      try{ await rpc('hc_complete_signup',{p_username:u,p_display:$('#od',sh).value.trim(),p_country:cp.get()||'',p_agree:true});
+        await loadProfile(); if(!A.profile) throw new Error('profile missing');
+        paintAuth(); ui().closeModal(); onboardingShown=false; toast('Welcome to Hostel Connect, '+A.profile.username+'!'); emit();
+        if(/account/.test(document.body.dataset.page)) location.reload();
+      }catch(ex){ const m=(ex&&ex.message)||''; err.textContent=/username taken/i.test(m)?'That username is taken. Please choose another.':/username reserved/i.test(m)?'That username is reserved. Please choose another.':/username format/i.test(m)?'Username must be 3 to 20 characters: letters, numbers, underscore or dot.':/too many/i.test(m)?'Too many sign-ups right now. Please try again later.':/not available for this account/i.test(m)?'This account cannot create a member profile here.':'Could not create your profile. Please try again.'; btn.disabled=false; btn.textContent='Create my profile'; }
+    };
+  });
+}
+
 function paintAuth(){
   const el=$('#auth-area'); if(!el) return;
   let name=A.profile&&A.profile.username; if(!name&&!A.ready){ try{ const m=JSON.parse(localStorage.getItem('hc-me')||'null'); if(m) name=m.u; }catch(e){} }
   el.innerHTML = name ? `<a class="btn sm ghost" href="${ROOT}account.html" aria-label="Your account">🙂 ${esc(name)}</a>`
+    : (A.user && needsOnboarding()) ? `<button class="btn sm" type="button" data-onboard>Finish setup</button>`
     : `<button class="btn sm ghost" type="button" data-auth="in">Sign in</button><button class="btn sm" type="button" data-auth="up">Join</button>`;
 }
-document.addEventListener('click',e=>{ const b=e.target.closest('[data-auth]'); if(b){ e.preventDefault(); authModal(b.dataset.auth==='up'?'up':'in'); } const so=e.target.closest('[data-signout]'); if(so){ e.preventDefault(); signOut().then(()=>{ toast('Signed out.'); if(/account|admin/.test(document.body.dataset.page)) location.reload(); }); } });
+document.addEventListener('click',e=>{ const ob=e.target.closest('[data-onboard]'); if(ob){ e.preventDefault(); onboardingShown=true; onboardingModal(); return; } const b=e.target.closest('[data-auth]'); if(b){ e.preventDefault(); authModal(b.dataset.auth==='up'?'up':'in'); } const so=e.target.closest('[data-signout]'); if(so){ e.preventDefault(); signOut().then(()=>{ toast('Signed out.'); if(/account|admin/.test(document.body.dataset.page)) location.reload(); }); } });
 
 /* ---------- country picker (searchable, all 249 countries with flags) ---------- */
 function countryPicker(host,o){
@@ -124,41 +204,64 @@ function avatarHtml(m,sz){ sz=sz||36; if(m.avatar_path) return `<img class="mav"
   const n=(m.display_name||m.username||'?').trim(); let h=0; for(const ch of (m.username||n)) h=(h*31+ch.charCodeAt(0))%997; return `<span class="mav ini" style="width:${sz}px;height:${sz}px;background:${COLORS[h%COLORS.length]};font-size:${Math.round(sz*.45)}px" aria-hidden="true">${esc(n[0].toUpperCase())}</span>`; }
 const flagOf = c => c? `<span title="${esc(HC.countryName(c))}">${HC.countryFlag(c)}</span>`:'';
 
-/* ---------- auth modal ---------- */
-function authModal(mode,done){
-  mode=mode||'in';
-  const html=m=>`<div class="tabs2" role="tablist"><button class="tab" role="tab" type="button" data-m="in" aria-selected="${m==='in'}">Sign in</button><button class="tab" role="tab" type="button" data-m="up" aria-selected="${m==='up'}">Join</button></div>
-  <form id="authf" novalidate>
-   <div class="field"><label for="au">Username</label><input id="au" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" required placeholder="3 to 20 letters, numbers, _ or ."><div class="hint" id="au-h"></div></div>
-   <div class="field"><label for="ap">Password</label><input id="ap" name="password" type="password" autocomplete="${m==='up'?'new-password':'current-password'}" minlength="8" maxlength="72" required placeholder="${m==='up'?'At least 8 characters':''}"></div>
-   ${m==='up'?`<div class="field"><label for="ad">Display name <span class="muted small">(optional, shown on your posts)</span></label><input id="ad" maxlength="40" autocomplete="nickname" placeholder="Defaults to your username"></div>
-   <div class="field"><label>Home country <span class="muted small">(optional)</span></label><div id="ac"></div></div>
-   <label class="check"><input type="checkbox" id="aa" required>I agree to the <a href="${ROOT}terms.html" target="_blank" rel="noopener">Terms</a> and <a href="${ROOT}privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and I am 18 or over.</label>
-   <div class="vh" aria-hidden="true"><label>Leave this empty<input id="ahp" tabindex="-1" autocomplete="off"></label></div>`:''}
-   <div class="err" id="ae" role="alert"></div>
-   <div class="row"><button class="btn" type="submit" id="asub">${m==='up'?'Create account':'Sign in'}</button><button class="btn ghost" type="button" data-close>Cancel</button></div>
-   <p class="hint">${m==='up'?'No email needed. Pick a username and password. Keep your password safe: there is no email reset.':`Forgot your password? Email <a href="mailto:${HC.email}?subject=Hostel%20Connect%20password%20reset">${HC.email}</a> with your username and we will help.`}</p>
-  </form>`;
-  function paint(m,sh){
-    sh.innerHTML=html(m); let cp=null; if(m==='up') cp=countryPicker($('#ac',sh),{placeholder:'Select a country'});
-    $$('[data-m]',sh).forEach(b=>b.onclick=()=>paint(b.dataset.m,sh)); $('[data-close]',sh).onclick=ui().closeModal;
-    const au=$('#au',sh); if(au) au.focus();
-    if(m==='up') au.onblur=async()=>{ const v=au.value.trim(); const h=$('#au-h',sh); if(!v){h.textContent='';return;} if(!USER_RE.test(v)){ h.textContent='3 to 20 characters: letters, numbers, underscore or dot.'; h.className='hint bad'; return; } try{ const ok=await rpc('hc_username_available',{p_username:v}); h.textContent=ok?'✓ Available':'That username is taken.'; h.className='hint '+(ok?'good':'bad'); }catch(e){} };
-    $('#authf',sh).onsubmit=async e=>{ e.preventDefault(); const err=$('#ae',sh); err.textContent=''; const u=au.value.trim(), p=$('#ap',sh).value; const btn=$('#asub',sh);
-      if(!USER_RE.test(u)){ err.textContent='Username must be 3 to 20 characters: letters, numbers, underscore or dot.'; return; }
-      if(p.length<8){ err.textContent='Password must be at least 8 characters.'; return; }
-      btn.disabled=true; btn.textContent='One moment…';
-      try{
-        if(m==='up'){ if(!$('#aa',sh).checked){ err.textContent='Please tick the box to agree to the Terms and Privacy Policy.'; btn.disabled=false; btn.textContent='Create account'; return; }
-          await fn('hc-signup',{username:u,password:p,agree:true,hp:$('#ahp',sh).value}); await signInUser(u,p);
-          const dn=$('#ad',sh).value.trim(), cc=cp.get(); if(dn||cc){ try{ await rpc('hc_update_profile',{p_display:dn||u,p_country:cc||'',p_bio:'',p_avatar:''}); await loadProfile(); paintAuth(); }catch(e){} }
-          toast('Welcome to Hostel Connect, '+(A.profile?A.profile.username:u)+'!'); }
-        else { await signInUser(u,p); toast('Signed in. Welcome back!'); }
-        ui().closeModal(); if(done) done(); }
-      catch(ex){ err.textContent=ex.message||'Something went wrong.'; btn.disabled=false; btn.textContent=m==='up'?'Create account':'Sign in'; }
-    };
+/* ---------- sign-in panel (Google, email link, username) used by the modal and account page ---------- */
+const G_ICON='<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.2C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.5 28.6A14.5 14.5 0 0 1 9.7 24c0-1.6.3-3.1.8-4.6l-7.9-6.2A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.3 0 11.6-2.1 15.5-5.8l-7.7-6c-2.1 1.4-4.8 2.3-7.8 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.2C6.5 42.6 14.6 48 24 48z"/></svg>';
+function signinPanel(host,o){
+  o=o||{}; let view='main', sentTo='';
+  const done=()=>{ if(o.onDone) o.onDone(); };
+  function main(){
+    host.innerHTML=`<div class="signin-panel">
+    ${o.title===false?'':`<h2 class="sp-title">${esc(o.title||'Sign in or join')}</h2>`}
+    <p class="muted small">Use Google or your email. New here? You will pick a username next. Your email is never shown publicly.</p>
+    <button class="btn google-btn" type="button" id="gbtn">${G_ICON}<span>Continue with Google</span></button>
+    <div class="sp-or"><span>or</span></div>
+    <form id="emf" novalidate>
+      <div class="field"><label for="emem">Email address</label><input id="emem" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required></div>
+      <button class="btn sun sp-full" type="submit" id="embtn">Continue with email</button>
+      <p class="hint">We email you a sign-in link. No password needed.</p>
+    </form>
+    <div class="err" id="sperr" role="alert"></div>
+    <details class="sp-user"><summary>Sign in with username</summary>
+      <form id="unf" novalidate>
+        <div class="field"><label for="au">Username</label><input id="au" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" required></div>
+        <div class="field"><label for="ap">Password</label><input id="ap" type="password" autocomplete="current-password" maxlength="72" required></div>
+        <div class="err" id="unerr" role="alert"></div>
+        <button class="btn ghost sm" type="submit" id="unbtn">Sign in</button>
+        <p class="hint">For members who joined with a username and password. Forgot your password? Email <a href="mailto:${HC.email}?subject=Hostel%20Connect%20password%20reset">${HC.email}</a> with your username.</p>
+      </form>
+    </details>
+    <p class="hint">By continuing you agree to the <a href="${ROOT}terms.html" target="_blank" rel="noopener">Terms</a> and <a href="${ROOT}privacy.html" target="_blank" rel="noopener">Privacy Policy</a>. Hostel Connect is 18+.</p>
+    ${o.modal?'<div class="row" style="margin-top:6px"><button class="btn ghost sm" type="button" data-close>Cancel</button></div>':''}</div>`;
+    if(o.modal) $('[data-close]',host).onclick=ui().closeModal;
+    const err=$('#sperr',host);
+    $('#gbtn',host).onclick=async()=>{ err.textContent=''; const b=$('#gbtn',host); b.disabled=true; b.querySelector('span').textContent='Connecting to Google…';
+      try{ await googleSignIn(); }catch(ex){ err.textContent=friendlyAuthError(ex,'google'); b.disabled=false; b.querySelector('span').textContent='Continue with Google'; } };
+    $('#emf',host).onsubmit=async e=>{ e.preventDefault(); err.textContent=''; const em=$('#emem',host).value.trim();
+      if(!EMAIL_RE.test(em) || em.length>254){ err.textContent='Please enter a valid email address.'; return; }
+      const b=$('#embtn',host); b.disabled=true; b.textContent='Sending…';
+      try{ await emailLinkSignIn(em); sentTo=em; sent(); }
+      catch(ex){ err.textContent=friendlyAuthError(ex,'email'); b.disabled=false; b.textContent='Continue with email'; } };
+    $('#unf',host).onsubmit=async e=>{ e.preventDefault(); const ue=$('#unerr',host); ue.textContent=''; const u=$('#au',host).value.trim(), p=$('#ap',host).value; const b=$('#unbtn',host);
+      if(!USER_RE.test(u) || !p){ ue.textContent='Wrong username or password.'; return; }
+      b.disabled=true; b.textContent='One moment…';
+      try{ await signInUser(u,p); toast('Signed in. Welcome back!'); if(o.modal) ui().closeModal(); done(); }
+      catch(ex){ ue.textContent=ex.message||'Wrong username or password.'; b.disabled=false; b.textContent='Sign in'; } };
   }
-  ui().modal('<div id="authwrap"></div>',sh=>paint(mode,sh));
+  function sent(){
+    host.innerHTML=`<div class="signin-panel sp-sent"><div class="big" aria-hidden="true">📬</div><h2 class="sp-title">Check your inbox</h2>
+      <p>We sent a sign-in link to <b>${esc(sentTo)}</b>. Open it on this device to finish signing in. The link can take a minute to arrive, so check your spam folder too.</p>
+      <div class="err" id="rserr" role="alert"></div>
+      <div class="row" style="justify-content:center"><button class="btn ghost sm" type="button" id="resend">Send again</button><button class="btn ghost sm" type="button" id="other">Use a different email</button></div></div>`;
+    $('#other',host).onclick=()=>main();
+    $('#resend',host).onclick=async()=>{ const b=$('#resend',host), er=$('#rserr',host); er.textContent=''; b.disabled=true; b.textContent='Sending…';
+      try{ await emailLinkSignIn(sentTo); b.textContent='Sent'; toast('Sign-in link sent again.'); setTimeout(()=>{ b.disabled=false; b.textContent='Send again'; },20000); }
+      catch(ex){ er.textContent=friendlyAuthError(ex,'email'); b.disabled=false; b.textContent='Send again'; } };
+  }
+  main();
+}
+function authModal(mode,done){
+  if(A.user && needsOnboarding()){ onboardingShown=true; onboardingModal(); return; }
+  ui().modal('<div id="authwrap"></div>',sh=>{ signinPanel($('#authwrap',sh),{modal:true,onDone:()=>{ if(done) done(); }}); });
 }
 function requireAuth(done,msg){ if(A.profile) return done(); authModal('in',()=>done()); if(msg) setTimeout(()=>toast(msg),50); }
 
@@ -178,7 +281,7 @@ async function listStories(el,o){ o=o||{}; el.innerHTML='<p class="muted">Loadin
 function starInput(host,name){ host.innerHTML=`<fieldset class="starfs"><legend>Your rating</legend>${[1,2,3,4,5].map(i=>`<input type="radio" name="${name}" id="${name}${i}" value="${i}" ${i===5?'':''}><label for="${name}${i}" title="${i} star${i>1?'s':''}"><span class="vh">${i} star${i>1?'s':''}</span><span aria-hidden="true">★</span></label>`).join('')}</fieldset>`; }
 function storyForm(host,o){ o=o||{};
   function paint(){
-    if(!A.profile){ host.innerHTML=`<div class="card signin-cta"><h3>Share your experience</h3><p class="muted">Sign in with a username and password to post a story, rate a hostel and add up to 3 photos. Stories appear after a quick check.</p><div class="row"><button class="btn" data-auth="in" type="button">Sign in</button><button class="btn ghost" data-auth="up" type="button">Join free</button></div></div>`; return; }
+    if(!A.profile){ host.innerHTML=`<div class="card signin-cta"><h3>Share your experience</h3><p class="muted">Sign in with Google or email to post a story, rate a hostel and add up to 3 photos. Stories appear after a quick check.</p><div class="row"><button class="btn" data-auth="in" type="button">Sign in</button><button class="btn ghost" data-auth="up" type="button">Join free</button></div></div>`; return; }
     host.innerHTML=`<form class="card" id="sf" novalidate><h3>Share your experience</h3>
     <div class="field"><label for="sh">Hostel</label><select id="sh" required ${o.hostel?'disabled':''}>${o.hostel?'':'<option value="">Choose a hostel</option>'}${HC.hostels.map(h=>`<option value="${h.slug}" ${h.slug===o.hostel?'selected':''}>${esc(h.name)} (${esc(h.area)})</option>`).join('')}</select></div>
     <div id="sstars"></div>
@@ -254,7 +357,9 @@ P.member=async function(){
 P.account=function(){
   const host=$('#account');
   function paint(){
-    if(!A.profile){ host.innerHTML=`<div class="card signin-cta"><h2 style="font-size:1.6rem">Your account</h2><p class="muted">Sign in or join with just a username and password. No email needed.</p><div class="row"><button class="btn" data-auth="in" type="button">Sign in</button><button class="btn ghost" data-auth="up" type="button">Join free</button></div></div>`; return; }
+    if(!A.profile && A.user && needsOnboarding()){ host.innerHTML=`<div class="card signin-cta"><h2 style="font-size:1.6rem">Almost there</h2><p class="muted">Finish setting up your profile to continue.</p><button class="btn" type="button" data-onboard>Finish setup</button> <button class="btn ghost" type="button" data-signout>Sign out</button></div>`; return; }
+    if(!A.profile && A.user){ host.innerHTML=`<div class="card signin-cta"><h2 style="font-size:1.6rem">Your account</h2><p class="muted">This sign-in has no Hostel Connect profile.</p><button class="btn ghost" type="button" data-signout>Sign out</button></div>`; return; }
+    if(!A.profile){ host.innerHTML=`<div class="card signin-cta" id="acct-signin"></div>`; signinPanel($('#acct-signin',host),{title:'Your account',onDone:()=>{}}); return; }
     const p=A.profile;
     host.innerHTML=`<div class="card"><div class="row" style="gap:16px;align-items:center;justify-content:space-between"><div class="row" style="gap:14px;align-items:center">${avatarHtml(p,64)}<div><h2 style="margin:0;font-size:1.6rem">${esc(p.display_name)}</h2><div class="muted">@${esc(p.username)} · Joined ${fmtDate(p.created_at)}</div></div></div>
     <div class="row"><a class="btn sm ghost" href="${ROOT}member.html?u=${encodeURIComponent(p.username)}">View public profile</a>${p.role==='admin'?`<a class="btn sm sun" href="${ROOT}admin.html">Admin</a>`:''}<button class="btn sm danger" type="button" data-signout>Sign out</button></div></div></div>
@@ -326,7 +431,7 @@ function hitCounter(){
   let seen=false; try{ seen=!!sessionStorage.getItem('hc-hit'); }catch(e){}
   const count=!bot&&!seen;
   fetch(CFG.url+'/rest/v1/rpc/hc_hit',{method:'POST',headers:{'Content-Type':'application/json',apikey:CFG.key,Authorization:'Bearer '+CFG.key},body:JSON.stringify({p_count:count})})
-    .then(r=>r.ok?r.json():Promise.reject()).then(n=>{ if(count){ try{ sessionStorage.setItem('hc-hit','1'); }catch(e){} } el.textContent='👀 '+Number(n).toLocaleString('en-US')+' visit'+(Number(n)===1?'':'s'); }).catch(()=>{});
+    .then(r=>r.ok?r.json():Promise.reject()).then(n=>{ if(count){ try{ sessionStorage.setItem('hc-hit','1'); }catch(e){} } el.innerHTML='<span class="visits-badge"><span aria-hidden="true">👀</span> '+esc(Number(n).toLocaleString('en-US'))+'</span><span class="visits-label">'+(Number(n)===1?'visit':'visits')+'</span>'; }).catch(()=>{});
 }
 document.addEventListener('DOMContentLoaded',()=>{
   initAuth(); (window.requestIdleCallback||(f=>setTimeout(f,300)))(hitCounter);

@@ -5,8 +5,8 @@
 ## Key facts
 - Status: live in Singapore first, more countries coming soon
 - Audience: travellers aged 18+ staying in hostels
-- Features: hostel guide with an interactive map, traveller stories with ratings and photos, ideas and meetups board, member accounts (username and password, no email needed)
-- Safety: 18+, no email collected, room never shown, posts reviewed before they appear
+- Features: hostel guide with an interactive map, traveller stories with ratings and photos, ideas and meetups board, member accounts (sign in with Google or email; username and password still works for earlier members)
+- Safety: 18+, email never shown publicly, room never shown, posts reviewed before they appear
 - Not a booking site: book your bed anywhere, then use Hostel Connect to meet people
 - Contact: hello@lightboxasia.com
 - Hostel directory: 58 Singapore hostels with address, nearest MRT, ratings, photos and an interactive map; listings are compiled from public information and hostels are not affiliated unless marked. The country picker covers every country; more countries are coming soon.
@@ -25,10 +25,10 @@
 No. Hostel Connect is not a booking platform and does not take payments. It is a social network for people staying in hostels. You book your bed wherever you like, then use Hostel Connect to meet the people around you.
 
 ### Who can use it?
-Travellers aged 18 and over who are staying in, or about to stay in, a hostel. You join with just a username and password, and no email address is needed. A display name you choose is shown on your posts.
+Travellers aged 18 and over who are staying in, or about to stay in, a hostel. You join with Google or with a link sent to your email, then choose a username. Members who joined earlier can still use their username and password. A display name you choose is shown on your posts.
 
 ### Is it live?
-Yes. The hostel guide, the map, traveller stories and the ideas board are live, and you can join with a username and password. We are launching in Singapore first, then building out city by city.
+Yes. The hostel guide, the map, traveller stories and the ideas board are live, and you can join with Google or email. We are launching in Singapore first, then building out city by city.
 
 ### How do I share my stay?
 Open a hostel in the guide, choose Share your experience, and post a star rating, your story and up to 3 photos. Stories are reviewed before they appear.
