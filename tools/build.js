@@ -11,6 +11,7 @@ function head({title,desc,file,rp='',index=true,ld=[],page,extra=''}){
   const url=BASE+file;
   return `<!doctype html>
 <html lang="en"><head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PBX6S2HT82"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PBX6S2HT82');</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
@@ -195,7 +196,7 @@ w('admin.html',page({title:'Admin | Hostel Connect',desc:'Hostel Connect moderat
 /* ---------- privacy + terms ---------- */
 const legalDate='8 December 2026';
 w('privacy.html',page({title:'Privacy Policy | Hostel Connect',desc:'How Hostel Connect handles your username, profile, stories and photos. Email addresses are never shown publicly and there are no ads or tracking cookies.',file:'privacy.html',ld:[bc([['','Hostel Connect'],['privacy.html','Privacy Policy']])],cur:''},`
-<div class="wrap prose" style="max-width:760px;padding:30px 0 50px"><h1>Privacy Policy</h1><p class="muted">Last updated ${legalDate}</p>
+<div class="wrap prose" style="max-width:760px;padding:30px 0 50px"><h1>Privacy Policy</h1><p class="muted">Last updated 14 December 2026</p>
 <p>Hostel Connect is a social site for hostel travellers. This page explains in plain words what we collect, why, and how to have it removed.</p>
 <h2>What we collect</h2><ul><li><b>Account:</b> you can join with Google, with your email address, or (for members who joined earlier) with a username and password.</li>
 <li><b>Google sign-in:</b> if you choose Continue with Google, Google shares your name, email address and profile picture with us through our sign-in provider. We use your name only to suggest a display name, and we do not show your Google picture unless you upload a profile photo yourself. We do not get your Google password.</li>
@@ -205,8 +206,9 @@ w('privacy.html',page({title:'Privacy Policy | Hostel Connect',desc:'How Hostel 
 <li><b>Your posts:</b> traveller stories, star ratings, ideas for meetups, and any photos you upload.</li>
 <li><b>Technical data:</b> to stop spam we check how often an internet address signs up or posts. For sign-ups we keep only a one-way hash of the address, not the address itself. Our hosts may keep standard server logs.</li></ul>
 <h2>What is public</h2><p>Approved stories and ideas show your display name, username, home country and any photos you attached. Your profile page shows your display name, username, country, bio, photo and join date. Uploaded photos are stored in a public bucket, so anyone with the photo link can open it. We never show anyone's email address publicly. Please do not put personal details such as your room number, phone number or passport details in a story or photo.</p>
+<h2>Google Analytics</h2><p>This site uses Google Analytics to collect anonymous usage statistics, such as your approximate location (country and city), the pages you view, your device and browser, and the site that referred you. Google Analytics uses cookies. We do not store your IP address ourselves, and we do not use Google Analytics to identify you. Google explains how it handles data in the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>. You can opt out of Google Analytics with the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google Analytics opt-out browser add-on</a>, or by blocking cookies in your browser.</p>
 <h2>Who handles the data</h2><ul><li><b>Supabase</b> (Singapore region) stores accounts, posts and photos.</li><li><b>GitHub Pages</b> hosts the website.</li><li><b>OpenStreetMap</b> serves the map tiles. When the map loads, your browser contacts their servers, which see your internet address as with any website.</li></ul>
-<p>We do not run ads, we do not sell data and we do not use advertising or analytics cookies. Your sign-in session is kept in your browser's local storage so you stay signed in.</p>
+<p>We do not run ads and we do not sell data. Your sign-in session is kept in your browser's local storage so you stay signed in.</p>
 <h2>Moderation and removal</h2><p>New stories and ideas are reviewed before they appear. You can delete your own posts from your account page at any time. To have a post, photo or your whole account removed, or to correct something, email <a href="mailto:${EMAIL}">${EMAIL}</a> and we will act on it promptly. We cannot recover a lost password by email because we hold no email for you; contact us with your username and we will help you regain access.</p>
 <h2>Hostel listings</h2><p>Hostel names, addresses, ratings and photos are compiled from public sources, and each photo links back to its source. Hostel owner? Email us to update or remove a listing or photo.</p>
 <h2>Age</h2><p>Hostel Connect is for people aged 18 and over.</p>
