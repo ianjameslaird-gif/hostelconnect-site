@@ -15,7 +15,7 @@ const vm = require('vm');
 const SITE = path.resolve(__dirname, '..');
 const DOMAIN = 'https://hostelconnect.org';
 const GA_ID = 'G-PBX6S2HT82';
-const VER = '7';
+const VER = '8';
 const TODAY = new Date().toISOString().slice(0, 10);
 
 const LANGS = [
@@ -623,6 +623,7 @@ function updateEnglishPages() {
     // Strip previous injected blocks for idempotency
     html = html.replace(/<!-- hc:hreflang -->[\s\S]*?<!-- \/hc:hreflang -->\n?/g, '');
     html = html.replace(/<!-- hc:lang-sw -->[\s\S]*?<!-- \/hc:lang-sw -->/g, '');
+    html = html.replace(/<div class="wrap"><!-- hc:foot-langs -->[\s\S]*?<!-- \/hc:foot-langs --><\/div>/g, '');
     html = html.replace(/<!-- hc:foot-langs -->[\s\S]*?<!-- \/hc:foot-langs -->\n?/g, '');
     html = html.replace(/<meta property="og:locale(?::alternate)?"[^>]*>\n?/g, '');
     html = html.replace(/<script src="(?:\.\.\/)?assets\/js\/i18n\.js\?v=\d+"(?: defer)?><\/script>\n?/g, '');
@@ -743,8 +744,12 @@ Hostel Connect is available in 6 languages, with full localized directories, all
 
 // Run all steps
 generateClientI18n();
-generateLocalizedSites();
+// Localized pages are produced by translating the CURRENT English pages in place
+// (tools/localize_pages.py), preserving the original layout. The old layout-rebuilding
+// generateLocalizedSites() is intentionally no longer called (it left blank text).
+
 updateEnglishPages();
+require('child_process').execFileSync('python3', [path.join(__dirname, 'localize_pages.py')], { stdio: 'inherit' });
 generateSitemap();
 updateLlmsTxt();
 console.log('DONE!');

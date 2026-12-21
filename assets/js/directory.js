@@ -21,8 +21,8 @@ const inCountry=()=>HC.hostels.filter(h=>!st.country||h.country===st.country);
 const cityList=()=>Array.from(new Set(inCountry().map(h=>h.city)));
 function filtered(){ const t=st.q.trim().toLowerCase();
   return inCountry().filter(h=>(!st.city||h.city===st.city)&&(!st.area||h.area===st.area)&&(!t||(h.name+' '+h.area+' '+(h.mrt||'')+' '+(h.address||'')).toLowerCase().includes(t))); }
-function ratingHtml(h){ const bits=[]; if(h.rating) bits.push(`<span class="rate" title="${esc(h.rating.source)}"><span class="stars" aria-hidden="true">★</span> <b>${h.rating.value}</b>/${h.rating.scale} <span class="muted small">(${h.rating.count} ${/Google/.test(h.rating.source)?'Google reviews':'reviews'})</span></span>`);
-  const s=stats[h.slug]; if(s) bits.push(`<span class="rate trav"><span class="stars" aria-hidden="true">★</span> <b>${s.avg}</b> <span class="muted small">(${s.count} traveller ${s.count==1?'story':'stories'})</span></span>`); return bits.join(' · '); }
+function ratingHtml(h){ const bits=[]; if(h.rating) bits.push(`<span class="rate" title="${esc(h.rating.source)}"><span class="stars" aria-hidden="true">★</span> <b>${h.rating.value}</b>/${h.rating.scale} <span class="muted small">(${h.rating.count} ${/Google/.test(h.rating.source)?'Google ':''}${T('reviewsWord',null,'reviews')})</span></span>`);
+  const s=stats[h.slug]; if(s) bits.push(`<span class="rate trav"><span class="stars" aria-hidden="true">★</span> <b>${s.avg}</b> <span class="muted small">(${s.count} ${T('reviewsWord',null,'traveller '+(s.count==1?'story':'stories'))})</span></span>`); return bits.join(' · '); }
 function cover(h,w){ if(h.photo) return `<img src="${ROOT}${h.photo}" alt="${esc(h.photoAlt||h.name)}" loading="lazy" decoding="async" width="${w||400}" height="${Math.round((w||400)*.6)}">`;
   const hue=Array.from(h.slug).reduce((a,c)=>(a*31+c.charCodeAt(0))%360,7); const ini=h.name.replace(/[^A-Za-z0-9 ]/g,'').split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase();
   return `<div class="ph-init" style="background:hsl(${hue} 70% 82%)" role="img" aria-label="${esc(h.name)} (no photo yet)"><span>${esc(ini)}</span></div>`; }

@@ -485,7 +485,7 @@ function hitCounter(){
   let seen=false; try{ seen=!!sessionStorage.getItem('hc-hit'); }catch(e){}
   const count=!bot&&!seen;
   fetch(CFG.url+'/rest/v1/rpc/hc_hit',{method:'POST',headers:{'Content-Type':'application/json',apikey:CFG.key,Authorization:'Bearer '+CFG.key},body:JSON.stringify({p_count:count})})
-    .then(r=>r.ok?r.json():Promise.reject()).then(n=>{ if(count){ try{ sessionStorage.setItem('hc-hit','1'); }catch(e){} } el.innerHTML='<span class="visits-badge"><span aria-hidden="true">👀</span> '+esc(Number(n).toLocaleString('en-US'))+'</span><span class="visits-label">'+(Number(n)===1?'visit':'visits')+'</span>'; }).catch(()=>{});
+    .then(r=>r.ok?r.json():Promise.reject()).then(n=>{ if(count){ try{ sessionStorage.setItem('hc-hit','1'); }catch(e){} } el.innerHTML='<span class="visits-badge"><span aria-hidden="true">👀</span> '+esc(Number(n).toLocaleString('en-US'))+'</span><span class="visits-label">'+(window.HC_T?window.HC_T(Number(n)===1?'visit':'visits',null,Number(n)===1?'visit':'visits'):(Number(n)===1?'visit':'visits'))+'</span>'; }).catch(()=>{});
 }
 document.addEventListener('DOMContentLoaded',()=>{
   initAuth(); (window.requestIdleCallback||(f=>setTimeout(f,300)))(hitCounter);
