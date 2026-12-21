@@ -8,12 +8,13 @@
 - Features: hostel guide with an interactive map, traveller stories with ratings and photos, ideas and meetups board, member accounts (sign in with Google or email; username and password still works for earlier members)
 - Safety: 18+, email never shown publicly, room never shown, posts reviewed before they appear
 - Not a booking site: book your bed anywhere, then use Hostel Connect to meet people
-- Hostel directory: 58 Singapore hostels with address, nearest MRT, ratings, photos and an interactive map; listings are compiled from public information and hostels are not affiliated unless marked. The country picker covers every country; more countries are coming soon.
+- Hostel directory: 59 Singapore hostels with address, nearest MRT, ratings, photos and an interactive map; listings are compiled from public information and hostels are not affiliated unless marked. The country picker covers every country; more countries are coming soon.
 - Traveller stories: members rate hostels and share stories and up to 3 photos; posts appear after moderation.
 
 ## Pages
 - [Home](https://hostelconnect.org/): what Hostel Connect is, how it works, FAQ
 - [The Ultimate Hostel Guide](https://hostelconnect.org/explore.html): hostels by country, city and area with a map
+- [Singapore Money-Saving Shopping Guide](https://hostelconnect.org/shopping-guide.html): how to save money on everyday basics in Singapore, where to shop instead of convenience stores, and a map and directory of all 108 ValuDollar (Valu$) shops
 - [Traveller stories](https://hostelconnect.org/stories.html): real hostel experiences
 - [Privacy Policy](https://hostelconnect.org/privacy.html)
 - [Terms of Use](https://hostelconnect.org/terms.html)

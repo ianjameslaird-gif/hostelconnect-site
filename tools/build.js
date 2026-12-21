@@ -1,7 +1,7 @@
 // Static page generator for Hostel Connect. Run: node tools/build.js
 const fs=require('fs'),path=require('path');
 const HC=require('../assets/js/data.js');
-const BASE=HC.base, V='5';
+const BASE=HC.base, V='6';
 const root=path.join(__dirname,'..');
 const w=(f,c)=>{const p=path.join(root,f);fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,c)};
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -33,7 +33,7 @@ ${ld.map(jld).join('\n')}${extra}
 <a class="skip" href="#main">Skip to content</a>
 `;}
 
-const nav=(rp,cur)=>{const l=[['explore.html','Explore'],['stories.html','Stories'],['meetups.html','Ideas & meetups'],['guidelines.html','Safety']];
+const nav=(rp,cur)=>{const l=[['explore.html','Explore'],['shopping-guide.html','Save Money'],['stories.html','Stories'],['meetups.html','Ideas & meetups'],['guidelines.html','Safety']];
 return `<header class="hdr"><div class="wrap"><a class="logo" href="${rp}index.html" aria-label="Hostel Connect home"><img src="${rp}assets/img/logo.svg" alt="Hostel Connect" width="170" height="34"></a>
 <nav class="nav" aria-label="Main">${l.map(([h,t])=>`<a href="${rp}${h}"${cur===h?' aria-current="page"':''}>${t}</a>`).join('')}</nav>
 <div class="authbox" id="auth-area"></div></div></header>`};
@@ -46,7 +46,7 @@ const tabbar=(rp,cur)=>`<nav class="tabbar" aria-label="App">
 
 const foot=(rp,scripts)=>`<footer class="ftr"><div class="wrap"><div class="cols">
 <div><img src="${rp}assets/img/logo.svg" alt="Hostel Connect" width="170" height="34"><p>Find hostels, read real traveller stories and suggest meetups. Not a booking site.</p></div>
-<div><h4>Explore</h4><ul><li><a href="${rp}explore.html">Hostel guide</a></li><li><a href="${rp}stories.html">Traveller stories</a></li><li><a href="${rp}meetups.html">Ideas &amp; meetups</a></li></ul></div>
+<div><h4>Explore</h4><ul><li><a href="${rp}explore.html">Hostel guide</a></li><li><a href="${rp}shopping-guide.html">Save money: shopping guide</a></li><li><a href="${rp}stories.html">Traveller stories</a></li><li><a href="${rp}meetups.html">Ideas &amp; meetups</a></li></ul></div>
 <div><h4>Trust</h4><ul><li><a href="${rp}guidelines.html">Community guidelines</a></li><li><a href="${rp}guidelines.html#privacy">Privacy &amp; safety</a></li><li><a href="${rp}guidelines.html#report">Report content</a></li><li><a href="${rp}privacy.html">Privacy Policy</a></li><li><a href="${rp}terms.html">Terms</a></li></ul></div>
 <div><h4>Good to know</h4><ul><li>18+ only</li></ul></div></div>
 <div class="legal">Illustrations are original artwork. Hostel Connect is not a booking platform. <a href="${rp}privacy.html">Privacy</a> · <a href="${rp}terms.html">Terms</a></div><p class="visits" id="visits" aria-live="polite" title="Visits, counted once per browser session"></p></div></footer>
@@ -92,6 +92,7 @@ const landing=`
 <a class="btn sun" href="explore.html">Open the hostel guide</a>
 <h3 style="margin-top:36px;color:#fff">Next up</h3><div class="row">${HC.cities.slice(1).map(c=>`<span class="chip">${c.flag} ${esc(c.name)}</span>`).join('')||'<span class="chip">🌍 More countries soon</span>'}</div></div></section>
 
+<section class="shop-callout-wrap"><div class="wrap"><a class="card shop-callout" href="shopping-guide.html"><div class="icon-blob" style="background:var(--mint)" aria-hidden="true">🛍️</div><div><h2 style="font-size:1.35rem;margin:0 0 4px">Save money in Singapore</h2><p class="muted" style="margin:0">7-Eleven and Cheers are handy but pricey for everyday basics. See where to shop instead, with a map of all 108 Valu$ shops.</p></div><span class="btn sm sun" aria-hidden="true">Shopping guide →</span></a></div></section>
 <section><div class="wrap grid g2" style="align-items:center;gap:30px"><div><span class="eyebrow">Safety</span><h2>Built to feel safe for solo travellers</h2><p class="muted">Meeting new people should feel easy. Hostel Connect is 18+, never shows your email address and never shows your room. New posts are reviewed before they appear, and you can ask us to remove content at any time.</p><a class="btn ghost" href="guidelines.html">Community guidelines</a></div>
 <div class="card tilt"><ul style="margin:0;padding-left:20px"><li>18+ only</li><li>Your email is never shown publicly</li><li>Room and bed never shown</li><li>Posts reviewed before they appear</li><li>Delete your own posts any time</li><li>Meet in public places</li></ul></div></div></section>
 
@@ -117,6 +118,7 @@ const exploreTitle='The Ultimate Hostel Guide: Find Hostels by Country, City and
 const exploreDesc=`Find your next bed, your next crew and your next story, wherever you travel. Browse ${sgCount} Singapore hostels on an interactive map with photos, ratings and traveller stories. More countries coming soon.`;
 w('explore.html',page({title:exploreTitle,desc:exploreDesc,file:'explore.html',ld:[bc([['','Hostel Connect'],['explore.html','Hostel guide']]),{'@context':'https://schema.org','@type':'CollectionPage',name:'The Ultimate Hostel Guide',description:exploreDesc,url:BASE+'explore.html',isPartOf:{'@type':'WebSite',name:'Hostel Connect',url:BASE}},itemListLd],page:{name:'directory',app:true},cur:'explore.html',scripts:['directory.js']},`
 <div class="wrap"><div class="dir-hero">${crumbs('',[['index.html','Home'],[null,'Hostel guide']])}<h1>The Ultimate Hostel Guide</h1><p class="lead">Find your next bed, your next crew and your next story, wherever you travel.</p></div>
+<a class="card shop-callout shop-callout-sm" href="shopping-guide.html"><div class="icon-blob" style="background:var(--mint)" aria-hidden="true">🛍️</div><div><b>Save money in Singapore</b><p class="muted small" style="margin:2px 0 0">Where to shop instead of convenience stores, plus a map of all 108 Valu$ shops. Shopping guide →</p></div></a>
 <div class="dir-bar"><div><label class="small" id="cp-label">Country</label><div id="country-picker" aria-labelledby="cp-label"></div></div>
 <div id="search-row" style="flex:1;min-width:200px;max-width:420px"><label class="small" for="hq">Search</label><input id="hq" type="search" placeholder="Name, area or MRT station" autocomplete="off"></div><span class="muted small" id="count" aria-live="polite"></span></div>
 <div class="filters fl" id="city-chips" role="group" aria-label="Filter by city" hidden></div>
@@ -226,11 +228,49 @@ w('terms.html',page({title:'Terms of Use | Hostel Connect',desc:'The rules for u
 <h2>Changes</h2><p>We may update these Terms. Continuing to use the site after a change means you accept it.</p>
 </div>`));
 
+
+/* ---------- shopping guide ---------- */
+w('shopping-guide.html',page({title:'Singapore Budget Shopping Guide: 108 ValuDollar Shops',desc:"Save money in Singapore: why convenience stores cost more for basics, where to shop instead, and a map of all 108 Valu$ shops.",file:'shopping-guide.html',ld:[bc([['','Hostel Connect'],['shopping-guide.html','Shopping guide']]),{"@context": "https://schema.org", "@type": "Article", "headline": "Singapore Budget Shopping Guide: 108 ValuDollar Shops", "description": "How travellers can save money on everyday basics in Singapore, with a map and directory of all 108 ValuDollar (Valu$) shops.", "mainEntityOfPage": "https://hostelconnect.org/shopping-guide.html", "inLanguage": "en", "author": {"@type": "Organization", "name": "Hostel Connect", "url": "https://hostelconnect.org/"}, "publisher": {"@type": "Organization", "name": "Hostel Connect", "url": "https://hostelconnect.org/"}},{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is 7-Eleven expensive for travellers in Singapore?", "acceptedAnswer": {"@type": "Answer", "text": "Convenience stores such as 7-Eleven and Cheers charge for convenience: they are on almost every corner and open long hours. For everyday basics like bottled water, drinks, snacks, toiletries, chargers and umbrellas, discount shops and supermarkets usually charge noticeably less, so buying there instead of at a convenience store saves money over a trip."}}, {"@type": "Question", "name": "What is ValuDollar (Valu$)?", "acceptedAnswer": {"@type": "Answer", "text": "Valu$ is a Singapore discount chain selling snacks, bottled drinks, instant noodles, toiletries, laundry detergent and travel basics, often for much less than convenience stores. This guide maps all 108 Valu$ shops in Singapore."}}, {"@type": "Question", "name": "Where else can I shop cheaply in Singapore?", "acceptedAnswer": {"@type": "Answer", "text": "Local supermarkets such as FairPrice, Sheng Siong and Giant are good for groceries, fruit, bread, drinks and multipacks. Mustafa Centre in Little India is open 24 hours and sells toiletries, adapters, luggage, snacks and souvenirs. Daiso and Don Don Donki are useful for travel-sized essentials, ponchos and adapters, and Don Don Donki often discounts bentos late in the evening."}}, {"@type": "Question", "name": "How can I eat cheaply in Singapore?", "acceptedAnswer": {"@type": "Answer", "text": "Hawker centres serve filling local meals for a few dollars, which is usually much cheaper than restaurants or convenience-store food."}}, {"@type": "Question", "name": "Is tap water safe to drink in Singapore?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Singapore's tap water is safe to drink straight from the tap, so you can refill a bottle instead of buying bottled water."}}]}],page:{name:'shopping',app:true},scripts:['valudollar-data.js','shopping.js'],cur:'shopping-guide.html'},`<div class="wrap"><div class="phead">${crumbs('',[['index.html','Home'],[null,'Shopping guide']])}
+<span class="chip">🇸🇬 Singapore · money-saving guide</span>
+<h1 style="margin-top:10px">Singapore Money-Saving Shopping Guide</h1>
+<p class="lead">How to save money on everyday basics in Singapore. Convenience stores like 7-Eleven and Cheers are handy, but they charge for that convenience. Here is where to shop instead, plus a map of all 108 Valu$ shops.</p>
+<div class="row" style="gap:8px"><a class="btn sun" href="#vd-map-section">Map of Valu$ shops</a><a class="btn ghost" href="#vd-directory">Shop directory</a></div></div>
+
+<section class="sg-guide" aria-labelledby="why-h"><h2 id="why-h">Why 7-Eleven and Cheers drain a travel budget</h2>
+<p>Convenience stores sit on almost every corner and stay open long hours, which is great at midnight. The trade-off is price. Everyday basics such as bottled water, soft drinks, snacks, toiletries, phone chargers and umbrellas usually cost noticeably more there than in discount shops and supermarkets. Buying one drink is no big deal, but a few purchases a day, every day of a trip, adds up quickly.</p>
+<p class="muted">Prices change and vary by shop, so this guide does not quote exact prices. Compare shelf labels when you shop.</p></section>
+
+<section class="sg-guide" aria-labelledby="where-h"><h2 id="where-h">Where to shop instead</h2>
+<div class="grid g2 vd-where">
+<div class="card"><h3>🏷️ ValuDollar (Valu$)</h3><p class="muted">Best for snacks, bottled drinks, instant noodles, toiletries, laundry detergent and travel basics, often at a fraction of convenience-store prices. There are 108 shops across Singapore, listed on the map below.</p></div>
+<div class="card"><h3>🛒 Local supermarkets</h3><p class="muted">FairPrice, Sheng Siong and Giant are good for everyday groceries, fruit, bread, drinks and multipacks. Many are inside neighbourhood malls and HDB estates.</p></div>
+<div class="card"><h3>🌙 Mustafa Centre (Little India)</h3><p class="muted">Open 24 hours, so it is a late-night one-stop shop for toiletries, adapters, luggage, snacks and souvenirs at low prices.</p></div>
+<div class="card"><h3>🍱 Daiso &amp; Don Don Donki</h3><p class="muted">Handy for travel-sized essentials, ponchos and adapters. Don Don Donki often marks down bentos and fresh food late in the evening.</p></div>
+<div class="card"><h3>🍜 Hawker centres &amp; tap water</h3><p class="muted">Eat well for a few dollars at hawker centres, and refill your bottle instead of buying water: Singapore's tap water is safe to drink straight from the tap.</p></div>
+<div class="card"><h3>💡 Quick tips</h3><ul class="muted" style="margin:0;padding-left:18px"><li>Buy drinks and snacks in multipacks at a supermarket.</li><li>Bring a refillable bottle.</li><li>Check Valu$ and supermarket shelves before paying convenience-store prices.</li></ul></div>
+</div></section>
+
+<section id="vd-map-section" aria-labelledby="map-h"><h2 id="map-h">Map of all 108 Valu$ shops in Singapore</h2>
+<p class="muted">Tap a cluster to zoom in, or tap a pin to see the shop details and get directions.</p>
+<div id="vd-map-wrap"><div id="vd-map" role="region" aria-label="Map of ValuDollar shops in Singapore"><div class="map-msg">🗺️ The map loads as you scroll. <button class="btn sm ghost" id="vd-load-map" type="button">Show map now</button></div></div>
+<p class="small muted" style="margin:6px 2px 0">Map by <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a>, data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. Pins are placed from shop addresses and postal codes.</p></div></section>
+
+<section id="vd-directory" aria-labelledby="dir-h" style="padding-bottom:20px"><h2 id="dir-h">Valu$ shop directory</h2>
+<div class="vd-controls"><div class="vd-search"><label class="small" for="vd-q">Search shops</label><input id="vd-q" type="search" placeholder="Mall, street, area or postal code" autocomplete="off"></div></div>
+<div class="filters fl vd-regions" id="vd-regions" role="group" aria-label="Filter by region"></div>
+<p class="muted small" id="vd-count" aria-live="polite"></p>
+<noscript><p>Turn on JavaScript to search and filter the directory.</p></noscript>
+<div class="grid g3 vd-list" id="vd-list"></div>
+<p class="dir-foot">Compiled from the official Valu$ / Radha Exports store list and local directories. Opening hours are shown where verified. Heartland units can occasionally move, so check before a long trip.</p></section>
+
+<section aria-labelledby="faq-h" style="max-width:820px;padding-bottom:40px"><h2 id="faq-h">Shopping in Singapore: FAQ</h2><details class="faq"><summary>Why is 7-Eleven expensive for travellers in Singapore?</summary><p>Convenience stores such as 7-Eleven and Cheers charge for convenience: they are on almost every corner and open long hours. For everyday basics like bottled water, drinks, snacks, toiletries, chargers and umbrellas, discount shops and supermarkets usually charge noticeably less, so buying there instead of at a convenience store saves money over a trip.</p></details><details class="faq"><summary>What is ValuDollar (Valu$)?</summary><p>Valu$ is a Singapore discount chain selling snacks, bottled drinks, instant noodles, toiletries, laundry detergent and travel basics, often for much less than convenience stores. This guide maps all 108 Valu$ shops in Singapore.</p></details><details class="faq"><summary>Where else can I shop cheaply in Singapore?</summary><p>Local supermarkets such as FairPrice, Sheng Siong and Giant are good for groceries, fruit, bread, drinks and multipacks. Mustafa Centre in Little India is open 24 hours and sells toiletries, adapters, luggage, snacks and souvenirs. Daiso and Don Don Donki are useful for travel-sized essentials, ponchos and adapters, and Don Don Donki often discounts bentos late in the evening.</p></details><details class="faq"><summary>How can I eat cheaply in Singapore?</summary><p>Hawker centres serve filling local meals for a few dollars, which is usually much cheaper than restaurants or convenience-store food.</p></details><details class="faq"><summary>Is tap water safe to drink in Singapore?</summary><p>Yes. Singapore's tap water is safe to drink straight from the tap, so you can refill a bottle instead of buying bottled water.</p></details></section>
+</div>`));
+
 /* ---------- 404 ---------- */
 w('404.html',page({title:'Page not found | Hostel Connect',desc:'Page not found.',file:'404.html',index:false,rp:'/',cur:''},`<div class="wrap center" style="padding:80px 0"><div style="font-size:4rem">🧳</div><h1>Lost your bunk?</h1><p class="muted">That page doesn't exist.</p><a class="btn sun" href="/">Back to home</a></div>`));
 
 /* ---------- seo files ---------- */
-const urls=['','explore.html','stories.html','guidelines.html','privacy.html','terms.html'].concat(HC.hostels.map(h=>'h/'+h.slug+'.html'));
+const urls=['','explore.html','shopping-guide.html','stories.html','guidelines.html','privacy.html','terms.html'].concat(HC.hostels.map(h=>'h/'+h.slug+'.html'));
 const today=new Date().toISOString().slice(0,10);
 w('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u=>`<url><loc>${BASE}${u}</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>${u===''?'1.0':'0.7'}</priority></url>`).join('\n')}\n</urlset>\n`);
 w('robots.txt',`User-agent: *\nAllow: /\n\nSitemap: ${BASE}sitemap.xml\n`);
@@ -250,6 +290,7 @@ w('llms.txt',`# Hostel Connect
 ## Pages
 - [Home](${BASE}): what Hostel Connect is, how it works, FAQ
 - [The Ultimate Hostel Guide](${BASE}explore.html): hostels by country, city and area with a map
+- [Singapore Money-Saving Shopping Guide](${BASE}shopping-guide.html): how to save money on everyday basics in Singapore, where to shop instead of convenience stores, and a map and directory of all 108 ValuDollar (Valu$) shops
 - [Traveller stories](${BASE}stories.html): real hostel experiences
 - [Privacy Policy](${BASE}privacy.html)
 - [Terms of Use](${BASE}terms.html)
