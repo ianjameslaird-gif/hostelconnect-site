@@ -9,6 +9,8 @@ const CFG = {
   bucket:'hostelconnect-photos', domain:'members.hostelconnect.org'
 };
 const ROOT = document.body.dataset.root || '';
+const LROOT = document.body.dataset.base !== undefined ? document.body.dataset.base : ROOT;
+const T = (k,v,d) => window.HC_T ? window.HC_T(k,v,d) : d;
 const $ = (s,r=document)=>r.querySelector(s);
 const $$ = (s,r=document)=>Array.from(r.querySelectorAll(s));
 const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -120,7 +122,7 @@ function onboardingModal(){
    <div class="field"><label for="ou">Username</label><input id="ou" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" required placeholder="3 to 20 letters, numbers, _ or ."><div class="hint" id="ou-h"></div></div>
    <div class="field"><label for="od">Display name <span class="muted small">(shown on your posts)</span></label><input id="od" maxlength="40" autocomplete="nickname" value="${esc(googleName())}"></div>
    <div class="field"><label>Home country <span class="muted small">(optional)</span></label><div id="oc"></div></div>
-   <label class="check"><input type="checkbox" id="oa" required>I agree to the <a href="${ROOT}terms.html" target="_blank" rel="noopener">Terms</a> and <a href="${ROOT}privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and I am 18 or over.</label>
+   <label class="check"><input type="checkbox" id="oa" required>I agree to the <a href="${LROOT}terms.html" target="_blank" rel="noopener">Terms</a> and <a href="${LROOT}privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and I am 18 or over.</label>
    <div class="err" id="oe" role="alert"></div>
    <div class="row"><button class="btn" type="submit" id="osub">Create my profile</button><button class="btn ghost" type="button" id="ocancel">Cancel and sign out</button></div>
   </form>`;
@@ -144,9 +146,9 @@ function onboardingModal(){
 function paintAuth(){
   const el=$('#auth-area'); if(!el) return;
   let name=A.profile&&A.profile.username; if(!name&&!A.ready){ try{ const m=JSON.parse(localStorage.getItem('hc-me')||'null'); if(m) name=m.u; }catch(e){} }
-  el.innerHTML = name ? `<a class="btn sm ghost" href="${ROOT}account.html" aria-label="Your account">🙂 ${esc(name)}</a>`
+  el.innerHTML = name ? `<a class="btn sm ghost" href="${LROOT}account.html" aria-label="Your account">🙂 ${esc(name)}</a>`
     : (A.user && needsOnboarding()) ? `<button class="btn sm" type="button" data-onboard>Finish setup</button>`
-    : `<button class="btn sm ghost" type="button" data-auth="in">Sign in</button><button class="btn sm" type="button" data-auth="up">Join</button>`;
+    : `<button class="btn sm ghost" type="button" data-auth="in">${T('signIn',null,'Sign in')}</button><button class="btn sm" type="button" data-auth="up">${T('join',null,'Join')}</button>`;
 }
 document.addEventListener('click',e=>{ const ob=e.target.closest('[data-onboard]'); if(ob){ e.preventDefault(); onboardingShown=true; onboardingModal(); return; } const b=e.target.closest('[data-auth]'); if(b){ e.preventDefault(); authModal(b.dataset.auth==='up'?'up':'in'); } const so=e.target.closest('[data-signout]'); if(so){ e.preventDefault(); signOut().then(()=>{ toast('Signed out.'); if(/account|admin/.test(document.body.dataset.page)) location.reload(); }); } });
 
@@ -247,7 +249,7 @@ function signinPanel(host,o){
         <p class="hint">For members who joined with a username and password.</p>
       </form>
     </details>
-    <p class="hint">By continuing you agree to the <a href="${ROOT}terms.html" target="_blank" rel="noopener">Terms</a> and <a href="${ROOT}privacy.html" target="_blank" rel="noopener">Privacy Policy</a>. Hostel Connect is 18+.</p>
+    <p class="hint">By continuing you agree to the <a href="${LROOT}terms.html" target="_blank" rel="noopener">Terms</a> and <a href="${LROOT}privacy.html" target="_blank" rel="noopener">Privacy Policy</a>. Hostel Connect is 18+.</p>
     ${o.modal?'<div class="row" style="margin-top:6px"><button class="btn ghost sm" type="button" data-close>Cancel</button></div>':''}</div>`;
     if(o.modal) $('[data-close]',host).onclick=ui().closeModal;
     const err=$('#sperr',host);
@@ -284,13 +286,13 @@ function requireAuth(done,msg){ if(A.profile) return done(); authModal('in',()=>
 
 /* ---------- stories ---------- */
 function storyCard(s,o){ o=o||{}; const h=hostelBySlug(s.hostel_slug);
-  return `<article class="card story"><header class="row" style="gap:10px;align-items:center">${avatarHtml(s,40)}<div style="min-width:0"><b><a href="${ROOT}member.html?u=${encodeURIComponent(s.username)}">${esc(s.display_name)}</a></b> ${flagOf(s.home_country)} <span class="muted small">@${esc(s.username)}</span><div class="small muted">${fmtDate(s.created_at)}${!o.noHostel&&h?` · <a href="${ROOT}h/${h.slug}.html#stories">${esc(h.name)}</a>`:''}</div></div><span class="stars" role="img" aria-label="${s.rating} out of 5 stars">${stars(s.rating)}</span></header>
+  return `<article class="card story"><header class="row" style="gap:10px;align-items:center">${avatarHtml(s,40)}<div style="min-width:0"><b><a href="${LROOT}member.html?u=${encodeURIComponent(s.username)}">${esc(s.display_name)}</a></b> ${flagOf(s.home_country)} <span class="muted small">@${esc(s.username)}</span><div class="small muted">${fmtDate(s.created_at)}${!o.noHostel&&h?` · <a href="${LROOT}h/${h.slug}.html#stories">${esc(h.name)}</a>`:''}</div></div><span class="stars" role="img" aria-label="${s.rating} out of 5 stars">${stars(s.rating)}</span></header>
   <p class="sbody">${esc(s.body).replace(/\n/g,'<br>')}</p>
   ${(s.photos&&s.photos.length)?`<div class="sphotos" data-lbg>${s.photos.map((p,i)=>`<a href="${photoUrl(p)}" data-lb="${photoUrl(p)}" data-alt="Photo ${i+1} from ${esc(s.display_name)}'s story${h?' about '+esc(h.name):''}"><img src="${photoUrl(p)}" alt="Traveller photo ${i+1}" loading="lazy" width="160" height="120"></a>`).join('')}</div>`:''}</article>`; }
 async function listStories(el,o){ o=o||{}; el.innerHTML='<p class="muted">Loading stories…</p>'; let off=0; const lim=o.limit||10;
   async function more(first){ try{ const rows=await rpc('hc_list_stories',{p_hostel:o.hostel||null,p_member:o.member||null,p_limit:lim,p_offset:off}); off+=rows.length;
       if(first) el.innerHTML=''; el.insertAdjacentHTML('beforeend',rows.map(s=>storyCard(s,o)).join('')); const old=$('.morebtn',el); if(old) old.remove();
-      if(rows.length===lim) el.insertAdjacentHTML('beforeend','<div class="center"><button class="btn ghost morebtn" type="button">Load more</button></div>');
+      if(rows.length===lim) el.insertAdjacentHTML('beforeend','<div class="center"><button class="btn ghost morebtn" type="button">'+T('loadMore',null,'Load more')+'</button></div>');
       if(first&&!rows.length) el.innerHTML=`<div class="empty card">${o.empty||'No stories yet. Be the first to share one!'}</div>`;
       const mb=$('.morebtn',el); if(mb) mb.onclick=()=>more(false);
     }catch(e){ el.innerHTML='<div class="empty card">Stories could not be loaded right now. Please try again later.</div>'; } }
@@ -298,7 +300,7 @@ async function listStories(el,o){ o=o||{}; el.innerHTML='<p class="muted">Loadin
 function starInput(host,name){ host.innerHTML=`<fieldset class="starfs"><legend>Your rating</legend>${[1,2,3,4,5].map(i=>`<input type="radio" name="${name}" id="${name}${i}" value="${i}" ${i===5?'':''}><label for="${name}${i}" title="${i} star${i>1?'s':''}"><span class="vh">${i} star${i>1?'s':''}</span><span aria-hidden="true">★</span></label>`).join('')}</fieldset>`; }
 function storyForm(host,o){ o=o||{};
   function paint(){
-    if(!A.profile){ host.innerHTML=`<div class="card signin-cta"><h3>Write a review or upload photos</h3><p class="muted">Sign in with Google or email to post a review, give a star rating and upload your photos. Reviews appear after a quick check.</p><div class="row"><button class="btn" data-auth="in" type="button">Sign in to post a review or upload photos</button><button class="btn ghost" data-auth="up" type="button">Join free</button></div></div>`; return; }
+    if(!A.profile){ host.innerHTML=`<div class="card signin-cta"><h3>${T('writeReviewTitle',null,'Write a review or upload photos')}</h3><p class="muted">${T('writeReviewSub',null,'Sign in with Google or email to post a review, give a star rating and upload your photos. Reviews appear after a quick check.')}</p><div class="row"><button class="btn" data-auth="in" type="button">${T('signInReviewBtn',null,'Sign in to post a review or upload photos')}</button><button class="btn ghost" data-auth="up" type="button">${T('joinFree',null,'Join free')}</button></div></div>`; return; }
     host.innerHTML=`<form class="card" id="sf" novalidate><h3>Write a review</h3>
     <div class="field"><label for="sh">Hostel</label><select id="sh" required ${o.hostel?'disabled':''}>${o.hostel?'':'<option value="">Choose a hostel</option>'}${HC.hostels.map(h=>`<option value="${h.slug}" ${h.slug===o.hostel?'selected':''}>${esc(h.name)} (${esc(h.area)})</option>`).join('')}</select></div>
     <div id="sstars"></div>
@@ -306,7 +308,7 @@ function storyForm(host,o){ o=o||{};
     <div id="sph" class="field"></div>
     <div class="vh" aria-hidden="true"><label>Leave this empty<input id="shp" tabindex="-1" autocomplete="off"></label></div>
     <div class="err" id="se" role="alert"></div>
-    <div class="row"><button class="btn" type="submit" id="ssub">Post review</button><span class="muted small">Posting as <b>${esc(A.profile.display_name)}</b> (@${esc(A.profile.username)}). ${A.profile.role==='admin'?'As an admin, your review is published straight away.':'Reviews are checked before they appear.'}</span></div></form>`;
+    <div class="row"><button class="btn" type="submit" id="ssub">${T('postReview',null,'Post review')}</button><span class="muted small">Posting as <b>${esc(A.profile.display_name)}</b> (@${esc(A.profile.username)}). ${A.profile.role==='admin'?'As an admin, your review is published straight away.':'Reviews are checked before they appear.'}</span></div></form>`;
     starInput($('#sstars',host),'sr'); const isAdmin=A.profile.role==='admin'; const maxP=isAdmin?20:3; const pp=photoPicker($('#sph',host),maxP); const ta=$('#sb',host); ta.oninput=()=>{ $('#sc',host).textContent=ta.value.length+'/2000'; };
     $('#sf',host).onsubmit=async e=>{ e.preventDefault(); const err=$('#se',host); err.textContent='';
       const slug=o.hostel||$('#sh',host).value, r=$('input[name=sr]:checked',host), body=ta.value.trim();
@@ -315,7 +317,7 @@ function storyForm(host,o){ o=o||{};
       try{ const paths=[]; for(const b of pp.blobs()) paths.push(await uploadBlob(b));
         const res=await rpc('hc_post_story',{p_hostel:slug,p_rating:+r.value,p_body:body,p_photos:paths,p_hp:$('#shp',host).value});
         if(res&&res.status==='approved'){ toast('Your review is published.'); if(document.body.dataset.page==='hostel'){ P.hostelStories(); } else { host.innerHTML=`<div class="card ok"><h3>Your review is published 🎉</h3><button class="btn ghost" type="button" id="again">Write another</button></div>`; $('#again',host).onclick=paint; } return; }
-        host.innerHTML=`<div class="card ok"><h3>Thanks, your review is in! 🎉</h3><p>It will appear here after it has been approved. You can see its status in <a href="${ROOT}account.html">your account</a>.</p><button class="btn ghost" type="button" id="again">Write another</button></div>`; $('#again',host).onclick=paint; }
+        host.innerHTML=`<div class="card ok"><h3>Thanks, your review is in! 🎉</h3><p>It will appear here after it has been approved. You can see its status in <a href="${LROOT}account.html">your account</a>.</p><button class="btn ghost" type="button" id="again">Write another</button></div>`; $('#again',host).onclick=paint; }
       catch(ex){ err.textContent=(ex.message&&!/^(\w+:|Something)/.test(ex.message)&&/Photo|photo/.test(ex.message))?ex.message:errText(ex); btn.disabled=false; btn.textContent='Post review'; } };
   }
   onAuth(paint); if(A.ready) paint(); }
@@ -326,8 +328,8 @@ async function realIdeas(hostel){ try{ const rows=await rpc('hc_list_forum',{p_h
 function realIdeaCard(i){ const h=hostelBySlug(i.hostel);
   return `<article class="card idea" data-id="${esc(i.id)}"><div class="top"><div><span class="chip ${({food:'sun',night:'pink',outdoors:'mint',culture:'sky',chill:'',games:'sun'})[i.type]||''}">${HC.typeEmoji[i.type]||''} ${esc(HC.types[i.type]||'Idea')}</span></div></div>
   <h3>${esc(i.title)}</h3>${i.when?`<div class="when">${esc(i.when)}</div>`:''}${i.desc?`<p class="muted" style="margin:0">${esc(i.desc)}</p>`:''}
-  <div class="small muted">${i.where?'📍 '+esc(i.where)+' · ':''}${h?`<a href="${ROOT}h/${h.slug}.html#ideas">${esc(h.name)}</a>`:'Open to the whole city'}</div>
-  <div class="foot"><span class="row" style="gap:8px">${avatarHtml({username:i.by,display_name:i.display,avatar_path:i.avatar},28)}<span class="small"><a href="${ROOT}member.html?u=${encodeURIComponent(i.by)}"><b>${esc(i.display)}</b></a> ${flagOf(i.country)}</span></span><span class="small muted">${fmtDate(i.created)}</span></div></article>`; }
+  <div class="small muted">${i.where?'📍 '+esc(i.where)+' · ':''}${h?`<a href="${LROOT}h/${h.slug}.html#ideas">${esc(h.name)}</a>`:'Open to the whole city'}</div>
+  <div class="foot"><span class="row" style="gap:8px">${avatarHtml({username:i.by,display_name:i.display,avatar_path:i.avatar},28)}<span class="small"><a href="${LROOT}member.html?u=${encodeURIComponent(i.by)}"><b>${esc(i.display)}</b></a> ${flagOf(i.country)}</span></span><span class="small muted">${fmtDate(i.created)}</span></div></article>`; }
 function ideaForm(defaultHostel,cityWide){
   requireAuth(()=>{
     ui().modal(`<h3>Suggest an idea</h3><form id="nf" novalidate>
@@ -366,9 +368,9 @@ async function hostelReviews(slug){
 function paintRating(slug,rows,failed){
   const el=$('#rating-summary'); if(!el) return;
   if(failed){ el.innerHTML='<span class="muted small">Ratings could not be loaded right now.</span>'; return; }
-  if(!rows.length){ el.innerHTML=`<span class="starbar" role="img" aria-label="No ratings yet"><span class="starbar-bg" aria-hidden="true">★★★★★</span></span><span class="rs-none">No ratings yet</span><a class="small" href="#reviews" data-goto-review>Be the first to review</a>`; }
+  if(!rows.length){ el.innerHTML=`<span class="starbar" role="img" aria-label="No ratings yet"><span class="starbar-bg" aria-hidden="true">★★★★★</span></span><span class="rs-none">${T('noRatingsYet',null,'No ratings yet')}</span><a class="small" href="#reviews" data-goto-review>${T('firstReview',null,'Be the first to review')}</a>`; }
   else{ const avg=rows.reduce((a,r)=>a+Number(r.rating||0),0)/rows.length;
-    el.innerHTML=`${starBar(avg)}<span class="rs-avg">${avg.toFixed(1)} / 5</span><span class="rs-count">· ${rows.length} review${rows.length===1?'':'s'}</span><a class="small" href="#reviews" data-goto-review>Read reviews</a>`; }
+    el.innerHTML=`${starBar(avg)}<span class="rs-avg">${avg.toFixed(1)} / 5</span><span class="rs-count">· ${T('reviewsN',{n:rows.length},rows.length+' review'+(rows.length===1?'':'s'))}</span><a class="small" href="#reviews" data-goto-review>${T('readReviews',null,'Read reviews')}</a>`; }
   const g=el.querySelector('[data-goto-review]'); if(g) g.onclick=()=>{ const t=document.querySelector('[data-t=stories]'); if(t) t.click(); };
 }
 function paintTravellerPhotos(slug,rows){
@@ -376,11 +378,11 @@ function paintTravellerPhotos(slug,rows){
   const h=hostelBySlug(slug)||{}; const items=[]; const seen=new Set();
   (h.travellerPhotos||[]).forEach(p=>{ if(!seen.has(p.src)){ seen.add(p.src); items.push({src:ROOT+p.src,alt:p.alt||('Traveller photo of '+h.name),by:'Admin James',user:'admin_james'}); } });
   rows.forEach(r=>(r.photos||[]).forEach((p,i)=>{ const u=photoUrl(p); const key=p; if(seen.has(key)||seen.has(u)) return; seen.add(key); seen.add(u); items.push({src:u,alt:`Photo ${i+1} by ${r.display_name} at ${h.name||'this hostel'}`,by:r.display_name,user:r.username}); }));
-  const cnt=$('#tp-count'); if(cnt) cnt.textContent=items.length?items.length+' photo'+(items.length===1?'':'s'):'';
-  if(!items.length){ grid.innerHTML='<div class="empty card tp-empty"><p style="margin:0"><b>No traveller photos yet.</b> Stayed here? <a href="#reviews" data-goto-review>Sign in and upload your photos with a review</a> to show visitors what it really looks like.</p></div>';
+  const cnt=$('#tp-count'); if(cnt) cnt.textContent=items.length?T('photosN',{n:items.length},items.length+' photo'+(items.length===1?'':'s')):'';
+  if(!items.length){ grid.innerHTML='<div class="empty card tp-empty"><p style="margin:0"><b>'+T('noPhotosYet',null,'No traveller photos yet.')+'</b> <a href="#reviews" data-goto-review>'+T('uploadPhotosCta',null,'Sign in and upload your photos with a review')+'</a></p></div>';
     const g=grid.querySelector('[data-goto-review]'); g.onclick=()=>{ const t=document.querySelector('[data-t=stories]'); if(t) t.click(); const f=$('#hc-story-form'); if(f) setTimeout(()=>f.scrollIntoView({behavior:'smooth',block:'center'}),50); }; return; }
   grid.setAttribute('data-lbg','');
-  grid.innerHTML=items.map((it,i)=>`<figure class="tp-item"><a href="${esc(it.src)}" data-lb="${esc(it.src)}" data-alt="${esc(it.alt)}" aria-label="Open photo ${i+1} of ${items.length}: ${esc(it.alt)}"><img src="${esc(it.src)}" alt="${esc(it.alt)}" loading="lazy" decoding="async" width="400" height="300"></a><figcaption class="small muted">📷 <a href="${ROOT}member.html?u=${encodeURIComponent(it.user)}">${esc(it.by)}</a></figcaption></figure>`).join('');
+  grid.innerHTML=items.map((it,i)=>`<figure class="tp-item"><a href="${esc(it.src)}" data-lb="${esc(it.src)}" data-alt="${esc(it.alt)}" aria-label="Open photo ${i+1} of ${items.length}: ${esc(it.alt)}"><img src="${esc(it.src)}" alt="${esc(it.alt)}" loading="lazy" decoding="async" width="400" height="300"></a><figcaption class="small muted">📷 <a href="${LROOT}member.html?u=${encodeURIComponent(it.user)}">${esc(it.by)}</a></figcaption></figure>`).join('');
 }
 P.hostelStories=async function(){
   const slug=document.body.dataset.slug; const feed=$('#hc-stories'); if(!feed) return;
@@ -391,8 +393,8 @@ P.hostelStories=async function(){
   const lim=10; let shown=0;
   const draw=first=>{ const more=rows.slice(shown,shown+lim); shown+=more.length;
     if(first) feed.innerHTML=''; feed.insertAdjacentHTML('beforeend',more.map(s=>storyCard(s,{noHostel:true})).join('')); const old=$('.morebtn',feed); if(old) old.remove();
-    if(shown<rows.length) feed.insertAdjacentHTML('beforeend','<div class="center"><button class="btn ghost morebtn" type="button">Load more</button></div>');
-    if(first&&!rows.length) feed.innerHTML='<div class="empty card"><div class="big" aria-hidden="true">✍️</div><h3>No reviews yet. Be the first to review this hostel.</h3><p class="muted">Stayed here? Give it a star rating, write a review and add your photos.</p></div>';
+    if(shown<rows.length) feed.insertAdjacentHTML('beforeend','<div class="center"><button class="btn ghost morebtn" type="button">'+T('loadMore',null,'Load more')+'</button></div>');
+    if(first&&!rows.length) feed.innerHTML='<div class="empty card"><div class="big" aria-hidden="true">✍️</div><h3>'+T('noReviewsYet',null,'No reviews yet. Be the first to review this hostel.')+'</h3><p class="muted">'+T('noReviewsSub',null,'Stayed here? Give it a star rating, write a review and add your photos.')+'</p></div>';
     const mb=$('.morebtn',feed); if(mb) mb.onclick=()=>draw(false); };
   draw(true);
 };
@@ -414,7 +416,7 @@ P.account=function(){
     if(!A.profile){ host.innerHTML=`<div class="card signin-cta" id="acct-signin"></div>`; signinPanel($('#acct-signin',host),{title:'Your account',onDone:()=>{}}); return; }
     const p=A.profile;
     host.innerHTML=`<div class="card"><div class="row" style="gap:16px;align-items:center;justify-content:space-between"><div class="row" style="gap:14px;align-items:center">${avatarHtml(p,64)}<div><h2 style="margin:0;font-size:1.6rem">${esc(p.display_name)}</h2><div class="muted">@${esc(p.username)} · Joined ${fmtDate(p.created_at)}</div></div></div>
-    <div class="row"><a class="btn sm ghost" href="${ROOT}member.html?u=${encodeURIComponent(p.username)}">View public profile</a>${p.role==='admin'?`<a class="btn sm sun" href="${ROOT}admin.html">Admin</a>`:''}<button class="btn sm danger" type="button" data-signout>Sign out</button></div></div></div>
+    <div class="row"><a class="btn sm ghost" href="${LROOT}member.html?u=${encodeURIComponent(p.username)}">View public profile</a>${p.role==='admin'?`<a class="btn sm sun" href="${ROOT}admin.html">Admin</a>`:''}<button class="btn sm danger" type="button" data-signout>Sign out</button></div></div></div>
     <form class="card" id="pf" novalidate style="margin-top:18px"><h3>Edit profile</h3>
      <div class="field"><label for="pd">Display name</label><input id="pd" maxlength="40" value="${esc(p.display_name)}"></div>
      <div class="field"><label>Home country</label><div id="pc"></div></div>
@@ -422,7 +424,7 @@ P.account=function(){
      <div class="field"><label>Profile photo</label><div class="row" style="gap:12px"><span id="pav">${avatarHtml(p,48)}</span><div id="pap"></div></div></div>
      <div class="err" id="pe" role="alert"></div><div class="row"><button class="btn" type="submit">Save profile</button></div></form>
     <h3 style="margin:26px 0 10px">Your stories</h3><div id="mys" class="stack"></div><h3 style="margin:26px 0 10px">Your ideas</h3><div id="myf" class="stack"></div>
-    <p class="muted small" style="margin-top:22px">Your username is private to your sign-in and public on your posts. We never show an email because we never ask for one. See our <a href="${ROOT}privacy.html">Privacy Policy</a>.</p>`;
+    <p class="muted small" style="margin-top:22px">Your username is private to your sign-in and public on your posts. We never show an email because we never ask for one. See our <a href="${LROOT}privacy.html">Privacy Policy</a>.</p>`;
     const cp=countryPicker($('#pc'),{value:p.home_country||'',placeholder:'Select a country',allLabel:'Not shown'});
     const pbEl=$('#pb'); const cnt=()=>$('#pbc').textContent=pbEl.value.length+'/300'; pbEl.oninput=cnt; cnt();
     let newAvatar=null; const ap=photoPicker($('#pap'),1);
@@ -434,7 +436,7 @@ P.account=function(){
   }
   async function loadMine(){
     const badge=s=>`<span class="chip ${s==='approved'?'mint':s==='rejected'?'pink':'sun'}">${s==='approved'?'Approved':s==='rejected'?'Not approved':'Waiting for approval'}</span>`;
-    try{ const st=await rpc('hc_my_stories'); $('#mys').innerHTML=st.length?st.map(s=>{ const h=hostelBySlug(s.hostel_slug); return `<article class="card story"><div class="row" style="justify-content:space-between"><b>${h?esc(h.name):esc(s.hostel_slug)}</b>${badge(s.status)}</div><div class="stars" role="img" aria-label="${s.rating} stars">${stars(s.rating)}</div><p class="sbody">${esc(s.body).replace(/\n/g,'<br>')}</p>${s.photos&&s.photos.length?`<div class="sphotos">${s.photos.map(x=>`<img src="${photoUrl(x)}" alt="Your photo" loading="lazy" width="120" height="90">`).join('')}</div>`:''}<button class="btn sm danger" data-ds="${s.id}" type="button">Delete</button></article>`; }).join(''):'<div class="empty card">You have not posted a story yet. <a href="'+ROOT+'stories.html">Share one</a>.</div>'; }catch(e){}
+    try{ const st=await rpc('hc_my_stories'); $('#mys').innerHTML=st.length?st.map(s=>{ const h=hostelBySlug(s.hostel_slug); return `<article class="card story"><div class="row" style="justify-content:space-between"><b>${h?esc(h.name):esc(s.hostel_slug)}</b>${badge(s.status)}</div><div class="stars" role="img" aria-label="${s.rating} stars">${stars(s.rating)}</div><p class="sbody">${esc(s.body).replace(/\n/g,'<br>')}</p>${s.photos&&s.photos.length?`<div class="sphotos">${s.photos.map(x=>`<img src="${photoUrl(x)}" alt="Your photo" loading="lazy" width="120" height="90">`).join('')}</div>`:''}<button class="btn sm danger" data-ds="${s.id}" type="button">Delete</button></article>`; }).join(''):'<div class="empty card">You have not posted a story yet. <a href="'+LROOT+'stories.html">Share one</a>.</div>'; }catch(e){}
     try{ const f=await rpc('hc_my_forum'); $('#myf').innerHTML=f.length?f.map(i=>`<article class="card idea"><div class="row" style="justify-content:space-between"><b>${esc(i.title)}</b>${badge(i.status)}</div><div class="small muted">${esc(i.when_text||'')} ${i.place_text?'· 📍 '+esc(i.place_text):''}</div><button class="btn sm danger" data-df="${i.id}" type="button">Delete</button></article>`).join(''):'<div class="empty card">You have not suggested an idea yet.</div>'; }catch(e){}
   }
   host.addEventListener('click',async e=>{ const s=e.target.closest('[data-ds]'), f=e.target.closest('[data-df]'); if(!s&&!f) return; if(!confirm('Delete this post? This cannot be undone.')) return;
@@ -459,7 +461,7 @@ P.admin=function(){
     async function load(){ const q=$('#aq'); q.innerHTML='<p class="muted">Loading…</p>';
       try{ if(cur==='members'){ const ms=await rpc('hc_admin_members');
           q.innerHTML=`<form class="card" id="rpw" novalidate style="margin-bottom:16px"><h3>Reset a member's password</h3><p class="muted small">Members have no email, so this is how you help them get back in. Tell them the new password privately, and ask them to change it.</p><div class="row"><div class="field" style="flex:1;min-width:150px"><label for="ru">Username</label><input id="ru" required maxlength="20" autocomplete="off"></div><div class="field" style="flex:1;min-width:150px"><label for="rp">New password</label><input id="rp" type="text" minlength="8" maxlength="72" required autocomplete="off"></div><button class="btn" type="submit">Reset</button></div><div class="err" id="rerr" role="alert"></div></form>
-          <div class="card" style="overflow:auto"><table class="tbl"><thead><tr><th>Username</th><th>Name</th><th>Country</th><th>Role</th><th>Stories</th><th>Ideas</th><th>Joined</th></tr></thead><tbody>${ms.map(m=>`<tr><td><a href="${ROOT}member.html?u=${encodeURIComponent(m.username)}">@${esc(m.username)}</a></td><td>${esc(m.display_name)}</td><td>${m.home_country?HC.countryFlag(m.home_country)+' '+esc(HC.countryName(m.home_country)):''}</td><td>${esc(m.role)}</td><td>${m.stories}</td><td>${m.posts}</td><td>${fmtDate(m.created_at)}</td></tr>`).join('')}</tbody></table></div>`;
+          <div class="card" style="overflow:auto"><table class="tbl"><thead><tr><th>Username</th><th>Name</th><th>Country</th><th>Role</th><th>Stories</th><th>Ideas</th><th>Joined</th></tr></thead><tbody>${ms.map(m=>`<tr><td><a href="${LROOT}member.html?u=${encodeURIComponent(m.username)}">@${esc(m.username)}</a></td><td>${esc(m.display_name)}</td><td>${m.home_country?HC.countryFlag(m.home_country)+' '+esc(HC.countryName(m.home_country)):''}</td><td>${esc(m.role)}</td><td>${m.stories}</td><td>${m.posts}</td><td>${fmtDate(m.created_at)}</td></tr>`).join('')}</tbody></table></div>`;
           $('#rpw').onsubmit=async e=>{ e.preventDefault(); const er=$('#rerr'); er.textContent=''; try{ await fn('hc-admin',{action:'reset_password',username:$('#ru').value.trim(),password:$('#rp').value},true); $('#ru').value=''; $('#rp').value=''; toast('Password reset.'); }catch(ex){ er.textContent=ex.message; } }; return; }
         const d=await rpc('hc_admin_queue',{p_status:cur});
         const btns=id=>kind=>`<div class="row">${cur!=='approved'?`<button class="btn sm mint" data-a="approved" data-k="${kind}" data-id="${id}" type="button">Approve</button>`:''}${cur!=='rejected'?`<button class="btn sm danger" data-a="rejected" data-k="${kind}" data-id="${id}" type="button">Reject</button>`:''}</div>`;

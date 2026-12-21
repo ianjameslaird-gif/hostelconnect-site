@@ -1,6 +1,9 @@
 /* Hostel Connect: Singapore money-saving shopping guide. Map + searchable directory of Valu$ shops. */
 (function(){
 const VD=window.VD||[];
+const ROOT=document.body.dataset.root||'';
+const T=(k,v,d)=>window.HC_T?window.HC_T(k,v,d):d;
+const regLabel=r=>{ const m=T('regions',null,null); return (m&&m[r])||r; };
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const REGIONS=['Central','West','East','North-East','North'];
@@ -19,20 +22,20 @@ const addrLine=o=>[o.unit,o.mall,o.address].filter(Boolean).join(', ');
 /* ---------- directory ---------- */
 function chips(){
   const host=$('#vd-regions'); if(!host) return;
-  const all=[['','All',VD.length]].concat(REGIONS.map(r=>[r,r,VD.filter(o=>o.region===r).length]));
+  const all=[['',T('all',null,'All'),VD.length]].concat(REGIONS.map(r=>[r,regLabel(r),VD.filter(o=>o.region===r).length]));
   host.innerHTML=all.map(([v,l,n])=>`<button class="chip vd-chip" type="button" data-r="${esc(v)}" aria-pressed="${st.region===v}">${esc(l)} (${n})</button>`).join('');
 }
 function card(o){
-  return `<article class="card vd-card" data-id="${esc(o.id)}"><div class="vd-top"><h3>${esc(o.name)}</h3><span class="chip">${esc(o.region)}</span></div>
+  return `<article class="card vd-card" data-id="${esc(o.id)}"><div class="vd-top"><h3>${esc(o.name)}</h3><span class="chip">${esc(regLabel(o.region))}</span></div>
   ${o.mall?`<div class="vd-mall"><b>${esc(o.mall)}</b></div>`:''}
   <div class="vd-addr">${o.unit?esc(o.unit)+', ':''}${esc(o.address)}<br>Singapore ${esc(o.postal)} · ${esc(o.area)}</div>
   ${o.hours?`<div class="vd-hours small">🕒 ${esc(o.hours)}</div>`:''}
-  <div class="row vd-actions"><button class="btn sm ghost" type="button" data-show="${esc(o.id)}">Show on map</button><a class="btn sm" href="${gmaps(o)}" target="_blank" rel="noopener nofollow">Directions</a></div></article>`;
+  <div class="row vd-actions"><button class="btn sm ghost" type="button" data-show="${esc(o.id)}">${T('showOnMap',null,'Show on map')}</button><a class="btn sm" href="${gmaps(o)}" target="_blank" rel="noopener nofollow">${T('directions',null,'Directions')}</a></div></article>`;
 }
 function renderList(){
   const list=filtered(); const el=$('#vd-list'); if(!el) return;
-  el.innerHTML=list.length?list.map(card).join(''):'<div class="empty card vd-empty"><p style="margin:0"><b>No Valu$ shops match.</b> Try another mall, street, area or postal code, or choose All.</p></div>';
-  const c=$('#vd-count'); if(c) c.textContent=list.length+' of '+VD.length+' shops'+(st.region?' in the '+st.region:'')+(st.q?' matching “'+st.q+'”':'');
+  el.innerHTML=list.length?list.map(card).join(''):'<div class="empty card vd-empty"><p style="margin:0"><b>'+T('noBranchesMatch',null,'No Valu$ shops match. Try another mall, street, area or postal code, or choose All.')+'</b></p></div>';
+  const c=$('#vd-count'); if(c) c.textContent=T('showingBranches',{n:list.length,total:VD.length},list.length+' of '+VD.length+' shops')+(st.region?' · '+regLabel(st.region):'')+(st.q?' · “'+st.q+'”':'');
   $$('#vd-regions .vd-chip').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.r||'')===st.region)));
 }
 
@@ -46,7 +49,7 @@ function pinImage(fill,size){ const c=document.createElement('canvas'); c.width=
   x.shadowColor='rgba(22,22,58,.35)'; x.shadowBlur=6; x.shadowOffsetY=2; x.fillStyle=fill; x.fill(); x.shadowColor='transparent'; x.lineWidth=6; x.strokeStyle='#16163A'; x.stroke();
   x.beginPath(); x.arc(cx,cy,r*.38,0,Math.PI*2); x.fillStyle='#fff'; x.fill(); return x.getImageData(0,0,w,h); }
 const byId=id=>VD.find(o=>o.id===id);
-function popupHtml(o){ return `<div class="pp vd-pp"><b>${esc(o.name)}</b>${o.mall?`<div class="pp-a"><b>${esc(o.mall)}</b></div>`:''}<div class="pp-a">${o.unit?esc(o.unit)+', ':''}${esc(o.address)}<br>Singapore ${esc(o.postal)}</div><div class="pp-a">${esc(o.area)} · ${esc(o.region)}</div>${o.hours?`<div class="pp-a">🕒 ${esc(o.hours)}</div>`:''}<a class="pp-l" href="${gmaps(o)}" target="_blank" rel="noopener nofollow">Directions on Google Maps →</a></div>`; }
+function popupHtml(o){ return `<div class="pp vd-pp"><b>${esc(o.name)}</b>${o.mall?`<div class="pp-a"><b>${esc(o.mall)}</b></div>`:''}<div class="pp-a">${o.unit?esc(o.unit)+', ':''}${esc(o.address)}<br>Singapore ${esc(o.postal)}</div><div class="pp-a">${esc(o.area)} · ${esc(regLabel(o.region))}</div>${o.hours?`<div class="pp-a">🕒 ${esc(o.hours)}</div>`:''}<a class="pp-l" href="${gmaps(o)}" target="_blank" rel="noopener nofollow">${T('openGoogleMaps',null,'Directions on Google Maps →')}</a></div>`; }
 function openPopup(o){ if(popup){ popup.remove(); popup=null; } selId=o.id; setPinIcons();
   popup=new maplibregl.Popup({offset:[0,-38],maxWidth:'260px',closeButton:true}).setLngLat(offsetFor(o)).setHTML(popupHtml(o)).addTo(map);
   popup.on('close',()=>{ popup=null; selId=''; setPinIcons(); }); }
@@ -62,7 +65,7 @@ function renderMap(refit){ if(!mapReady) return; const list=filtered(); map.getS
 async function buildMap(){
   const box=$('#vd-map'); if(!box) return;
   try{
-    loadCss('assets/vendor/maplibre/maplibre-gl.css'); await loadJs('assets/vendor/maplibre/maplibre-gl.js');
+    loadCss(ROOT+'assets/vendor/maplibre/maplibre-gl.css'); await loadJs(ROOT+'assets/vendor/maplibre/maplibre-gl.js');
     box.innerHTML=''; box.classList.add('live');
     map=new maplibregl.Map({container:box,style:STYLE,center:[103.82,1.355],zoom:10.4,minZoom:9,maxBounds:[[103.5,1.1],[104.15,1.55]],attributionControl:false,cooperativeGestures:true,locale:{'CooperativeGesturesHandler.WindowsHelpText':'Use Ctrl + scroll to zoom the map','CooperativeGesturesHandler.MacHelpText':'Use ⌘ + scroll to zoom the map','CooperativeGesturesHandler.MobileHelpText':'Use two fingers to move the map'}});
     map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-left');

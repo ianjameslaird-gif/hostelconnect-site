@@ -44,3 +44,14 @@ It is free to use.
 
 ### Is Hostel Connect available outside Singapore?
 Not yet. The plan is global. Singapore comes first, followed by other major backpacker cities. The country picker lists every country, and more will be added over time.
+
+## Language Editions
+
+Hostel Connect is available in 6 languages, with full localized directories, all 59 Singapore hostel pages, and the Singapore Money-Saving Shopping Guide (Valu$ / ValuDollar):
+
+- English (default): https://hostelconnect.org/ | https://hostelconnect.org/explore.html | https://hostelconnect.org/shopping-guide.html
+- Simplified Chinese (简体中文, zh-Hans): https://hostelconnect.org/zh/ | https://hostelconnect.org/zh/explore.html | https://hostelconnect.org/zh/shopping-guide.html
+- Korean (한국어, ko): https://hostelconnect.org/ko/ | https://hostelconnect.org/ko/explore.html | https://hostelconnect.org/ko/shopping-guide.html
+- Indonesian (Bahasa Indonesia, id): https://hostelconnect.org/id/ | https://hostelconnect.org/id/explore.html | https://hostelconnect.org/id/shopping-guide.html
+- Vietnamese (Tiếng Việt, vi): https://hostelconnect.org/vi/ | https://hostelconnect.org/vi/explore.html | https://hostelconnect.org/vi/shopping-guide.html
+- Thai (ไทย, th): https://hostelconnect.org/th/ | https://hostelconnect.org/th/explore.html | https://hostelconnect.org/th/shopping-guide.html

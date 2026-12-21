@@ -5,6 +5,8 @@ const HC=window.HC, R=()=>window.HCreal;
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ROOT=document.body.dataset.root||'';
+const LROOT=document.body.dataset.base!==undefined?document.body.dataset.base:ROOT;
+const T=(k,v,d)=>window.HC_T?window.HC_T(k,v,d):d;
 const counts={}; HC.hostels.forEach(h=>counts[h.country]=(counts[h.country]||0)+1);
 const st={country:'SG',city:'',area:'',q:'',sel:''};
 let stats={}, map=null, mapReady=false;
@@ -24,10 +26,10 @@ function ratingHtml(h){ const bits=[]; if(h.rating) bits.push(`<span class="rate
 function cover(h,w){ if(h.photo) return `<img src="${ROOT}${h.photo}" alt="${esc(h.photoAlt||h.name)}" loading="lazy" decoding="async" width="${w||400}" height="${Math.round((w||400)*.6)}">`;
   const hue=Array.from(h.slug).reduce((a,c)=>(a*31+c.charCodeAt(0))%360,7); const ini=h.name.replace(/[^A-Za-z0-9 ]/g,'').split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase();
   return `<div class="ph-init" style="background:hsl(${hue} 70% 82%)" role="img" aria-label="${esc(h.name)} (no photo yet)"><span>${esc(ini)}</span></div>`; }
-function card(h){ const links=[`<a class="btn sm" href="${ROOT}h/${h.slug}.html">View listing</a>`]; if(h.lat) links.push(`<button type="button" class="btn sm ghost" data-pin="${h.slug}">📍 Map</button>`);
-  if(h.website) links.push(`<a class="btn sm ghost" href="${esc(h.website)}" target="_blank" rel="noopener nofollow">Website</a>`);
-  return `<article class="card hostel-card${st.sel===h.slug?' sel':''}" id="c-${h.slug}" data-slug="${h.slug}"><a class="hc-img" href="${ROOT}h/${h.slug}.html" tabindex="-1" aria-hidden="true">${cover(h)}</a>
-  <div class="hc-body"><div class="row" style="gap:6px"><span class="chip">${esc(h.area)}</span></div><h3><a href="${ROOT}h/${h.slug}.html">${esc(h.name)}</a></h3>
+function card(h){ const links=[`<a class="btn sm" href="${LROOT}h/${h.slug}.html">${T('viewListing',null,'View listing')}</a>`]; if(h.lat) links.push(`<button type="button" class="btn sm ghost" data-pin="${h.slug}">${T('mapBtn',null,'📍 Map')}</button>`);
+  if(h.website) links.push(`<a class="btn sm ghost" href="${esc(h.website)}" target="_blank" rel="noopener nofollow">${T('website',null,'Website')}</a>`);
+  return `<article class="card hostel-card${st.sel===h.slug?' sel':''}" id="c-${h.slug}" data-slug="${h.slug}"><a class="hc-img" href="${LROOT}h/${h.slug}.html" tabindex="-1" aria-hidden="true">${cover(h)}</a>
+  <div class="hc-body"><div class="row" style="gap:6px"><span class="chip">${esc(h.area)}</span></div><h3><a href="${LROOT}h/${h.slug}.html">${esc(h.name)}</a></h3>
   <p class="muted small" style="margin:0 0 6px">${esc(h.desc||'')}</p>
   <div class="small">${ratingHtml(h)}</div>${h.mrt?`<div class="small muted">🚇 ${esc(h.mrt)}</div>`:''}<div class="small muted">${esc(h.address||'')}</div>
   ${h.photo?`<div class="credit small muted">Photo: <a href="${esc(h.photoPage||h.photoSource)}" target="_blank" rel="noopener nofollow">${esc(h.photoCredit)}</a></div>`:''}
@@ -36,9 +38,9 @@ function card(h){ const links=[`<a class="btn sm" href="${ROOT}h/${h.slug}.html"
 /* ---------- render ---------- */
 function renderControls(){
   const cities=cityList(); const cEl=$('#city-chips'), aEl=$('#area-chips');
-  if(st.country && cities.length){ cEl.hidden=false; cEl.innerHTML='<span class="small muted lbl">City</span>'+(cities.length>1?[['','All cities']].concat(cities.map(c=>[c,c])):cities.map(c=>[c,c])).map(([v,t])=>`<button class="chip btnlike" aria-pressed="${(st.city||(cities.length===1?cities[0]:''))===v}" data-city="${esc(v)}">${esc(t)}</button>`).join(''); } else { cEl.hidden=true; cEl.innerHTML=''; }
+  if(st.country && cities.length){ cEl.hidden=false; cEl.innerHTML='<span class="small muted lbl">'+T('cityLbl',null,'City')+'</span>'+(cities.length>1?[['',T('allCities',null,'All cities')]].concat(cities.map(c=>[c,c])):cities.map(c=>[c,c])).map(([v,t])=>`<button class="chip btnlike" aria-pressed="${(st.city||(cities.length===1?cities[0]:''))===v}" data-city="${esc(v)}">${esc(t)}</button>`).join(''); } else { cEl.hidden=true; cEl.innerHTML=''; }
   const base=inCountry().filter(h=>!st.city||h.city===st.city); const areas=HC.areas.filter(a=>base.some(h=>h.area===a));
-  if(st.country && areas.length){ aEl.hidden=false; aEl.innerHTML='<span class="small muted lbl">Area</span>'+['All areas'].concat(areas).map(a=>`<button class="chip btnlike" aria-pressed="${(a==='All areas'&&!st.area)||a===st.area}" data-area="${a==='All areas'?'':esc(a)}">${esc(a)} <span class="n">${a==='All areas'?base.length:base.filter(h=>h.area===a).length}</span></button>`).join(''); } else { aEl.hidden=true; aEl.innerHTML=''; }
+  if(st.country && areas.length){ aEl.hidden=false; aEl.innerHTML='<span class="small muted lbl">'+T('areaLbl',null,'Area')+'</span>'+['All areas'].concat(areas).map(a=>`<button class="chip btnlike" aria-pressed="${(a==='All areas'&&!st.area)||a===st.area}" data-area="${a==='All areas'?'':esc(a)}">${esc(a==='All areas'?T('allAreas',null,'All areas'):a)} <span class="n">${a==='All areas'?base.length:base.filter(h=>h.area===a).length}</span></button>`).join(''); } else { aEl.hidden=true; aEl.innerHTML=''; }
   $('#search-row').hidden=!(st.country&&inCountry().length);
 }
 function renderList(){
@@ -55,8 +57,8 @@ function renderList(){
     cnt.textContent=''; return; }
   const list=filtered(); const cities=Array.from(new Set(list.map(h=>h.city)));
   hd.innerHTML=`<h2 class="dir-h">${flag} ${esc(name)}${st.city?' · '+esc(st.city):''}${st.area?' · '+esc(st.area):''}</h2>${st.area&&HC.areaBlurb[st.area]?`<p class="muted">${esc(HC.areaBlurb[st.area])}</p>`:''}`;
-  L.className=''; L.innerHTML=list.length? cities.map(c=>`<section class="city-group" aria-label="${esc(c)}">${cities.length>1?`<h3 class="city-h">${esc(c)} <span class="muted small">${list.filter(h=>h.city===c).length} hostels</span></h3>`:''}<div class="hgrid">${list.filter(h=>h.city===c).map(card).join('')}</div></section>`).join('') : '<div class="empty card">No hostels match. Try another area or clear the search.</div>';
-  cnt.textContent=list.length+' hostel'+(list.length===1?'':'s');
+  L.className=''; L.innerHTML=list.length? cities.map(c=>`<section class="city-group" aria-label="${esc(c)}">${cities.length>1?`<h3 class="city-h">${esc(c)} <span class="muted small">${list.filter(h=>h.city===c).length} hostels</span></h3>`:''}<div class="hgrid">${list.filter(h=>h.city===c).map(card).join('')}</div></section>`).join('') : '<div class="empty card">'+T('noHostelsMatch',null,'No hostels match. Try another area or clear the search.')+'</div>';
+  cnt.textContent=T('hostelsN',{n:list.length},list.length+' hostel'+(list.length===1?'':'s'));
 }
 function render(refit){ renderControls(); renderList(); pushUrl(); if(mapReady) renderMap(refit!==false); }
 
@@ -92,7 +94,7 @@ async function buildMap(){
     mapReady=true; renderMap(true); setTimeout(()=>map.resize(),200);
   }catch(e){ console.warn('map',e); box.classList.remove('live'); box.innerHTML='<div class="map-msg">The map could not be loaded on this device or connection. The list below still works.</div>'; if(map){ try{map.remove();}catch(x){} map=null; } mapReady=false; }
 }
-function popupHtml(h){ const r=h.rating?`<div class="pp-r">★ ${h.rating.value}/${h.rating.scale}</div>`:''; return `<div class="pp">${h.photo?`<img src="${ROOT}${h.photo}" alt="${esc(h.photoAlt||h.name)}" width="220" height="132" loading="lazy">`:''}<b>${esc(h.name)}</b><div class="pp-a">${esc(h.area)}, ${esc(h.city)}</div>${r}<a class="pp-l" href="${ROOT}h/${h.slug}.html">View listing →</a></div>`; }
+function popupHtml(h){ const r=h.rating?`<div class="pp-r">★ ${h.rating.value}/${h.rating.scale}</div>`:''; return `<div class="pp">${h.photo?`<img src="${ROOT}${h.photo}" alt="${esc(h.photoAlt||h.name)}" width="220" height="132" loading="lazy">`:''}<b>${esc(h.name)}</b><div class="pp-a">${esc(h.area)}, ${esc(h.city)}</div>${r}<a class="pp-l" href="${LROOT}h/${h.slug}.html">${T('viewListing',null,'View listing')} →</a></div>`; }
 function closePopup(){ if(popup){ const p=popup; popup=null; p.off('close',onPopupClose); p.remove(); } popupSlug=''; }
 function onPopupClose(){ popup=null; popupSlug=''; unhighlight(); }
 function openPopup(h){ closePopup(); popupSlug=h.slug; popup=new maplibregl.Popup({offset:[0,-38],maxWidth:'240px',closeButton:true}).setLngLat([h.lng,h.lat]).setHTML(popupHtml(h)).addTo(map); popup.on('close',onPopupClose); }
@@ -125,7 +127,7 @@ function highlight(slug,fly,fromMap){
 
 /* ---------- events ---------- */
 function bind(){
-  const picker=R().countryPicker($('#country-picker'),{value:st.country,counts,allLabel:'All countries (world view)',placeholder:'Choose a country',onChange:c=>{ st.country=c; st.city=''; st.area=''; st.q=''; $('#hq').value=''; st.sel=''; render(true); }});
+  const picker=R().countryPicker($('#country-picker'),{value:st.country,counts,allLabel:T('allCountries',null,'All countries (world view)'),placeholder:T('chooseCountry',null,'Choose a country'),onChange:c=>{ st.country=c; st.city=''; st.area=''; st.q=''; $('#hq').value=''; st.sel=''; render(true); }});
   window.__cp=picker;
   document.addEventListener('click',e=>{
     const ct=e.target.closest('[data-country]'); if(ct&&!ct.closest('.cpick')){ st.country=ct.dataset.country; st.city=''; st.area=''; picker.set(st.country); render(true); window.scrollTo({top:$('#dir').offsetTop-70,behavior:'smooth'}); return; }
