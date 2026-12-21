@@ -1,7 +1,7 @@
 // Static page generator for Hostel Connect. Run: node tools/build.js
 const fs=require('fs'),path=require('path');
 const HC=require('../assets/js/data.js');
-const BASE=HC.base, V='4';
+const BASE=HC.base, V='5';
 const root=path.join(__dirname,'..');
 const w=(f,c)=>{const p=path.join(root,f);fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,c)};
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -146,18 +146,19 @@ HC.hostels.forEach(h=>{
   if(h.tripUrl)links.push(`<a class="btn sm ghost" href="${esc(h.tripUrl)}" target="_blank" rel="noopener nofollow">Trip.com</a>`);
   if(h.lat!==undefined){links.push(`<a class="btn sm ghost" href="${osm(h)}" target="_blank" rel="noopener">Open map</a>`);}
   links.push(`<a class="btn sm ghost" href="${gmaps(h)}" target="_blank" rel="noopener nofollow">Directions</a>`);
-  w(file,page({rp:'../',title:`${h.name}, ${h.area}, ${h.city}: address, map and traveller stories | Hostel Connect`,desc:dsc.length>158?dsc.slice(0,155).replace(/\s+\S*$/,'')+'…':dsc,file,index:true,ld:[bc([['','Hostel Connect'],['explore.html','Hostel guide'],[file,h.name]]),{'@context':'https://schema.org',...hostelLd(h,true)}],page:{name:'hostel',app:true,slug:h.slug},cur:'explore.html'},`
+  w(file,page({rp:'../',title:`${h.name}, ${h.area} | Hostel Connect`,desc:dsc.length>158?dsc.slice(0,155).replace(/\s+\S*$/,'')+'…':dsc,file,index:true,ld:[bc([['','Hostel Connect'],['explore.html','Hostel guide'],[file,h.name]]),{'@context':'https://schema.org',...hostelLd(h,true)}],page:{name:'hostel',app:true,slug:h.slug},cur:'explore.html'},`
 <div class="wrap"><div class="phead">${crumbs('../',[['index.html','Home'],['explore.html','Hostel guide'],[null,h.name]])}
 <span class="chip">${esc(h.area)} · ${esc(h.city)}</span>
 <h1 style="margin-top:10px">${esc(h.name)}</h1>
-<div class="hl-hero">${photo}<div>${h.desc?`<p style="font-size:1.1rem">${esc(h.desc)}</p>`:''}<ul class="facts">${facts.join('')}</ul>
-<p class="small" id="story-stats" style="margin:12px 0 0"></p>
+<div class="hl-hero"><div class="photo-sec official"><h2 class="photo-h">Official Photos</h2>${photo}</div><div>${h.desc?`<p style="font-size:1.1rem">${esc(h.desc)}</p>`:''}<ul class="facts">${facts.join('')}</ul>
+<div class="rating-summary" id="rating-summary" aria-live="polite"><span class="muted small">Loading rating…</span></div>
 <div class="row" style="gap:8px;margin-top:12px">${links.join('')}</div>
-<div class="row" style="margin-top:14px"><a class="btn sun" href="#stories" onclick="document.querySelector('[data-t=stories]').click()">Share your experience</a><button class="btn ghost" id="new-idea-top" type="button" onclick="document.querySelector('[data-t=ideas]').click();document.getElementById('new-idea').click()">＋ Suggest an idea</button></div>
-<p class="small muted" style="margin:10px 0 0">Listing compiled from public information; not affiliated with the hostel unless marked.</p></div></div></div>
+<div class="row" style="margin-top:14px"><a class="btn sun" href="#stories" onclick="document.querySelector('[data-t=stories]').click()">Write a review</a><button class="btn ghost" id="new-idea-top" type="button" onclick="document.querySelector('[data-t=ideas]').click();document.getElementById('new-idea').click()">＋ Suggest an idea</button></div>
+<p class="small muted" style="margin:10px 0 0">Listing compiled from public information; not affiliated with the hostel unless marked.</p></div></div>
+<section class="photo-sec traveller" id="traveller-photos" aria-labelledby="tp-h"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 class="photo-h" id="tp-h">Traveller Photos</h2><span class="muted small" id="tp-count"></span></div><p class="muted small" style="margin:0 0 10px">Real guest photos: what ${esc(h.name)} actually looks like, shared by people who stayed here.</p><div class="tp-grid" id="tp-grid"><p class="muted small">Loading photos…</p></div></section></div>
 <div class="tabs" role="tablist" aria-label="Hostel sections">
-<button class="tab" role="tab" data-t="stories" aria-selected="true">⭐ Traveller stories</button><button class="tab" role="tab" data-t="ideas" aria-selected="false">💡 Ideas &amp; meetups</button></div>
-<div class="panel" id="tab-stories"><p class="muted">Real experiences from travellers who stayed at ${esc(h.name)}. Stories appear after a quick check.</p><div id="hc-stories" class="stack"></div><div id="hc-story-form"></div></div>
+<button class="tab" role="tab" data-t="stories" aria-selected="true">⭐ Reviews</button><button class="tab" role="tab" data-t="ideas" aria-selected="false">💡 Ideas &amp; meetups</button></div>
+<div class="panel" id="tab-stories"><h2 class="photo-h" id="reviews">Reviews &amp; Photo Uploads</h2><p class="muted">Real reviews from travellers who stayed at ${esc(h.name)}. Reviews appear after a quick check, and approved review photos are added to Traveller Photos above.</p><div id="hc-stories" class="stack"></div><div id="hc-story-form" style="margin-top:16px"></div></div>
 <div class="panel" id="tab-ideas" hidden><div class="grid g2" id="ideas-list"><p class="muted">Loading ideas…</p></div></div>
 </div>`));
 });

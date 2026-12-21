@@ -234,3 +234,22 @@ textarea{min-height:90px;resize:vertical}.field{margin-bottom:14px}.hint{font-si
 .sp-user form{margin-top:10px}
 .sp-sent{text-align:center}.sp-sent .big{font-size:3rem}
 .signin-cta .signin-panel{max-width:440px}
+
+/* ---------- hostel photos, traveller gallery, rating summary ---------- */
+.photo-sec .photo-h{font-size:1.25rem;margin:0 0 8px}
+.photo-sec.traveller{margin-top:18px;padding-top:16px;border-top:2px dashed var(--line,#ddd)}
+.tp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tp-grid .tp-empty{grid-column:1/-1}
+.tp-item{margin:0;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#fff;box-shadow:3px 3px 0 var(--ink)}
+.tp-item a[data-lb]{display:block;aspect-ratio:4/3;background:var(--soft,#eee)}
+.tp-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s}
+.tp-item a[data-lb]:hover img,.tp-item a[data-lb]:focus-visible img{transform:scale(1.04)}
+.tp-item figcaption{padding:4px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lbimg{max-height:78vh;width:auto;max-width:100%;display:block;margin:0 auto;border-radius:10px}
+.lbcap{text-align:center;margin:8px 0 0}
+.rating-summary{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:10px 14px;border:2px solid var(--ink);border-radius:14px;background:#fff;box-shadow:3px 3px 0 var(--ink);width:fit-content;max-width:100%}
+.rating-summary .rs-avg{font-weight:800;font-size:1.25rem}
+.rating-summary .rs-count,.rating-summary .rs-none{font-weight:700;color:var(--ink2)}
+.starbar{position:relative;display:inline-block;font-size:1.5rem;line-height:1;letter-spacing:1px;white-space:nowrap}
+.starbar-bg{color:#d6d6e8}.starbar-fg{position:absolute;left:0;top:0;overflow:hidden;color:#e69b00}
+@media(max-width:520px){.tp-grid{grid-template-columns:repeat(2,1fr);gap:10px}.rating-summary{padding:8px 10px}.starbar{font-size:1.3rem}}
