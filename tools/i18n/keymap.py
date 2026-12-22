@@ -144,6 +144,8 @@ K = {
  "Real experiences from people who stayed in hostels. Rate a hostel, tell your story and add up to 3 photos. Stories appear after a quick check.": "stories.lead",
  "Share your story": "stories.cta",
  "Hostel": "stories.filterLbl",
+ "Search stories": "stories.searchLbl",
+ "Search by hostel, neighbourhood, reviewer or keyword": "stories.searchPh",
  "Traveller stories: real hostel experiences | Hostel Connect": "stories.title",
  "Read real stories and ratings from travellers about hostels in Singapore and share your own, with up to 3 photos. Part of the Hostel Connect hostel guide.": "stories.desc",
  "Stories and ratings from travellers about the hostels they stayed in.": "stories.desc",

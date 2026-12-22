@@ -234,7 +234,9 @@
     "h1": "Cerita traveler ✍️",
     "lead": "Pengalaman asli dari traveler yang pernah menginap di hostel. Postingan baru tampil setelah pemeriksaan singkat.",
     "cta": "Tulis ulasan",
-    "filterLbl": "Filter menurut hostel"
+    "filterLbl": "Filter menurut hostel",
+    "searchLbl": "Cari cerita",
+    "searchPh": "Cari berdasarkan hostel, kawasan, penulis ulasan, atau kata kunci"
   },
   "meetups": {
     "title": "Ide & Meetup di Singapura | Hostel Connect",
@@ -444,6 +446,27 @@
     "directionsGmaps": "Rute di Google Maps →",
     "noVdMatch": "<b>Tidak ada toko Valu$ yang cocok.</b> Coba mal, jalan, area, atau kode pos lain, atau pilih Semua.",
     "visit": "kunjungan",
-    "visits": "kunjungan"
+    "visits": "kunjungan",
+    "searchStoriesLbl": "Cari cerita",
+    "searchStoriesPh": "Cari berdasarkan hostel, kawasan, penulis ulasan, atau kata kunci",
+    "storiesNoMatch": "Tidak ada cerita yang cocok dengan pencarianmu.",
+    "storiesNoMatchSub": "Coba hostel, kawasan, nama penulis ulasan, atau kata kunci lain.",
+    "storiesShown": "Menampilkan {n} dari {total} cerita",
+    "hostelFindPh": "Ketik untuk mencari hostel (A–Z)",
+    "hostelNoMatch": "Tidak ada hostel yang cocok",
+    "allHostels": "Semua hostel",
+    "commentsTitle": "Pertanyaan & komentar ({n})",
+    "commentsAria": "Pertanyaan & komentar",
+    "commentsLoading": "Memuat komentar…",
+    "commentsNone": "Belum ada pertanyaan atau komentar. Jadilah yang pertama bertanya.",
+    "commentsErr": "Komentar tidak dapat dimuat saat ini.",
+    "adminBadge": "Admin",
+    "commentDelete": "Hapus",
+    "commentDeleteConfirm": "Hapus komentar ini?",
+    "commentSignIn": "Masuk untuk bertanya",
+    "commentPh": "Ajukan pertanyaan atau tulis komentar…",
+    "commentPost": "Kirim komentar",
+    "commentEmpty": "Tulis pertanyaan atau komentar dulu.",
+    "commentPosted": "Terima kasih! Komentarmu sudah terkirim."
   }
 }

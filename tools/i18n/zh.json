@@ -234,7 +234,9 @@
     "h1": "住客故事 ✍️",
     "lead": "来自真实住客的青旅入住体验。所有评价均经审核后展示。",
     "cta": "写一篇评价",
-    "filterLbl": "按青旅筛选"
+    "filterLbl": "按青旅筛选",
+    "searchLbl": "搜索评价",
+    "searchPh": "按青旅、街区、评价者或关键词搜索"
   },
   "meetups": {
     "title": "新加坡结伴与活动点子 | Hostel Connect",
@@ -444,6 +446,27 @@
     "directionsGmaps": "在 Google 地图中导航 →",
     "noVdMatch": "<b>没有匹配的 Valu$ 门店。</b>试试其他商场、街道、区域或邮编，或点击“全部”。",
     "visit": "次访问",
-    "visits": "次访问"
+    "visits": "次访问",
+    "searchStoriesLbl": "搜索评价",
+    "searchStoriesPh": "按青旅、街区、评价者或关键词搜索",
+    "storiesNoMatch": "没有符合搜索条件的评价。",
+    "storiesNoMatchSub": "试试其他青旅、街区、评价者名字或关键词。",
+    "storiesShown": "显示 {total} 条评价中的 {n} 条",
+    "hostelFindPh": "输入名称查找青旅（按 A–Z 排序）",
+    "hostelNoMatch": "没有匹配的青旅",
+    "allHostels": "全部青旅",
+    "commentsTitle": "提问与评论（{n}）",
+    "commentsAria": "提问与评论",
+    "commentsLoading": "正在加载评论…",
+    "commentsNone": "还没有提问或评论，来做第一个提问的人吧。",
+    "commentsErr": "暂时无法加载评论。",
+    "adminBadge": "管理员",
+    "commentDelete": "删除",
+    "commentDeleteConfirm": "删除这条评论？",
+    "commentSignIn": "登录后即可提问",
+    "commentPh": "提问或留下评论…",
+    "commentPost": "发布评论",
+    "commentEmpty": "请写下你的问题或评论。",
+    "commentPosted": "谢谢！你的评论已发布。"
   }
 }

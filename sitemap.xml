@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://hostelconnect.org/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/"/>
@@ -15,7 +15,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/"/>
@@ -28,7 +28,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/"/>
@@ -41,7 +41,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/"/>
@@ -54,7 +54,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/"/>
@@ -67,7 +67,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/"/>
@@ -80,7 +80,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/explore.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/explore.html"/>
@@ -93,7 +93,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/explore.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/explore.html"/>
@@ -106,7 +106,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/explore.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/explore.html"/>
@@ -119,7 +119,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/explore.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/explore.html"/>
@@ -132,7 +132,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/explore.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/explore.html"/>
@@ -145,7 +145,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/explore.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/explore.html"/>
@@ -158,7 +158,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/shopping-guide.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/shopping-guide.html"/>
@@ -171,7 +171,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/shopping-guide.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/shopping-guide.html"/>
@@ -184,7 +184,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/shopping-guide.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/shopping-guide.html"/>
@@ -197,7 +197,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/shopping-guide.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/shopping-guide.html"/>
@@ -210,7 +210,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/shopping-guide.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/shopping-guide.html"/>
@@ -223,7 +223,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/shopping-guide.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/shopping-guide.html"/>
@@ -236,7 +236,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/stories.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/stories.html"/>
@@ -249,7 +249,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/stories.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/stories.html"/>
@@ -262,7 +262,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/stories.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/stories.html"/>
@@ -275,7 +275,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/stories.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/stories.html"/>
@@ -288,7 +288,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/stories.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/stories.html"/>
@@ -301,7 +301,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/stories.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/stories.html"/>
@@ -314,7 +314,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/guidelines.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/guidelines.html"/>
@@ -327,7 +327,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/guidelines.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/guidelines.html"/>
@@ -340,7 +340,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/guidelines.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/guidelines.html"/>
@@ -353,7 +353,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/guidelines.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/guidelines.html"/>
@@ -366,7 +366,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/guidelines.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/guidelines.html"/>
@@ -379,7 +379,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/guidelines.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/guidelines.html"/>
@@ -392,7 +392,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/privacy.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/privacy.html"/>
@@ -405,7 +405,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/privacy.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/privacy.html"/>
@@ -418,7 +418,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/privacy.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/privacy.html"/>
@@ -431,7 +431,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/privacy.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/privacy.html"/>
@@ -444,7 +444,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/privacy.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/privacy.html"/>
@@ -457,7 +457,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/privacy.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/privacy.html"/>
@@ -470,7 +470,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/terms.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/terms.html"/>
@@ -483,7 +483,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/terms.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/terms.html"/>
@@ -496,7 +496,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/terms.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/terms.html"/>
@@ -509,7 +509,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/terms.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/terms.html"/>
@@ -522,7 +522,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/terms.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/terms.html"/>
@@ -535,7 +535,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/terms.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/terms.html"/>
@@ -548,7 +548,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/rucksack-inn-temple-street.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/rucksack-inn-temple-street.html"/>
@@ -561,7 +561,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/rucksack-inn-temple-street.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/rucksack-inn-temple-street.html"/>
@@ -574,7 +574,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/rucksack-inn-temple-street.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/rucksack-inn-temple-street.html"/>
@@ -587,7 +587,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/rucksack-inn-temple-street.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/rucksack-inn-temple-street.html"/>
@@ -600,7 +600,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/rucksack-inn-temple-street.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/rucksack-inn-temple-street.html"/>
@@ -613,7 +613,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/rucksack-inn-temple-street.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/rucksack-inn-temple-street.html"/>
@@ -626,7 +626,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/beary-best-chinatown.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/beary-best-chinatown.html"/>
@@ -639,7 +639,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/beary-best-chinatown.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/beary-best-chinatown.html"/>
@@ -652,7 +652,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/beary-best-chinatown.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/beary-best-chinatown.html"/>
@@ -665,7 +665,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/beary-best-chinatown.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/beary-best-chinatown.html"/>
@@ -678,7 +678,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/beary-best-chinatown.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/beary-best-chinatown.html"/>
@@ -691,7 +691,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/beary-best-chinatown.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/beary-best-chinatown.html"/>
@@ -704,7 +704,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/beat-1932-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/beat-1932-hostel.html"/>
@@ -717,7 +717,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/beat-1932-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/beat-1932-hostel.html"/>
@@ -730,7 +730,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/beat-1932-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/beat-1932-hostel.html"/>
@@ -743,7 +743,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/beat-1932-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/beat-1932-hostel.html"/>
@@ -756,7 +756,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/beat-1932-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/beat-1932-hostel.html"/>
@@ -769,7 +769,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/beat-1932-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/beat-1932-hostel.html"/>
@@ -782,7 +782,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/beat-arts-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/beat-arts-hostel.html"/>
@@ -795,7 +795,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/beat-arts-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/beat-arts-hostel.html"/>
@@ -808,7 +808,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/beat-arts-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/beat-arts-hostel.html"/>
@@ -821,7 +821,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/beat-arts-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/beat-arts-hostel.html"/>
@@ -834,7 +834,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/beat-arts-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/beat-arts-hostel.html"/>
@@ -847,7 +847,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/beat-arts-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/beat-arts-hostel.html"/>
@@ -860,7 +860,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/galaxy-pods-chinatown.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/galaxy-pods-chinatown.html"/>
@@ -873,7 +873,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/galaxy-pods-chinatown.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/galaxy-pods-chinatown.html"/>
@@ -886,7 +886,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/galaxy-pods-chinatown.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/galaxy-pods-chinatown.html"/>
@@ -899,7 +899,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/galaxy-pods-chinatown.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/galaxy-pods-chinatown.html"/>
@@ -912,7 +912,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/galaxy-pods-chinatown.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/galaxy-pods-chinatown.html"/>
@@ -925,7 +925,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/galaxy-pods-chinatown.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/galaxy-pods-chinatown.html"/>
@@ -938,7 +938,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/cube-smith-street.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/cube-smith-street.html"/>
@@ -951,7 +951,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/cube-smith-street.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/cube-smith-street.html"/>
@@ -964,7 +964,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/cube-smith-street.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/cube-smith-street.html"/>
@@ -977,7 +977,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/cube-smith-street.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/cube-smith-street.html"/>
@@ -990,7 +990,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/cube-smith-street.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/cube-smith-street.html"/>
@@ -1003,7 +1003,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/cube-smith-street.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/cube-smith-street.html"/>
@@ -1016,7 +1016,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/jyu-capsule-hotel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/jyu-capsule-hotel.html"/>
@@ -1029,7 +1029,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/jyu-capsule-hotel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/jyu-capsule-hotel.html"/>
@@ -1042,7 +1042,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/jyu-capsule-hotel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/jyu-capsule-hotel.html"/>
@@ -1055,7 +1055,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/jyu-capsule-hotel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/jyu-capsule-hotel.html"/>
@@ -1068,7 +1068,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/jyu-capsule-hotel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/jyu-capsule-hotel.html"/>
@@ -1081,7 +1081,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/jyu-capsule-hotel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/jyu-capsule-hotel.html"/>
@@ -1094,7 +1094,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/wink-mosque-street.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/wink-mosque-street.html"/>
@@ -1107,7 +1107,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/wink-mosque-street.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/wink-mosque-street.html"/>
@@ -1120,7 +1120,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/wink-mosque-street.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/wink-mosque-street.html"/>
@@ -1133,7 +1133,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/wink-mosque-street.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/wink-mosque-street.html"/>
@@ -1146,7 +1146,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/wink-mosque-street.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/wink-mosque-street.html"/>
@@ -1159,7 +1159,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/wink-mosque-street.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/wink-mosque-street.html"/>
@@ -1172,7 +1172,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/wink-upper-cross-street.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/wink-upper-cross-street.html"/>
@@ -1185,7 +1185,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/wink-upper-cross-street.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/wink-upper-cross-street.html"/>
@@ -1198,7 +1198,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/wink-upper-cross-street.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/wink-upper-cross-street.html"/>
@@ -1211,7 +1211,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/wink-upper-cross-street.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/wink-upper-cross-street.html"/>
@@ -1224,7 +1224,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/wink-upper-cross-street.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/wink-upper-cross-street.html"/>
@@ -1237,7 +1237,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/wink-upper-cross-street.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/wink-upper-cross-street.html"/>
@@ -1250,7 +1250,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/wink-mccallum-street.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/wink-mccallum-street.html"/>
@@ -1263,7 +1263,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/wink-mccallum-street.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/wink-mccallum-street.html"/>
@@ -1276,7 +1276,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/wink-mccallum-street.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/wink-mccallum-street.html"/>
@@ -1289,7 +1289,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/wink-mccallum-street.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/wink-mccallum-street.html"/>
@@ -1302,7 +1302,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/wink-mccallum-street.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/wink-mccallum-street.html"/>
@@ -1315,7 +1315,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/wink-mccallum-street.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/wink-mccallum-street.html"/>
@@ -1328,7 +1328,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/the-bohemian.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/the-bohemian.html"/>
@@ -1341,7 +1341,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/the-bohemian.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/the-bohemian.html"/>
@@ -1354,7 +1354,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/the-bohemian.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/the-bohemian.html"/>
@@ -1367,7 +1367,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/the-bohemian.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/the-bohemian.html"/>
@@ -1380,7 +1380,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/the-bohemian.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/the-bohemian.html"/>
@@ -1393,7 +1393,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/the-bohemian.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/the-bohemian.html"/>
@@ -1406,7 +1406,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/backpackers-inn-chinatown.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/backpackers-inn-chinatown.html"/>
@@ -1419,7 +1419,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/backpackers-inn-chinatown.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/backpackers-inn-chinatown.html"/>
@@ -1432,7 +1432,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/backpackers-inn-chinatown.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/backpackers-inn-chinatown.html"/>
@@ -1445,7 +1445,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/backpackers-inn-chinatown.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/backpackers-inn-chinatown.html"/>
@@ -1458,7 +1458,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/backpackers-inn-chinatown.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/backpackers-inn-chinatown.html"/>
@@ -1471,7 +1471,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/backpackers-inn-chinatown.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/backpackers-inn-chinatown.html"/>
@@ -1484,7 +1484,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/royal-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/royal-hostel.html"/>
@@ -1497,7 +1497,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/royal-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/royal-hostel.html"/>
@@ -1510,7 +1510,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/royal-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/royal-hostel.html"/>
@@ -1523,7 +1523,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/royal-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/royal-hostel.html"/>
@@ -1536,7 +1536,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/royal-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/royal-hostel.html"/>
@@ -1549,7 +1549,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/royal-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/royal-hostel.html"/>
@@ -1562,7 +1562,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/atelier-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/atelier-hostel.html"/>
@@ -1575,7 +1575,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/atelier-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/atelier-hostel.html"/>
@@ -1588,7 +1588,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/atelier-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/atelier-hostel.html"/>
@@ -1601,7 +1601,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/atelier-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/atelier-hostel.html"/>
@@ -1614,7 +1614,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/atelier-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/atelier-hostel.html"/>
@@ -1627,7 +1627,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/atelier-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/atelier-hostel.html"/>
@@ -1640,7 +1640,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/coller-chinatown.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/coller-chinatown.html"/>
@@ -1653,7 +1653,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/coller-chinatown.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/coller-chinatown.html"/>
@@ -1666,7 +1666,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/coller-chinatown.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/coller-chinatown.html"/>
@@ -1679,7 +1679,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/coller-chinatown.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/coller-chinatown.html"/>
@@ -1692,7 +1692,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/coller-chinatown.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/coller-chinatown.html"/>
@@ -1705,7 +1705,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/coller-chinatown.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/coller-chinatown.html"/>
@@ -1718,7 +1718,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/river-city-inn.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/river-city-inn.html"/>
@@ -1731,7 +1731,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/river-city-inn.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/river-city-inn.html"/>
@@ -1744,7 +1744,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/river-city-inn.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/river-city-inn.html"/>
@@ -1757,7 +1757,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/river-city-inn.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/river-city-inn.html"/>
@@ -1770,7 +1770,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/river-city-inn.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/river-city-inn.html"/>
@@ -1783,7 +1783,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/river-city-inn.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/river-city-inn.html"/>
@@ -1796,7 +1796,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/straits-heritage-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/straits-heritage-hostel.html"/>
@@ -1809,7 +1809,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/straits-heritage-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/straits-heritage-hostel.html"/>
@@ -1822,7 +1822,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/straits-heritage-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/straits-heritage-hostel.html"/>
@@ -1835,7 +1835,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/straits-heritage-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/straits-heritage-hostel.html"/>
@@ -1848,7 +1848,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/straits-heritage-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/straits-heritage-hostel.html"/>
@@ -1861,7 +1861,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/straits-heritage-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/straits-heritage-hostel.html"/>
@@ -1874,7 +1874,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/kinn-capsule.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/kinn-capsule.html"/>
@@ -1887,7 +1887,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/kinn-capsule.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/kinn-capsule.html"/>
@@ -1900,7 +1900,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/kinn-capsule.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/kinn-capsule.html"/>
@@ -1913,7 +1913,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/kinn-capsule.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/kinn-capsule.html"/>
@@ -1926,7 +1926,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/kinn-capsule.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/kinn-capsule.html"/>
@@ -1939,7 +1939,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/kinn-capsule.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/kinn-capsule.html"/>
@@ -1952,7 +1952,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/kinn-habitat.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/kinn-habitat.html"/>
@@ -1965,7 +1965,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/kinn-habitat.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/kinn-habitat.html"/>
@@ -1978,7 +1978,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/kinn-habitat.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/kinn-habitat.html"/>
@@ -1991,7 +1991,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/kinn-habitat.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/kinn-habitat.html"/>
@@ -2004,7 +2004,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/kinn-habitat.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/kinn-habitat.html"/>
@@ -2017,7 +2017,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/kinn-habitat.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/kinn-habitat.html"/>
@@ -2030,7 +2030,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/cube-social-boat-quay.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/cube-social-boat-quay.html"/>
@@ -2043,7 +2043,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/cube-social-boat-quay.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/cube-social-boat-quay.html"/>
@@ -2056,7 +2056,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/cube-social-boat-quay.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/cube-social-boat-quay.html"/>
@@ -2069,7 +2069,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/cube-social-boat-quay.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/cube-social-boat-quay.html"/>
@@ -2082,7 +2082,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/cube-social-boat-quay.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/cube-social-boat-quay.html"/>
@@ -2095,7 +2095,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/cube-social-boat-quay.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/cube-social-boat-quay.html"/>
@@ -2108,7 +2108,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/bluewaters-pods-38-hong-kong-street.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/bluewaters-pods-38-hong-kong-street.html"/>
@@ -2121,7 +2121,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/bluewaters-pods-38-hong-kong-street.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/bluewaters-pods-38-hong-kong-street.html"/>
@@ -2134,7 +2134,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/bluewaters-pods-38-hong-kong-street.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/bluewaters-pods-38-hong-kong-street.html"/>
@@ -2147,7 +2147,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/bluewaters-pods-38-hong-kong-street.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/bluewaters-pods-38-hong-kong-street.html"/>
@@ -2160,7 +2160,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/bluewaters-pods-38-hong-kong-street.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/bluewaters-pods-38-hong-kong-street.html"/>
@@ -2173,7 +2173,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/bluewaters-pods-38-hong-kong-street.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/bluewaters-pods-38-hong-kong-street.html"/>
@@ -2186,7 +2186,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/city-backpackers.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/city-backpackers.html"/>
@@ -2199,7 +2199,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/city-backpackers.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/city-backpackers.html"/>
@@ -2212,7 +2212,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/city-backpackers.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/city-backpackers.html"/>
@@ -2225,7 +2225,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/city-backpackers.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/city-backpackers.html"/>
@@ -2238,7 +2238,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/city-backpackers.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/city-backpackers.html"/>
@@ -2251,7 +2251,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/city-backpackers.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/city-backpackers.html"/>
@@ -2264,7 +2264,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/gather-house-65-south-bridge-road.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/gather-house-65-south-bridge-road.html"/>
@@ -2277,7 +2277,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/gather-house-65-south-bridge-road.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/gather-house-65-south-bridge-road.html"/>
@@ -2290,7 +2290,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/gather-house-65-south-bridge-road.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/gather-house-65-south-bridge-road.html"/>
@@ -2303,7 +2303,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/gather-house-65-south-bridge-road.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/gather-house-65-south-bridge-road.html"/>
@@ -2316,7 +2316,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/gather-house-65-south-bridge-road.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/gather-house-65-south-bridge-road.html"/>
@@ -2329,7 +2329,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/gather-house-65-south-bridge-road.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/gather-house-65-south-bridge-road.html"/>
@@ -2342,7 +2342,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/beat-capsule-boat-quay.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/beat-capsule-boat-quay.html"/>
@@ -2355,7 +2355,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/beat-capsule-boat-quay.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/beat-capsule-boat-quay.html"/>
@@ -2368,7 +2368,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/beat-capsule-boat-quay.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/beat-capsule-boat-quay.html"/>
@@ -2381,7 +2381,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/beat-capsule-boat-quay.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/beat-capsule-boat-quay.html"/>
@@ -2394,7 +2394,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/beat-capsule-boat-quay.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/beat-capsule-boat-quay.html"/>
@@ -2407,7 +2407,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/beat-capsule-boat-quay.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/beat-capsule-boat-quay.html"/>
@@ -2420,7 +2420,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/galaxy-pods-boat-quay.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/galaxy-pods-boat-quay.html"/>
@@ -2433,7 +2433,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/galaxy-pods-boat-quay.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/galaxy-pods-boat-quay.html"/>
@@ -2446,7 +2446,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/galaxy-pods-boat-quay.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/galaxy-pods-boat-quay.html"/>
@@ -2459,7 +2459,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/galaxy-pods-boat-quay.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/galaxy-pods-boat-quay.html"/>
@@ -2472,7 +2472,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/galaxy-pods-boat-quay.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/galaxy-pods-boat-quay.html"/>
@@ -2485,7 +2485,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/galaxy-pods-boat-quay.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/galaxy-pods-boat-quay.html"/>
@@ -2498,7 +2498,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/campbell-inn.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/campbell-inn.html"/>
@@ -2511,7 +2511,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/campbell-inn.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/campbell-inn.html"/>
@@ -2524,7 +2524,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/campbell-inn.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/campbell-inn.html"/>
@@ -2537,7 +2537,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/campbell-inn.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/campbell-inn.html"/>
@@ -2550,7 +2550,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/campbell-inn.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/campbell-inn.html"/>
@@ -2563,7 +2563,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/campbell-inn.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/campbell-inn.html"/>
@@ -2576,7 +2576,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/7-wonders-hostel-upper-dickson.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/7-wonders-hostel-upper-dickson.html"/>
@@ -2589,7 +2589,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/7-wonders-hostel-upper-dickson.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/7-wonders-hostel-upper-dickson.html"/>
@@ -2602,7 +2602,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/7-wonders-hostel-upper-dickson.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/7-wonders-hostel-upper-dickson.html"/>
@@ -2615,7 +2615,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/7-wonders-hostel-upper-dickson.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/7-wonders-hostel-upper-dickson.html"/>
@@ -2628,7 +2628,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/7-wonders-hostel-upper-dickson.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/7-wonders-hostel-upper-dickson.html"/>
@@ -2641,7 +2641,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/7-wonders-hostel-upper-dickson.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/7-wonders-hostel-upper-dickson.html"/>
@@ -2654,7 +2654,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/snooze-inn-dunlop-street.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/snooze-inn-dunlop-street.html"/>
@@ -2667,7 +2667,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/snooze-inn-dunlop-street.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/snooze-inn-dunlop-street.html"/>
@@ -2680,7 +2680,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/snooze-inn-dunlop-street.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/snooze-inn-dunlop-street.html"/>
@@ -2693,7 +2693,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/snooze-inn-dunlop-street.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/snooze-inn-dunlop-street.html"/>
@@ -2706,7 +2706,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/snooze-inn-dunlop-street.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/snooze-inn-dunlop-street.html"/>
@@ -2719,7 +2719,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/snooze-inn-dunlop-street.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/snooze-inn-dunlop-street.html"/>
@@ -2732,7 +2732,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/gostay-pods-perak.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/gostay-pods-perak.html"/>
@@ -2745,7 +2745,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/gostay-pods-perak.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/gostay-pods-perak.html"/>
@@ -2758,7 +2758,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/gostay-pods-perak.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/gostay-pods-perak.html"/>
@@ -2771,7 +2771,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/gostay-pods-perak.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/gostay-pods-perak.html"/>
@@ -2784,7 +2784,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/gostay-pods-perak.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/gostay-pods-perak.html"/>
@@ -2797,7 +2797,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/gostay-pods-perak.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/gostay-pods-perak.html"/>
@@ -2810,7 +2810,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/7-wonders-hostel-jalan-besar.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/7-wonders-hostel-jalan-besar.html"/>
@@ -2823,7 +2823,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/7-wonders-hostel-jalan-besar.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/7-wonders-hostel-jalan-besar.html"/>
@@ -2836,7 +2836,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/7-wonders-hostel-jalan-besar.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/7-wonders-hostel-jalan-besar.html"/>
@@ -2849,7 +2849,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/7-wonders-hostel-jalan-besar.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/7-wonders-hostel-jalan-besar.html"/>
@@ -2862,7 +2862,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/7-wonders-hostel-jalan-besar.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/7-wonders-hostel-jalan-besar.html"/>
@@ -2875,7 +2875,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/7-wonders-hostel-jalan-besar.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/7-wonders-hostel-jalan-besar.html"/>
@@ -2888,7 +2888,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/beat-sports-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/beat-sports-hostel.html"/>
@@ -2901,7 +2901,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/beat-sports-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/beat-sports-hostel.html"/>
@@ -2914,7 +2914,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/beat-sports-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/beat-sports-hostel.html"/>
@@ -2927,7 +2927,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/beat-sports-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/beat-sports-hostel.html"/>
@@ -2940,7 +2940,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/beat-sports-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/beat-sports-hostel.html"/>
@@ -2953,7 +2953,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/beat-sports-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/beat-sports-hostel.html"/>
@@ -2966,7 +2966,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/dream-lodge-farrer-park.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/dream-lodge-farrer-park.html"/>
@@ -2979,7 +2979,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/dream-lodge-farrer-park.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/dream-lodge-farrer-park.html"/>
@@ -2992,7 +2992,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/dream-lodge-farrer-park.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/dream-lodge-farrer-park.html"/>
@@ -3005,7 +3005,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/dream-lodge-farrer-park.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/dream-lodge-farrer-park.html"/>
@@ -3018,7 +3018,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/dream-lodge-farrer-park.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/dream-lodge-farrer-park.html"/>
@@ -3031,7 +3031,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/dream-lodge-farrer-park.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/dream-lodge-farrer-park.html"/>
@@ -3044,7 +3044,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/wink-jalan-besar.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/wink-jalan-besar.html"/>
@@ -3057,7 +3057,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/wink-jalan-besar.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/wink-jalan-besar.html"/>
@@ -3070,7 +3070,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/wink-jalan-besar.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/wink-jalan-besar.html"/>
@@ -3083,7 +3083,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/wink-jalan-besar.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/wink-jalan-besar.html"/>
@@ -3096,7 +3096,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/wink-jalan-besar.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/wink-jalan-besar.html"/>
@@ -3109,7 +3109,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/wink-jalan-besar.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/wink-jalan-besar.html"/>
@@ -3122,7 +3122,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/rucksack-inn-lavender.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/rucksack-inn-lavender.html"/>
@@ -3135,7 +3135,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/rucksack-inn-lavender.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/rucksack-inn-lavender.html"/>
@@ -3148,7 +3148,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/rucksack-inn-lavender.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/rucksack-inn-lavender.html"/>
@@ -3161,7 +3161,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/rucksack-inn-lavender.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/rucksack-inn-lavender.html"/>
@@ -3174,7 +3174,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/rucksack-inn-lavender.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/rucksack-inn-lavender.html"/>
@@ -3187,7 +3187,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/rucksack-inn-lavender.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/rucksack-inn-lavender.html"/>
@@ -3200,7 +3200,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/spacepod-lavender.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/spacepod-lavender.html"/>
@@ -3213,7 +3213,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/spacepod-lavender.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/spacepod-lavender.html"/>
@@ -3226,7 +3226,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/spacepod-lavender.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/spacepod-lavender.html"/>
@@ -3239,7 +3239,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/spacepod-lavender.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/spacepod-lavender.html"/>
@@ -3252,7 +3252,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/spacepod-lavender.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/spacepod-lavender.html"/>
@@ -3265,7 +3265,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/spacepod-lavender.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/spacepod-lavender.html"/>
@@ -3278,7 +3278,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/the-hive-singapore-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/the-hive-singapore-hostel.html"/>
@@ -3291,7 +3291,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/the-hive-singapore-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/the-hive-singapore-hostel.html"/>
@@ -3304,7 +3304,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/the-hive-singapore-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/the-hive-singapore-hostel.html"/>
@@ -3317,7 +3317,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/the-hive-singapore-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/the-hive-singapore-hostel.html"/>
@@ -3330,7 +3330,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/the-hive-singapore-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/the-hive-singapore-hostel.html"/>
@@ -3343,7 +3343,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/the-hive-singapore-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/the-hive-singapore-hostel.html"/>
@@ -3356,7 +3356,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/k-space-inn-569.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/k-space-inn-569.html"/>
@@ -3369,7 +3369,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/k-space-inn-569.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/k-space-inn-569.html"/>
@@ -3382,7 +3382,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/k-space-inn-569.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/k-space-inn-569.html"/>
@@ -3395,7 +3395,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/k-space-inn-569.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/k-space-inn-569.html"/>
@@ -3408,7 +3408,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/k-space-inn-569.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/k-space-inn-569.html"/>
@@ -3421,7 +3421,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/k-space-inn-569.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/k-space-inn-569.html"/>
@@ -3434,7 +3434,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/meadows-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/meadows-hostel.html"/>
@@ -3447,7 +3447,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/meadows-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/meadows-hostel.html"/>
@@ -3460,7 +3460,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/meadows-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/meadows-hostel.html"/>
@@ -3473,7 +3473,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/meadows-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/meadows-hostel.html"/>
@@ -3486,7 +3486,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/meadows-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/meadows-hostel.html"/>
@@ -3499,7 +3499,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/meadows-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/meadows-hostel.html"/>
@@ -3512,7 +3512,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/blanc-inn.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/blanc-inn.html"/>
@@ -3525,7 +3525,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/blanc-inn.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/blanc-inn.html"/>
@@ -3538,7 +3538,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/blanc-inn.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/blanc-inn.html"/>
@@ -3551,7 +3551,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/blanc-inn.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/blanc-inn.html"/>
@@ -3564,7 +3564,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/blanc-inn.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/blanc-inn.html"/>
@@ -3577,7 +3577,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/blanc-inn.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/blanc-inn.html"/>
@@ -3590,7 +3590,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/code-hostel-lavender.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/code-hostel-lavender.html"/>
@@ -3603,7 +3603,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/code-hostel-lavender.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/code-hostel-lavender.html"/>
@@ -3616,7 +3616,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/code-hostel-lavender.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/code-hostel-lavender.html"/>
@@ -3629,7 +3629,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/code-hostel-lavender.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/code-hostel-lavender.html"/>
@@ -3642,7 +3642,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/code-hostel-lavender.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/code-hostel-lavender.html"/>
@@ -3655,7 +3655,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/code-hostel-lavender.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/code-hostel-lavender.html"/>
@@ -3668,7 +3668,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/green-kiwi-backpacker-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/green-kiwi-backpacker-hostel.html"/>
@@ -3681,7 +3681,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/green-kiwi-backpacker-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/green-kiwi-backpacker-hostel.html"/>
@@ -3694,7 +3694,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/green-kiwi-backpacker-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/green-kiwi-backpacker-hostel.html"/>
@@ -3707,7 +3707,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/green-kiwi-backpacker-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/green-kiwi-backpacker-hostel.html"/>
@@ -3720,7 +3720,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/green-kiwi-backpacker-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/green-kiwi-backpacker-hostel.html"/>
@@ -3733,7 +3733,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/green-kiwi-backpacker-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/green-kiwi-backpacker-hostel.html"/>
@@ -3746,7 +3746,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/beary-best-kampong-glam.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/beary-best-kampong-glam.html"/>
@@ -3759,7 +3759,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/beary-best-kampong-glam.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/beary-best-kampong-glam.html"/>
@@ -3772,7 +3772,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/beary-best-kampong-glam.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/beary-best-kampong-glam.html"/>
@@ -3785,7 +3785,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/beary-best-kampong-glam.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/beary-best-kampong-glam.html"/>
@@ -3798,7 +3798,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/beary-best-kampong-glam.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/beary-best-kampong-glam.html"/>
@@ -3811,7 +3811,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/beary-best-kampong-glam.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/beary-best-kampong-glam.html"/>
@@ -3824,7 +3824,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/the-pod-beach-road.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/the-pod-beach-road.html"/>
@@ -3837,7 +3837,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/the-pod-beach-road.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/the-pod-beach-road.html"/>
@@ -3850,7 +3850,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/the-pod-beach-road.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/the-pod-beach-road.html"/>
@@ -3863,7 +3863,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/the-pod-beach-road.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/the-pod-beach-road.html"/>
@@ -3876,7 +3876,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/the-pod-beach-road.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/the-pod-beach-road.html"/>
@@ -3889,7 +3889,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/the-pod-beach-road.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/the-pod-beach-road.html"/>
@@ -3902,7 +3902,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/dream-chaser.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/dream-chaser.html"/>
@@ -3915,7 +3915,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/dream-chaser.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/dream-chaser.html"/>
@@ -3928,7 +3928,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/dream-chaser.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/dream-chaser.html"/>
@@ -3941,7 +3941,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/dream-chaser.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/dream-chaser.html"/>
@@ -3954,7 +3954,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/dream-chaser.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/dream-chaser.html"/>
@@ -3967,7 +3967,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/dream-chaser.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/dream-chaser.html"/>
@@ -3980,7 +3980,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/code-hostel-kampong-glam.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/code-hostel-kampong-glam.html"/>
@@ -3993,7 +3993,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/code-hostel-kampong-glam.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/code-hostel-kampong-glam.html"/>
@@ -4006,7 +4006,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/code-hostel-kampong-glam.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/code-hostel-kampong-glam.html"/>
@@ -4019,7 +4019,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/code-hostel-kampong-glam.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/code-hostel-kampong-glam.html"/>
@@ -4032,7 +4032,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/code-hostel-kampong-glam.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/code-hostel-kampong-glam.html"/>
@@ -4045,7 +4045,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/code-hostel-kampong-glam.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/code-hostel-kampong-glam.html"/>
@@ -4058,7 +4058,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/cube-boutique-capsule.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/cube-boutique-capsule.html"/>
@@ -4071,7 +4071,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/cube-boutique-capsule.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/cube-boutique-capsule.html"/>
@@ -4084,7 +4084,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/cube-boutique-capsule.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/cube-boutique-capsule.html"/>
@@ -4097,7 +4097,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/cube-boutique-capsule.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/cube-boutique-capsule.html"/>
@@ -4110,7 +4110,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/cube-boutique-capsule.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/cube-boutique-capsule.html"/>
@@ -4123,7 +4123,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/cube-boutique-capsule.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/cube-boutique-capsule.html"/>
@@ -4136,7 +4136,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/met-a-space-pod-arab-street.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/met-a-space-pod-arab-street.html"/>
@@ -4149,7 +4149,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/met-a-space-pod-arab-street.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/met-a-space-pod-arab-street.html"/>
@@ -4162,7 +4162,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/met-a-space-pod-arab-street.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/met-a-space-pod-arab-street.html"/>
@@ -4175,7 +4175,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/met-a-space-pod-arab-street.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/met-a-space-pod-arab-street.html"/>
@@ -4188,7 +4188,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/met-a-space-pod-arab-street.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/met-a-space-pod-arab-street.html"/>
@@ -4201,7 +4201,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/met-a-space-pod-arab-street.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/met-a-space-pod-arab-street.html"/>
@@ -4214,7 +4214,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/abc-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/abc-hostel.html"/>
@@ -4227,7 +4227,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/abc-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/abc-hostel.html"/>
@@ -4240,7 +4240,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/abc-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/abc-hostel.html"/>
@@ -4253,7 +4253,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/abc-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/abc-hostel.html"/>
@@ -4266,7 +4266,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/abc-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/abc-hostel.html"/>
@@ -4279,7 +4279,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/abc-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/abc-hostel.html"/>
@@ -4292,7 +4292,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/bluewaters-pods-bugis.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/bluewaters-pods-bugis.html"/>
@@ -4305,7 +4305,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/bluewaters-pods-bugis.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/bluewaters-pods-bugis.html"/>
@@ -4318,7 +4318,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/bluewaters-pods-bugis.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/bluewaters-pods-bugis.html"/>
@@ -4331,7 +4331,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/bluewaters-pods-bugis.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/bluewaters-pods-bugis.html"/>
@@ -4344,7 +4344,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/bluewaters-pods-bugis.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/bluewaters-pods-bugis.html"/>
@@ -4357,7 +4357,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/bluewaters-pods-bugis.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/bluewaters-pods-bugis.html"/>
@@ -4370,7 +4370,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/the-hive-bugis.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/the-hive-bugis.html"/>
@@ -4383,7 +4383,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/the-hive-bugis.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/the-hive-bugis.html"/>
@@ -4396,7 +4396,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/the-hive-bugis.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/the-hive-bugis.html"/>
@@ -4409,7 +4409,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/the-hive-bugis.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/the-hive-bugis.html"/>
@@ -4422,7 +4422,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/the-hive-bugis.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/the-hive-bugis.html"/>
@@ -4435,7 +4435,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/the-hive-bugis.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/the-hive-bugis.html"/>
@@ -4448,7 +4448,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/bugis-social.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/bugis-social.html"/>
@@ -4461,7 +4461,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/bugis-social.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/bugis-social.html"/>
@@ -4474,7 +4474,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/bugis-social.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/bugis-social.html"/>
@@ -4487,7 +4487,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/bugis-social.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/bugis-social.html"/>
@@ -4500,7 +4500,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/bugis-social.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/bugis-social.html"/>
@@ -4513,7 +4513,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/bugis-social.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/bugis-social.html"/>
@@ -4526,7 +4526,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/the-room-capsule-hotel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/the-room-capsule-hotel.html"/>
@@ -4539,7 +4539,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/the-room-capsule-hotel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/the-room-capsule-hotel.html"/>
@@ -4552,7 +4552,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/the-room-capsule-hotel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/the-room-capsule-hotel.html"/>
@@ -4565,7 +4565,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/the-room-capsule-hotel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/the-room-capsule-hotel.html"/>
@@ -4578,7 +4578,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/the-room-capsule-hotel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/the-room-capsule-hotel.html"/>
@@ -4591,7 +4591,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/the-room-capsule-hotel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/the-room-capsule-hotel.html"/>
@@ -4604,7 +4604,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/capsulepod-aljunied.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/capsulepod-aljunied.html"/>
@@ -4617,7 +4617,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/capsulepod-aljunied.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/capsulepod-aljunied.html"/>
@@ -4630,7 +4630,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/capsulepod-aljunied.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/capsulepod-aljunied.html"/>
@@ -4643,7 +4643,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/capsulepod-aljunied.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/capsulepod-aljunied.html"/>
@@ -4656,7 +4656,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/capsulepod-aljunied.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/capsulepod-aljunied.html"/>
@@ -4669,7 +4669,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/capsulepod-aljunied.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/capsulepod-aljunied.html"/>
@@ -4682,7 +4682,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/betel-box-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/betel-box-hostel.html"/>
@@ -4695,7 +4695,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/betel-box-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/betel-box-hostel.html"/>
@@ -4708,7 +4708,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/betel-box-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/betel-box-hostel.html"/>
@@ -4721,7 +4721,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/betel-box-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/betel-box-hostel.html"/>
@@ -4734,7 +4734,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/betel-box-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/betel-box-hostel.html"/>
@@ -4747,7 +4747,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/betel-box-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/betel-box-hostel.html"/>
@@ -4760,7 +4760,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/the-othr-capsule-hotel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/the-othr-capsule-hotel.html"/>
@@ -4773,7 +4773,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/the-othr-capsule-hotel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/the-othr-capsule-hotel.html"/>
@@ -4786,7 +4786,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/the-othr-capsule-hotel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/the-othr-capsule-hotel.html"/>
@@ -4799,7 +4799,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/the-othr-capsule-hotel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/the-othr-capsule-hotel.html"/>
@@ -4812,7 +4812,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/the-othr-capsule-hotel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/the-othr-capsule-hotel.html"/>
@@ -4825,7 +4825,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/the-othr-capsule-hotel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/the-othr-capsule-hotel.html"/>
@@ -4838,7 +4838,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/futura-boutique-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/futura-boutique-hostel.html"/>
@@ -4851,7 +4851,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/futura-boutique-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/futura-boutique-hostel.html"/>
@@ -4864,7 +4864,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/futura-boutique-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/futura-boutique-hostel.html"/>
@@ -4877,7 +4877,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/futura-boutique-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/futura-boutique-hostel.html"/>
@@ -4890,7 +4890,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/futura-boutique-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/futura-boutique-hostel.html"/>
@@ -4903,7 +4903,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/futura-boutique-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/futura-boutique-hostel.html"/>
@@ -4916,7 +4916,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/dream-lodge-tyrwhitt.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/dream-lodge-tyrwhitt.html"/>
@@ -4929,7 +4929,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/dream-lodge-tyrwhitt.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/dream-lodge-tyrwhitt.html"/>
@@ -4942,7 +4942,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/dream-lodge-tyrwhitt.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/dream-lodge-tyrwhitt.html"/>
@@ -4955,7 +4955,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/dream-lodge-tyrwhitt.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/dream-lodge-tyrwhitt.html"/>
@@ -4968,7 +4968,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/dream-lodge-tyrwhitt.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/dream-lodge-tyrwhitt.html"/>
@@ -4981,7 +4981,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/dream-lodge-tyrwhitt.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/dream-lodge-tyrwhitt.html"/>
@@ -4994,7 +4994,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/ark-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/ark-hostel.html"/>
@@ -5007,7 +5007,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/ark-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/ark-hostel.html"/>
@@ -5020,7 +5020,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/ark-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/ark-hostel.html"/>
@@ -5033,7 +5033,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/ark-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/ark-hostel.html"/>
@@ -5046,7 +5046,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/ark-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/ark-hostel.html"/>
@@ -5059,7 +5059,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/ark-hostel.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/ark-hostel.html"/>
@@ -5072,7 +5072,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/h/oss-backpackers-hostel-lavender.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/oss-backpackers-hostel-lavender.html"/>
@@ -5085,7 +5085,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/zh/h/oss-backpackers-hostel-lavender.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/oss-backpackers-hostel-lavender.html"/>
@@ -5098,7 +5098,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/ko/h/oss-backpackers-hostel-lavender.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/oss-backpackers-hostel-lavender.html"/>
@@ -5111,7 +5111,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/id/h/oss-backpackers-hostel-lavender.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/oss-backpackers-hostel-lavender.html"/>
@@ -5124,7 +5124,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/vi/h/oss-backpackers-hostel-lavender.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/oss-backpackers-hostel-lavender.html"/>
@@ -5137,7 +5137,7 @@
   </url>
   <url>
     <loc>https://hostelconnect.org/th/h/oss-backpackers-hostel-lavender.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hostelconnect.org/h/oss-backpackers-hostel-lavender.html"/>

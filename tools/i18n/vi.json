@@ -234,7 +234,9 @@
     "h1": "Câu chuyện du khách ✍️",
     "lead": "Trải nghiệm thực tế từ những người đã lưu trú tại hostel. Bài mới xuất hiện sau khi được kiểm duyệt.",
     "cta": "Viết đánh giá",
-    "filterLbl": "Lọc theo hostel"
+    "filterLbl": "Lọc theo hostel",
+    "searchLbl": "Tìm câu chuyện",
+    "searchPh": "Tìm theo hostel, khu vực, người đánh giá hoặc từ khóa"
   },
   "meetups": {
     "title": "Ý Tưởng & Gặp Gỡ Tại Singapore | Hostel Connect",
@@ -444,6 +446,27 @@
     "directionsGmaps": "Chỉ đường trên Google Maps →",
     "noVdMatch": "<b>Không có cửa hàng Valu$ nào khớp.</b> Thử tên trung tâm thương mại, đường, khu vực hoặc mã bưu chính khác, hoặc chọn Tất cả.",
     "visit": "lượt xem",
-    "visits": "lượt xem"
+    "visits": "lượt xem",
+    "searchStoriesLbl": "Tìm câu chuyện",
+    "searchStoriesPh": "Tìm theo hostel, khu vực, người đánh giá hoặc từ khóa",
+    "storiesNoMatch": "Không có câu chuyện nào khớp với tìm kiếm của bạn.",
+    "storiesNoMatchSub": "Hãy thử hostel, khu vực, tên người đánh giá hoặc từ khóa khác.",
+    "storiesShown": "Đang hiển thị {n} trên {total} câu chuyện",
+    "hostelFindPh": "Nhập để tìm hostel (A–Z)",
+    "hostelNoMatch": "Không có hostel phù hợp",
+    "allHostels": "Tất cả hostel",
+    "commentsTitle": "Câu hỏi & bình luận ({n})",
+    "commentsAria": "Câu hỏi & bình luận",
+    "commentsLoading": "Đang tải bình luận…",
+    "commentsNone": "Chưa có câu hỏi hay bình luận nào. Hãy là người đầu tiên đặt câu hỏi.",
+    "commentsErr": "Hiện không thể tải bình luận.",
+    "adminBadge": "Quản trị viên",
+    "commentDelete": "Xóa",
+    "commentDeleteConfirm": "Xóa bình luận này?",
+    "commentSignIn": "Đăng nhập để đặt câu hỏi",
+    "commentPh": "Đặt câu hỏi hoặc để lại bình luận…",
+    "commentPost": "Đăng bình luận",
+    "commentEmpty": "Vui lòng viết câu hỏi hoặc bình luận.",
+    "commentPosted": "Cảm ơn bạn! Bình luận đã được đăng."
   }
 }

@@ -19,6 +19,9 @@ const toast = m => ui() && ui().toast(m);
 const photoUrl = p => /^assets\//.test(p) ? ROOT+p.split('/').map(encodeURIComponent).join('/') : CFG.url+'/storage/v1/object/public/'+CFG.bucket+'/'+p.split('/').map(encodeURIComponent).join('/');
 const fmtDate = d => new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
 const hostelBySlug = s => HC.hostels.find(h=>h.slug===s);
+/* hostels A–Z by name (case-insensitive), used by every hostel dropdown */
+const hostelsAZ = () => HC.hostels.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name),'en',{sensitivity:'base',numeric:true}) || String(a.name).localeCompare(String(b.name),'en'));
+const norm = s => String(s==null?'':s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const stars = n => '★'.repeat(n)+'☆'.repeat(5-n);
 const errText = e => { const m=(e&&e.message)||''; if(/cooldown/i.test(m)) return 'Please wait a minute before posting again.'; if(/rate_limit/i.test(m)) return 'You have posted a lot recently. Please try again later.'; if(/sign in/i.test(m)) return 'Please sign in first.'; if(/admin only/i.test(m)) return 'Admins only.'; if(/violates|check constraint/i.test(m)) return 'Please check the length of your text and your choices.'; return 'Something went wrong. Please try again.'; };
 
@@ -288,27 +291,98 @@ function requireAuth(done,msg){ if(A.profile) return done(); authModal('in',()=>
 function storyCard(s,o){ o=o||{}; const h=hostelBySlug(s.hostel_slug);
   return `<article class="card story"><header class="row" style="gap:10px;align-items:center">${avatarHtml(s,40)}<div style="min-width:0"><b><a href="${LROOT}member.html?u=${encodeURIComponent(s.username)}">${esc(s.display_name)}</a></b> ${flagOf(s.home_country)} <span class="muted small">@${esc(s.username)}</span><div class="small muted">${fmtDate(s.created_at)}${!o.noHostel&&h?` · <a href="${LROOT}h/${h.slug}.html#stories">${esc(h.name)}</a>`:''}</div></div><span class="stars" role="img" aria-label="${s.rating} out of 5 stars">${stars(s.rating)}</span></header>
   <p class="sbody">${esc(s.body).replace(/\n/g,'<br>')}</p>
-  ${(s.photos&&s.photos.length)?`<div class="sphotos" data-lbg>${s.photos.map((p,i)=>`<a href="${photoUrl(p)}" data-lb="${photoUrl(p)}" data-alt="Photo ${i+1} from ${esc(s.display_name)}'s story${h?' about '+esc(h.name):''}"><img src="${photoUrl(p)}" alt="Traveller photo ${i+1}" loading="lazy" width="160" height="120"></a>`).join('')}</div>`:''}</article>`; }
+  ${(s.photos&&s.photos.length)?`<div class="sphotos" data-lbg>${s.photos.map((p,i)=>`<a href="${photoUrl(p)}" data-lb="${photoUrl(p)}" data-alt="Photo ${i+1} from ${esc(s.display_name)}'s story${h?' about '+esc(h.name):''}"><img src="${photoUrl(p)}" alt="Traveller photo ${i+1}" loading="lazy" width="160" height="120"></a>`).join('')}</div>`:''}
+  <section class="scomments" data-comments="${esc(s.id)}" data-story-user="${esc(s.username)}" aria-label="${esc(T('commentsAria',null,'Questions & comments'))}"><p class="small muted" style="margin:0">${esc(T('commentsLoading',null,'Loading comments…'))}</p></section></article>`; }
+
+/* ---------- questions & comments under stories ---------- */
+const CM = {byStory:{}, loaded:new Set(), failed:false};
+function cmTitle(n){ return T('commentsTitle',{n},'Questions & comments ({n})'); }
+function cmItem(c, storyUser){
+  const me=A.profile; const canDel=!!me && (me.role==='admin' || me.username===c.username || me.username===storyUser);
+  return `<li class="scm" data-cid="${esc(c.id)}">${avatarHtml(c,28)}<div class="scm-body"><div class="scm-head"><b><a href="${LROOT}member.html?u=${encodeURIComponent(c.username)}">${esc(c.display_name)}</a></b> ${flagOf(c.home_country)}${c.is_admin?` <span class="chip sun scm-admin">${esc(T('adminBadge',null,'Admin'))}</span>`:''} <span class="small muted">· ${esc(fmtDate(c.created_at))}</span>${canDel?` <button type="button" class="scm-del small" data-del-comment="${esc(c.id)}">${esc(T('commentDelete',null,'Delete'))}</button>`:''}</div><p class="scm-text">${esc(c.body).replace(/\n/g,'<br>')}</p></div></li>`;
+}
+function cmForm(storyId){
+  if(!A.ready) return '';
+  if(!A.profile) return `<p class="small scm-signin"><a href="${LROOT}account.html" data-comment-signin>${esc(T('commentSignIn',null,'Sign in to ask a question'))}</a></p>`;
+  return `<form class="scm-form" data-comment-form="${esc(storyId)}" novalidate><label class="vh" for="cm-${esc(storyId)}">${esc(T('commentPh',null,'Ask a question or leave a comment…'))}</label><textarea id="cm-${esc(storyId)}" rows="2" maxlength="1000" placeholder="${esc(T('commentPh',null,'Ask a question or leave a comment…'))}" required></textarea>
+  <div class="vh" aria-hidden="true"><input tabindex="-1" autocomplete="off" data-hp></div>
+  <div class="row" style="gap:8px;align-items:center;margin-top:6px"><button class="btn sm" type="submit">${esc(T('commentPost',null,'Post comment'))}</button><span class="err small" role="alert" data-cm-err></span></div></form>`;
+}
+function paintCommentBox(box){
+  const id=box.dataset.comments, storyUser=box.dataset.storyUser;
+  if(!CM.loaded.has(id)){ return; }
+  const list=CM.byStory[id]||[];
+  const draft=($('textarea',box)||{}).value||'';
+  box.innerHTML=`<h4 class="scm-title">${esc(cmTitle(list.length))}</h4>`+(CM.failed?`<p class="small muted">${esc(T('commentsErr',null,'Comments could not be loaded right now.'))}</p>`:'')+(list.length?`<ul class="scm-list">${list.map(c=>cmItem(c,storyUser)).join('')}</ul>`:(CM.failed?'':`<p class="small muted scm-none">${esc(T('commentsNone',null,'No questions or comments yet. Be the first to ask.'))}</p>`))+cmForm(id);
+  const ta=$('textarea',box); if(ta&&draft) ta.value=draft;
+}
+function paintAllComments(){ $$('[data-comments]').forEach(paintCommentBox); }
+async function loadComments(scope){
+  const boxes=$$('[data-comments]',scope||document).filter(b=>!CM.loaded.has(b.dataset.comments));
+  if(!boxes.length){ paintAllComments(); return; }
+  const ids=[...new Set(boxes.map(b=>b.dataset.comments))];
+  try{ const rows=await rpc('hc_list_story_comments',{p_story_ids:ids}); ids.forEach(id=>{ CM.byStory[id]=[]; CM.loaded.add(id); });
+    (rows||[]).forEach(c=>{ (CM.byStory[c.story_id]=CM.byStory[c.story_id]||[]).push(c); }); CM.failed=false; }
+  catch(e){ ids.forEach(id=>{ CM.byStory[id]=[]; CM.loaded.add(id); }); CM.failed=true; }
+  boxes.forEach(paintCommentBox);
+}
+async function reloadComments(id){
+  try{ const rows=await rpc('hc_list_story_comments',{p_story_ids:[id]}); CM.byStory[id]=rows||[]; CM.loaded.add(id); CM.failed=false; }catch(e){}
+  $$('[data-comments]').filter(b=>b.dataset.comments===id).forEach(paintCommentBox);
+}
+document.addEventListener('submit',async e=>{
+  const f=e.target.closest('[data-comment-form]'); if(!f) return; e.preventDefault();
+  const id=f.dataset.commentForm, ta=$('textarea',f), err=$('[data-cm-err]',f), btn=$('button[type=submit]',f); const body=ta.value.trim(); err.textContent='';
+  if(!body){ err.textContent=T('commentEmpty',null,'Please write a question or comment.'); return; }
+  if(!A.profile){ requireAuth(()=>{}); return; }
+  btn.disabled=true; btn.textContent=T('posting',null,'Posting…');
+  try{ await rpc('hc_post_story_comment',{p_story:id,p_body:body,p_hp:($('[data-hp]',f)||{}).value||''}); ta.value=''; await reloadComments(id); toast(T('commentPosted',null,'Thanks! Your comment is posted.')); }
+  catch(ex){ err.textContent=errText(ex); btn.disabled=false; btn.textContent=T('commentPost',null,'Post comment'); }
+});
+document.addEventListener('click',async e=>{
+  const d=e.target.closest('[data-del-comment]'); if(!d) return; e.preventDefault();
+  if(!confirm(T('commentDeleteConfirm',null,'Delete this comment?'))) return;
+  const box=d.closest('[data-comments]'); d.disabled=true;
+  try{ await rpc('hc_delete_story_comment',{p_id:d.dataset.delComment}); await reloadComments(box.dataset.comments); }catch(ex){ d.disabled=false; toast(errText(ex)); }
+});
+onAuth(()=>paintAllComments());
+
 async function listStories(el,o){ o=o||{}; el.innerHTML='<p class="muted">Loading stories…</p>'; let off=0; const lim=o.limit||10;
   async function more(first){ try{ const rows=await rpc('hc_list_stories',{p_hostel:o.hostel||null,p_member:o.member||null,p_limit:lim,p_offset:off}); off+=rows.length;
-      if(first) el.innerHTML=''; el.insertAdjacentHTML('beforeend',rows.map(s=>storyCard(s,o)).join('')); const old=$('.morebtn',el); if(old) old.remove();
+      if(first) el.innerHTML=''; el.insertAdjacentHTML('beforeend',rows.map(s=>storyCard(s,o)).join('')); loadComments(el); const old=$('.morebtn',el); if(old) old.remove();
       if(rows.length===lim) el.insertAdjacentHTML('beforeend','<div class="center"><button class="btn ghost morebtn" type="button">'+T('loadMore',null,'Load more')+'</button></div>');
       if(first&&!rows.length) el.innerHTML=`<div class="empty card">${o.empty||'No stories yet. Be the first to share one!'}</div>`;
       const mb=$('.morebtn',el); if(mb) mb.onclick=()=>more(false);
     }catch(e){ el.innerHTML='<div class="empty card">Stories could not be loaded right now. Please try again later.</div>'; } }
   await more(true); }
+/* stories page: load every approved story once, then filter client-side (hostel filter + search) */
+let allStoriesP=null;
+function allStories(){ if(!allStoriesP) allStoriesP=(async()=>{ const rows=[]; let off=0;
+  for(let i=0;i<40;i++){ const r=await rpc('hc_list_stories',{p_hostel:null,p_member:null,p_limit:50,p_offset:off}); rows.push(...r); if(r.length<50) break; off+=r.length; }
+  return rows; })().catch(e=>{ allStoriesP=null; throw e; }); return allStoriesP; }
+function storyMatches(s,q){ if(!q) return true; const h=hostelBySlug(s.hostel_slug)||{};
+  const hay=norm([h.name,h.area,h.city,s.hostel_slug,s.display_name,s.username&&('@'+s.username),s.body].join(' \n '));
+  return q.split(/\s+/).every(w=>hay.includes(w)); }
+/* inline filter box above a long hostel <select>: typing narrows the options A–Z list */
+function hostelSelectFilter(inp,sel,keep){ if(!inp||!sel) return; const all=Array.from(sel.options).map(o=>({v:o.value,t:o.textContent,sel:o.defaultSelected}));
+  const apply=()=>{ const q=norm(inp.value), cur=sel.value; const opts=all.filter(o=>!o.v||o.v===cur||!q||norm(o.t).includes(q));
+    sel.innerHTML=opts.map(o=>`<option value="${esc(o.v)}">${esc(o.t)}</option>`).join('')+(q&&opts.length<=1&&!keep?`<option value="" disabled>${esc(T('hostelNoMatch',null,'No hostel matches'))}</option>`:'');
+    sel.value=cur; if(sel.selectedIndex<0) sel.selectedIndex=0; };
+  inp.oninput=apply; inp.onsearch=apply; }
+
 function starInput(host,name){ host.innerHTML=`<fieldset class="starfs"><legend>Your rating</legend>${[1,2,3,4,5].map(i=>`<input type="radio" name="${name}" id="${name}${i}" value="${i}" ${i===5?'':''}><label for="${name}${i}" title="${i} star${i>1?'s':''}"><span class="vh">${i} star${i>1?'s':''}</span><span aria-hidden="true">★</span></label>`).join('')}</fieldset>`; }
 function storyForm(host,o){ o=o||{};
   function paint(){
     if(!A.profile){ host.innerHTML=`<div class="card signin-cta"><h3>${T('writeReviewTitle',null,'Write a review or upload photos')}</h3><p class="muted">${T('writeReviewSub',null,'Sign in with Google or email to post a review, give a star rating and upload your photos. Reviews appear after a quick check.')}</p><div class="row"><button class="btn" data-auth="in" type="button">${T('signInReviewBtn',null,'Sign in to post a review or upload photos')}</button><button class="btn ghost" data-auth="up" type="button">${T('joinFree',null,'Join free')}</button></div></div>`; return; }
     host.innerHTML=`<form class="card" id="sf" novalidate><h3>Write a review</h3>
-    <div class="field"><label for="sh">Hostel</label><select id="sh" required ${o.hostel?'disabled':''}>${o.hostel?'':'<option value="">Choose a hostel</option>'}${HC.hostels.map(h=>`<option value="${h.slug}" ${h.slug===o.hostel?'selected':''}>${esc(h.name)} (${esc(h.area)})</option>`).join('')}</select></div>
+    <div class="field"><label for="sh">Hostel</label>${o.hostel?'':`<input type="search" id="shfind" class="hfind" placeholder="${esc(T('hostelFindPh',null,'Type to find a hostel (A–Z)'))}" aria-label="${esc(T('hostelFindPh',null,'Type to find a hostel (A–Z)'))}" autocomplete="off" style="margin-bottom:8px">`}<select id="sh" required ${o.hostel?'disabled':''}>${o.hostel?'':`<option value="">${esc(T('chooseHostel',null,'Choose a hostel'))}</option>`}${hostelsAZ().map(h=>`<option value="${h.slug}" ${h.slug===o.hostel?'selected':''}>${esc(h.name)} (${esc(h.area)})</option>`).join('')}</select></div>
     <div id="sstars"></div>
     <div class="field"><label for="sb">Your review <span class="muted small" id="sc">0/2000</span></label><textarea id="sb" rows="5" minlength="20" maxlength="2000" required placeholder="What was it like? Check-in, the beds, cleanliness, facilities, the location. (20 characters minimum)"></textarea></div>
     <div id="sph" class="field"></div>
     <div class="vh" aria-hidden="true"><label>Leave this empty<input id="shp" tabindex="-1" autocomplete="off"></label></div>
     <div class="err" id="se" role="alert"></div>
     <div class="row"><button class="btn" type="submit" id="ssub">${T('postReview',null,'Post review')}</button><span class="muted small">Posting as <b>${esc(A.profile.display_name)}</b> (@${esc(A.profile.username)}). ${A.profile.role==='admin'?'As an admin, your review is published straight away.':'Reviews are checked before they appear.'}</span></div></form>`;
+    hostelSelectFilter($('#shfind',host),$('#sh',host));
     starInput($('#sstars',host),'sr'); const isAdmin=A.profile.role==='admin'; const maxP=isAdmin?20:3; const pp=photoPicker($('#sph',host),maxP); const ta=$('#sb',host); ta.oninput=()=>{ $('#sc',host).textContent=ta.value.length+'/2000'; };
     $('#sf',host).onsubmit=async e=>{ e.preventDefault(); const err=$('#se',host); err.textContent='';
       const slug=o.hostel||$('#sh',host).value, r=$('input[name=sr]:checked',host), body=ta.value.trim();
@@ -352,10 +426,26 @@ function ideaForm(defaultHostel,cityWide){
 /* ---------- pages ---------- */
 const P={};
 P.stories=async function(){
-  const sel=$('#sfilter'); sel.innerHTML='<option value="">All hostels</option>'+HC.hostels.map(h=>`<option value="${h.slug}">${esc(h.name)} (${esc(h.area)})</option>`).join('');
+  const sel=$('#sfilter'); sel.innerHTML=`<option value="">${esc(T('allHostels',null,'All hostels'))}</option>`+hostelsAZ().map(h=>`<option value="${h.slug}">${esc(h.name)} (${esc(h.area)})</option>`).join('');
   const pre=new URLSearchParams(location.search).get('h'); if(pre&&hostelBySlug(pre)) sel.value=pre;
-  const feed=$('#feed'); const run=()=>listStories(feed,{hostel:sel.value||null,limit:10,empty:'<div class="big" aria-hidden="true">✍️</div><h3>No stories yet. Be the first to share your stay.</h3><p class="muted">Rate a hostel, tell your story and add up to 3 photos. Stories appear after a quick check.</p>'+'<div class="row cta-row"><a class="btn sun" href="#story-form">✍️ Share your stay</a>'+(A.profile?'':'<button class="btn ghost" type="button" data-auth="in">Sign in</button><button class="btn" type="button" data-auth="up">Join free</button>')+'</div>'});
-  sel.onchange=run; run(); storyForm($('#story-form'),{});
+  const q=$('#ssearch'), status=$('#ssearch-status');
+  const feed=$('#feed'); let rows=null, failed=false, shown=0; const STEP=10;
+  const emptyAll='<div class="big" aria-hidden="true">✍️</div><h3>No stories yet. Be the first to share your stay.</h3><p class="muted">Rate a hostel, tell your story and add up to 3 photos. Stories appear after a quick check.</p>'+'<div class="row cta-row"><a class="btn sun" href="#story-form">✍️ Share your stay</a>'+(A.profile?'':'<button class="btn ghost" type="button" data-auth="in">Sign in</button><button class="btn" type="button" data-auth="up">Join free</button>')+'</div>';
+  function filtered(){ const nq=norm(q?q.value:''); return rows.filter(r=>(!sel.value||r.hostel_slug===sel.value)&&storyMatches(r,nq)); }
+  function draw(reset){ if(reset) shown=0; const list=filtered(); const more=list.slice(shown,shown+STEP); shown+=more.length;
+    if(reset) feed.innerHTML=''; feed.insertAdjacentHTML('beforeend',more.map(s=>storyCard(s)).join('')); loadComments(feed); const old=$('.morebtn',feed); if(old) old.remove();
+    if(shown<list.length){ feed.insertAdjacentHTML('beforeend','<div class="center"><button class="btn ghost morebtn" type="button">'+T('loadMore',null,'Load more')+'</button></div>'); $('.morebtn',feed).onclick=()=>draw(false); }
+    const nq=q?q.value.trim():'';
+    if(!list.length){ feed.innerHTML=(nq||sel.value)?`<div class="empty card"><div class="big" aria-hidden="true">🔍</div><h3>${esc(T('storiesNoMatch',null,'No stories match your search.'))}</h3><p class="muted">${esc(T('storiesNoMatchSub',null,'Try another hostel, neighbourhood, reviewer name or keyword.'))}</p></div>`:`<div class="empty card">${emptyAll}</div>`; }
+    if(status){ const show=!!((nq||sel.value)&&rows.length); status.textContent=show?T('storiesShown',{n:list.length,total:rows.length},`Showing ${list.length} of ${rows.length} stories`):''; status.hidden=!show; }
+  }
+  feed.innerHTML='<p class="muted">'+esc(T('loadingStories',null,'Loading stories…'))+'</p>';
+  try{ rows=await allStories(); }catch(e){ failed=true; }
+  if(failed){ feed.innerHTML='<div class="empty card">Stories could not be loaded right now. Please try again later.</div>'; }
+  else draw(true);
+  sel.onchange=()=>{ if(rows) draw(true); };
+  if(q){ q.oninput=()=>{ if(rows) draw(true); }; q.onsearch=()=>{ if(rows) draw(true); }; }
+  storyForm($('#story-form'),{});
   $('#share').onclick=()=>$('#story-form').scrollIntoView({behavior:'smooth'});
 };
 /* ---------- hostel page: star rating summary + Traveller Photos gallery ---------- */
@@ -392,7 +482,7 @@ P.hostelStories=async function(){
   if(failed){ feed.innerHTML='<div class="empty card">Reviews could not be loaded right now. Please try again later.</div>'; return; }
   const lim=10; let shown=0;
   const draw=first=>{ const more=rows.slice(shown,shown+lim); shown+=more.length;
-    if(first) feed.innerHTML=''; feed.insertAdjacentHTML('beforeend',more.map(s=>storyCard(s,{noHostel:true})).join('')); const old=$('.morebtn',feed); if(old) old.remove();
+    if(first) feed.innerHTML=''; feed.insertAdjacentHTML('beforeend',more.map(s=>storyCard(s,{noHostel:true})).join('')); loadComments(feed); const old=$('.morebtn',feed); if(old) old.remove();
     if(shown<rows.length) feed.insertAdjacentHTML('beforeend','<div class="center"><button class="btn ghost morebtn" type="button">'+T('loadMore',null,'Load more')+'</button></div>');
     if(first&&!rows.length) feed.innerHTML='<div class="empty card"><div class="big" aria-hidden="true">✍️</div><h3>'+T('noReviewsYet',null,'No reviews yet. Be the first to review this hostel.')+'</h3><p class="muted">'+T('noReviewsSub',null,'Stayed here? Give it a star rating, write a review and add your photos.')+'</p></div>';
     const mb=$('.morebtn',feed); if(mb) mb.onclick=()=>draw(false); };
