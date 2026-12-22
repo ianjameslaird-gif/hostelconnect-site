@@ -1,6 +1,7 @@
 // Static page generator for Hostel Connect. Run: node tools/build.js
 const fs=require('fs'),path=require('path');
 const HC=require('../assets/js/data.js');
+const {buildLandings, AREA_FILE, HUB_AREAS, HUB_VENUES, CAPSULE_FILE}=require('./landings.js');
 const BASE=HC.base, V='10';
 const root=path.join(__dirname,'..');
 const w=(f,c)=>{const p=path.join(root,f);fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,c)};
@@ -105,7 +106,7 @@ const tabbar=(rp,cur)=>`<nav class="tabbar" aria-label="App">
 
 const foot=(rp,scripts)=>`<footer class="ftr"><div class="wrap"><div class="cols">
 <div><img src="${rp}assets/img/logo.svg" alt="Hostel Connect" width="170" height="34"><p>Find hostels, read real traveller stories and suggest meetups. Not a booking site.</p></div>
-<div><h4>Explore</h4><ul><li><a href="${rp}explore.html">Hostel guide</a></li><li><a href="${rp}shopping-guide.html">Save money: shopping guide</a></li><li><a href="${rp}stories.html">Traveller stories</a></li><li><a href="${rp}meetups.html">Ideas &amp; meetups</a></li></ul></div>
+<div><h4>Explore</h4><ul><li><a href="${rp}explore.html">Hostel guide</a></li><li><a href="${rp}${HUB_AREAS}">Hostels by area</a></li><li><a href="${rp}${HUB_VENUES}">Hostels near concert venues</a></li><li><a href="${rp}${CAPSULE_FILE}">Capsule hostels</a></li><li><a href="${rp}shopping-guide.html">Save money: shopping guide</a></li><li><a href="${rp}stories.html">Traveller stories</a></li><li><a href="${rp}meetups.html">Ideas &amp; meetups</a></li></ul></div>
 <div><h4>Trust</h4><ul><li><a href="${rp}guidelines.html">Community guidelines</a></li><li><a href="${rp}guidelines.html#privacy">Privacy &amp; safety</a></li><li><a href="${rp}guidelines.html#report">Report content</a></li><li><a href="${rp}privacy.html">Privacy Policy</a></li><li><a href="${rp}terms.html">Terms</a></li></ul></div>
 <div><h4>Good to know</h4><ul><li>18+ only</li></ul></div></div>
 <div class="legal">Illustrations are original artwork. Hostel Connect is not a booking platform. <a href="${rp}privacy.html">Privacy</a> · <a href="${rp}terms.html">Terms</a></div><p class="visits" id="visits" aria-live="polite" title="Visits, counted once per browser session"></p></div></footer>
@@ -149,6 +150,8 @@ const landing=`
 <p class="muted" style="max-width:40em">Singapore is compact, well connected and full of travellers. Browse ${HC.hostels.length} hostels with photos, an interactive map and traveller stories in the Ultimate Hostel Guide.</p>
 <div class="sg-grid" id="sg-cards" style="margin:24px 0">${HC.hostels.filter(h=>h.photo).slice(0,8).map(h=>`<a class="card hcard" href="h/${h.slug}.html" style="padding:0;overflow:hidden"><img src="${h.photo}" alt="${esc(h.photoAlt)}" width="400" height="240" loading="lazy" style="width:100%;height:auto;aspect-ratio:5/3;object-fit:cover"><div style="padding:14px"><span class="chip">${esc(h.area)}</span><h3 style="margin:8px 0 0">${esc(h.name)}</h3></div></a>`).join('')}</div>
 <a class="btn sun" href="explore.html">Open the hostel guide</a>
+<p class="muted" style="max-width:40em;margin-top:22px">Browse hostels by area, capsule stays, or venues used by concert travellers.</p>
+<div class="row"><a class="btn ghost" href="${HUB_AREAS}">Hostels by area</a><a class="btn ghost" href="${CAPSULE_FILE}">Capsule hostels</a><a class="btn ghost" href="${HUB_VENUES}">Hostels near concert venues</a></div>
 <h3 style="margin-top:36px;color:#fff">Next up</h3><div class="row">${HC.cities.slice(1).map(c=>`<span class="chip">${c.flag} ${esc(c.name)}</span>`).join('')||'<span class="chip">🌍 More countries soon</span>'}</div></div></section>
 
 <section class="shop-callout-wrap"><div class="wrap"><a class="card shop-callout" href="shopping-guide.html"><div class="icon-blob" style="background:var(--mint)" aria-hidden="true">🛍️</div><div><h2 style="font-size:1.35rem;margin:0 0 4px">Save money in Singapore</h2><p class="muted" style="margin:0">7-Eleven and Cheers are handy but pricey for everyday basics. See where to shop instead, with a map of all 108 Valu$ shops.</p></div><span class="btn sm sun" aria-hidden="true">Shopping guide →</span></a></div></section>
@@ -176,7 +179,7 @@ const itemListLd={'@context':'https://schema.org','@type':'ItemList',name:'Hoste
 const exploreTitle='Singapore Hostel Guide: 59 Hostels and Map | Hostel Connect';
 const exploreDesc=`Browse ${sgCount} Singapore hostels on an interactive map with address, nearest MRT, photos and ratings. Hostel guide and traveller stories. More countries soon.`;
 w('explore.html',page({title:exploreTitle,desc:exploreDesc,file:'explore.html',ld:[bc([['','Hostel Connect'],['explore.html','Hostel guide']]),{'@context':'https://schema.org','@type':'CollectionPage',name:'The Ultimate Hostel Guide',description:exploreDesc,url:BASE+'explore.html',isPartOf:{'@type':'WebSite',name:'Hostel Connect',url:BASE}},itemListLd],page:{name:'directory',app:true},cur:'explore.html',scripts:['directory.js']},`
-<div class="wrap"><div class="dir-hero">${crumbs('',[['/', 'Home'],[null,'Hostel guide']])}<h1>The Ultimate Hostel Guide</h1><p class="lead">Find your next bed, your next crew and your next story, wherever you travel.</p></div>
+<div class="wrap"><div class="dir-hero">${crumbs('',[['/', 'Home'],[null,'Hostel guide']])}<h1>The Ultimate Hostel Guide</h1><p class="lead">Find your next bed, your next crew and your next story, wherever you travel.</p><p class="small"><a href="${HUB_AREAS}">Hostels by area</a> · <a href="${CAPSULE_FILE}">Capsule hostels</a> · <a href="${HUB_VENUES}">Hostels near concert venues</a></p></div>
 <a class="card shop-callout shop-callout-sm" href="shopping-guide.html"><div class="icon-blob" style="background:var(--mint)" aria-hidden="true">🛍️</div><div><b>Save money in Singapore</b><p class="muted small" style="margin:2px 0 0">Where to shop instead of convenience stores, plus a map of all 108 Valu$ shops. Shopping guide →</p></div></a>
 <div class="dir-bar"><div><label class="small" id="cp-label">Country</label><div id="country-picker" aria-labelledby="cp-label"></div></div>
 <div id="search-row" style="flex:1;min-width:200px;max-width:420px"><label class="small" for="hq">Search</label><input id="hq" type="search" placeholder="Name, area or MRT station" autocomplete="off"></div><span class="muted small" id="count" aria-live="polite"></span></div>
@@ -186,7 +189,8 @@ w('explore.html',page({title:exploreTitle,desc:exploreDesc,file:'explore.html',l
 <div id="map-wrap"><div id="map" role="region" aria-label="Map of hostels"><div class="map-msg">🗺️ The map loads as you scroll. <button class="btn sm ghost" id="load-map" type="button">Show map now</button></div></div><p class="small muted" style="margin:6px 2px 0">Map by <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a>, data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. Pins are placed from public street addresses.</p></div>
 <div><div id="dir-head"></div><div id="hostel-list" aria-live="polite"><noscript><p>Turn on JavaScript to filter the guide and see the map. The full list is below.</p></noscript></div></div></div>
 <section class="seo-index" aria-labelledby="idx-h"><h2 id="idx-h" style="font-size:1.4rem">All ${sgCount} Singapore hostels</h2><p class="muted small">Hostels, backpacker hostels and capsule hostels across Chinatown, Clarke Quay, Little India, Jalan Besar, Lavender, Kampong Glam, Bugis, Kallang and more.</p>
-${HC.areas.filter(a=>HC.hostels.some(h=>h.area===a)).map(a=>`<h3 style="font-size:1.05rem;margin:14px 0 4px">${esc(a)}</h3><ul>${HC.hostels.filter(h=>h.area===a).map(h=>`<li><a href="h/${h.slug}.html">${esc(h.name)}</a>${h.address?`, ${esc(h.address.replace(/, Singapore \d+$/,''))}`:''}</li>`).join('')}</ul>`).join('')}</section>
+<p class="small"><a href="${HUB_AREAS}">Hostels by area</a> · <a href="${CAPSULE_FILE}">Capsule hostels</a> · <a href="${HUB_VENUES}">Hostels near concert venues</a></p>
+${HC.areas.filter(a=>HC.hostels.some(h=>h.area===a)).map(a=>`<h3 style="font-size:1.05rem;margin:14px 0 4px"><a href="${AREA_FILE(a)}">${esc(a)}</a></h3><ul>${HC.hostels.filter(h=>h.area===a).map(h=>`<li><a href="h/${h.slug}.html">${esc(h.name)}</a>${h.address?`, ${esc(h.address.replace(/, Singapore \d+$/,''))}`:''}</li>`).join('')}</ul>`).join('')}</section>
 <p class="dir-foot">Listings are compiled from public information. Hostels aren't affiliated with Hostel Connect unless marked.</p></div>`));
 
 /* ---------- hostel pages ---------- */
@@ -200,7 +204,7 @@ HC.hostels.forEach(h=>{
   const photo=h.photo?`<div class="hl-photo"><img src="../${h.photo}" alt="${esc(h.photoAlt)}" width="1200" height="800" decoding="async"><div class="credit small muted">Photo: <a href="${esc(h.photoPage||h.photoSource)}" target="_blank" rel="noopener nofollow">${esc(h.photoCredit)}</a></div></div>`:`<div class="hl-photo"><div class="ph-init" style="background:hsl(${Array.from(h.slug).reduce((a,c)=>(a*31+c.charCodeAt(0))%360,7)} 70% 82%)" role="img" aria-label="${esc(h.name)} (no photo yet)"><span>${esc(h.name.replace(/[^A-Za-z0-9 ]/g,'').split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase())}</span></div><div class="credit small muted">No photo yet. Stayed here? Share yours in a traveller story.</div></div>`;
   const hostelStories=storiesFor(h.slug);
   const nearby=HC.hostels.filter(x=>x.slug!==h.slug&&x.area===h.area);
-  const nearbyHtml=`<section class="seo-index more-hostels" aria-labelledby="more-h"><h2 id="more-h" style="font-size:1.25rem">${nearby.length?`More hostels in ${esc(h.area)}`:`Hostels in ${esc(h.area)}`}</h2>${nearby.length?`<ul>${nearby.map(x=>`<li><a href="${x.slug}.html">${esc(x.name)}</a></li>`).join('')}</ul>`:''}<p><a href="../explore.html">See the hostel guide</a></p></section>`;
+  const nearbyHtml=`<section class="seo-index more-hostels" aria-labelledby="more-h"><h2 id="more-h" style="font-size:1.25rem">${nearby.length?`More hostels in ${esc(h.area)}`:`Hostels in ${esc(h.area)}`}</h2>${nearby.length?`<ul>${nearby.map(x=>`<li><a href="${x.slug}.html">${esc(x.name)}</a></li>`).join('')}</ul>`:''}<p><a href="../${AREA_FILE(h.area)}">Hostels in ${esc(h.area)}</a></p><p><a href="../explore.html">See the hostel guide</a></p></section>`;
   const staticStories=hostelStories.length?hostelStories.map(s=>storyCardHtml(s,'../',{noHostel:true})).join(''):'';
   const staticPhotos=(h.travellerPhotos||[]).length?`<div class="tp-grid" id="tp-grid" data-lbg>${h.travellerPhotos.map((p,i)=>`<figure class="tp-item"><a href="../${esc(p.src)}" data-lb="../${esc(p.src)}" data-alt="${esc(p.alt||('Traveller photo of '+h.name))}" aria-label="Open photo ${i+1} of ${h.travellerPhotos.length}: ${esc(p.alt||h.name)}"><img src="../${esc(p.src)}" alt="${esc(p.alt||('Traveller photo of '+h.name))}" loading="lazy" decoding="async" width="400" height="300"></a></figure>`).join('')}</div>`:`<div class="tp-grid" id="tp-grid"><p class="muted small">Loading photos…</p></div>`;
   const ldHostel={'@context':'https://schema.org',...hostelLd(h,true)};
@@ -337,11 +341,14 @@ w('shopping-guide.html',page({title:'Singapore Budget Shopping Guide: 108 ValuDo
 <section aria-labelledby="faq-h" style="max-width:820px;padding-bottom:40px"><h2 id="faq-h">Shopping in Singapore: FAQ</h2><details class="faq"><summary>Why is 7-Eleven expensive for travellers in Singapore?</summary><p>Convenience stores such as 7-Eleven and Cheers charge for convenience: they are on almost every corner and open long hours. For everyday basics like bottled water, drinks, snacks, toiletries, chargers and umbrellas, discount shops and supermarkets usually charge noticeably less, so buying there instead of at a convenience store saves money over a trip.</p></details><details class="faq"><summary>What is ValuDollar (Valu$)?</summary><p>Valu$ is a Singapore discount chain selling snacks, bottled drinks, instant noodles, toiletries, laundry detergent and travel basics, often for much less than convenience stores. This guide maps all 108 Valu$ shops in Singapore.</p></details><details class="faq"><summary>Where else can I shop cheaply in Singapore?</summary><p>Local supermarkets such as FairPrice, Sheng Siong and Giant are good for groceries, fruit, bread, drinks and multipacks. Mustafa Centre in Little India is open 24 hours and sells toiletries, adapters, luggage, snacks and souvenirs. Daiso and Don Don Donki are useful for travel-sized essentials, ponchos and adapters, and Don Don Donki often discounts bentos late in the evening.</p></details><details class="faq"><summary>How can I eat cheaply in Singapore?</summary><p>Hawker centres serve filling local meals for a few dollars, which is usually much cheaper than restaurants or convenience-store food.</p></details><details class="faq"><summary>Is tap water safe to drink in Singapore?</summary><p>Yes. Singapore's tap water is safe to drink straight from the tap, so you can refill a bottle instead of buying bottled water.</p></details></section>
 </div>`));
 
+/* ---------- area, venue and capsule landing pages ---------- */
+const LANDINGS=buildLandings({HC,w,page,esc,bc,BASE,crumbs});
+
 /* ---------- 404 ---------- */
 w('404.html',page({title:'Page not found | Hostel Connect',desc:'Page not found.',file:'404.html',index:false,rp:'/',cur:''},`<div class="wrap center" style="padding:80px 0"><div style="font-size:4rem">🧳</div><h1>Lost your bunk?</h1><p class="muted">That page doesn't exist.</p><a class="btn sun" href="/">Back to home</a></div>`));
 
 /* ---------- seo files ---------- */
-const urls=['','explore.html','shopping-guide.html','stories.html','guidelines.html','privacy.html','terms.html'].concat(HC.hostels.map(h=>'h/'+h.slug+'.html'));
+const urls=['','explore.html','shopping-guide.html','stories.html','guidelines.html','privacy.html','terms.html'].concat(LANDINGS.files).concat(HC.hostels.map(h=>'h/'+h.slug+'.html'));
 const today=new Date().toISOString().slice(0,10);
 w('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u=>`<url><loc>${BASE}${u}</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>${u===''?'1.0':'0.7'}</priority></url>`).join('\n')}\n</urlset>\n`);
 w('robots.txt',`# Hostel Connect: all search and AI crawlers are welcome on public pages.
@@ -390,6 +397,15 @@ w('llms.txt',`# Hostel Connect
 ## Pages
 - [Home](${BASE}): what Hostel Connect is, how it works, FAQ
 - [The Ultimate Hostel Guide](${BASE}explore.html): hostels by country, city and area with a map
+- [Hostels by area in Singapore](${BASE}${HUB_AREAS}): neighbourhood pages for every area used in the guide
+${HC.areas.filter(a=>HC.hostels.some(h=>h.area===a)).map(a=>`- [Hostels in ${a}](${BASE}${AREA_FILE(a)}): ${HC.hostels.filter(h=>h.area===a).length} listings, area note and MRT stations named on those listings`).join('\n')}
+- [Hostels near Singapore concert venues](${BASE}${HUB_VENUES}): evergreen pages for staying near major concert venues
+- [Hostels near National Stadium](${BASE}hostels-near-national-stadium.html): closest listed hostels and MRT access to The Kallang
+- [Hostels near Singapore Indoor Stadium](${BASE}hostels-near-singapore-indoor-stadium.html): closest listed hostels and MRT access
+- [Hostels near Esplanade](${BASE}hostels-near-esplanade.html): closest listed hostels and MRT access
+- [Hostels near Star Theatre](${BASE}hostels-near-star-theatre.html): closest listed hostels and MRT access
+- [Hostels near Singapore EXPO](${BASE}hostels-near-singapore-expo.html): closest listed hostels and MRT access
+- [Capsule hostels in Singapore](${BASE}${CAPSULE_FILE}): capsule and pod listings from the guide, grouped by area
 - [Singapore Money-Saving Shopping Guide](${BASE}shopping-guide.html): how to save money on everyday basics in Singapore, where to shop instead of convenience stores, and a map and directory of all 108 ValuDollar (Valu$) shops
 - [Traveller stories](${BASE}stories.html): real hostel experiences
 - [Privacy Policy](${BASE}privacy.html)
@@ -399,4 +415,4 @@ w('llms.txt',`# Hostel Connect
 ## FAQ
 ${HC.faq.map(([q,a])=>`### ${q}\n${a}`).join('\n\n')}
 `);
-console.log('built', 12+HC.hostels.length, 'pages');
+console.log('built', 12+HC.hostels.length+LANDINGS.files.length, 'pages');

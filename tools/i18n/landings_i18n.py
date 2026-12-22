@@ -1,0 +1,426 @@
+# Translations for Hostel Connect landing pages.
+# Area names come from tools/i18n/<lang>.json "areas".
+
+LANGS = ('zh', 'ko', 'id', 'vi', 'th')
+
+AREA_BLURB = {
+    'Chinatown': {
+        'zh': '古迹街道、庙宇、熟食午餐和屋顶酒吧。',
+        'ko': '헤리티지 거리, 사원, 호커 점심, 루프탑 바.',
+        'id': 'Jalan bersejarah, kelenteng, makan siang hawker, dan bar rooftop.',
+        'vi': 'Phố di sản, đền chùa, bữa trưa hawker và quán bar trên sân thượng.',
+        'th': 'ถนนมรดก วัด อาหารกลางวันฮอว์กเกอร์ และบาร์ดาดฟ้า',
+    },
+    'Clarke Quay': {
+        'zh': '河畔夜生活，可步行至滨海湾，包括驳船码头。',
+        'ko': '강변 나이트라이프와 마리나 베이까지 이어지는 산책로, 보트 키 포함.',
+        'id': 'Hiburan malam tepi sungai dan jalan kaki ke Marina Bay, termasuk Boat Quay.',
+        'vi': 'Cuộc sống về đêm bên sông và lối đi bộ tới Marina Bay, gồm Boat Quay.',
+        'th': 'ไนต์ไลฟ์ริมแม่น้ำและทางเดินไปมารีน่าเบย์ รวมถึง Boat Quay',
+    },
+    'Little India': {
+        'zh': '色彩、咖喱和24小时熟食中心，地铁便利。',
+        'ko': '색채, 커리, 24시간 푸드코트, 편리한 MRT.',
+        'id': 'Warna, kari, dan food court 24 jam, dengan akses MRT yang mudah.',
+        'vi': 'Sắc màu, cà ri và khu ẩm thực 24 giờ, đi MRT thuận tiện.',
+        'th': 'สีสัน แกง และฟู้ดคอร์ท 24 ชั่วโมง เดินทางด้วย MRT สะดวก',
+    },
+    'Jalan Besar': {
+        'zh': '咖啡馆、老店屋，以及花拉公园附近的夜宵。',
+        'ko': '카페, 오래된 숍하우스, 파러 파크 근처의 늦은 밤 음식.',
+        'id': 'Kafe, ruko lama, dan makanan larut malam dekat Farrer Park.',
+        'vi': 'Quán cà phê, nhà phố cũ và đồ ăn đêm gần Farrer Park.',
+        'th': 'คาเฟ่ ตึกแถวเก่า และอาหารดึกใกล้ Farrer Park',
+    },
+    'Lavender': {
+        'zh': '安静、交通便利、靠近市区，围绕 Tyrwhitt Road 和 Bendemeer。',
+        'ko': '조용하고 교통이 좋으며 시내와 가깝고, Tyrwhitt Road와 Bendemeer 일대.',
+        'id': 'Tenang, terhubung baik, dan dekat pusat kota, di sekitar Tyrwhitt Road dan Bendemeer.',
+        'vi': 'Yên tĩnh, kết nối tốt và gần trung tâm, quanh Tyrwhitt Road và Bendemeer.',
+        'th': 'เงียบ เดินทางสะดวก และใกล้เมือง รอบ Tyrwhitt Road และ Bendemeer',
+    },
+    'Kampong Glam': {
+        'zh': '街头艺术、咖啡馆和阿拉伯街购物。',
+        'ko': '스트리트 아트, 카페, 아랍 스트리트 쇼핑.',
+        'id': 'Seni jalanan, kafe, dan belanja di Arab Street.',
+        'vi': 'Nghệ thuật đường phố, quán cà phê và mua sắm ở Arab Street.',
+        'th': 'ศิลปะข้างถนน คาเฟ่ และช้อปปิ้งที่ Arab Street',
+    },
+    'Bugis': {
+        'zh': '地处中心，有商场、夜市和地铁枢纽。',
+        'ko': '중심가이며 쇼핑몰, 야시장, MRT 환승역이 있습니다.',
+        'id': 'Pusat kota, dengan mal, pasar malam, dan hub MRT.',
+        'vi': 'Nằm ở trung tâm, có trung tâm thương mại, chợ đêm và đầu mối MRT.',
+        'th': 'ใจกลางเมือง มีห้าง ตลาดนัด และจุดเชื่อมต่อ MRT',
+    },
+    'Kallang': {
+        'zh': '河畔街区，前往市中心只需短途车程。',
+        'ko': '강변 동네이며 시내까지 짧게 이동할 수 있습니다.',
+        'id': 'Kawasan tepi sungai yang dekat dengan pusat kota.',
+        'vi': 'Khu ven sông, chỉ một quãng ngắn tới trung tâm.',
+        'th': 'ย่านริมแม่น้ำ เดินทางเข้าเมืองได้ในระยะสั้น',
+    },
+    'Geylang': {
+        'zh': '夜宵丰富，前往市中心车程不远。',
+        'ko': '늦은 밤 음식이 많고 시내까지 가깝습니다.',
+        'id': 'Makanan larut malam dan perjalanan singkat ke pusat kota.',
+        'vi': 'Đồ ăn đêm và một chuyến ngắn vào trung tâm.',
+        'th': 'อาหารดึก และนั่งรถเข้าเมืองได้ไม่นาน',
+    },
+    'Joo Chiat': {
+        'zh': '土生华人店屋、咖椰吐司和东海岸气息。',
+        'ko': '페라나칸 숍하우스, 카야 토스트, 이스트코스트 분위기.',
+        'id': 'Ruko Peranakan, kaya toast, dan suasana East Coast.',
+        'vi': 'Nhà phố Peranakan, bánh mì kaya và không khí East Coast.',
+        'th': 'ตึกแถวเปอรานากัน ขนมปัง kaya และบรรยากาศชายฝั่งตะวันออก',
+    },
+    'Orchard': {
+        'zh': '购物带，靠近索美塞的咖啡馆和夜生活。',
+        'ko': '쇼핑 거리이며 서머싯의 카페와 나이트라이프가 있습니다.',
+        'id': 'Kawasan belanja dengan kafe dan hiburan malam Somerset.',
+        'vi': 'Khu mua sắm với quán cà phê và đời sống đêm ở Somerset.',
+        'th': 'ย่านช้อปปิ้ง มีคาเฟ่และไนต์ไลฟ์ของ Somerset',
+    },
+    'Tiong Bahru': {
+        'zh': '装饰艺术风格住宅区、独立咖啡馆和知名巴刹。',
+        'ko': '아르데코 단지, 독립 카페, 유명한 시장.',
+        'id': 'Kawasan art-deco, kafe independen, dan pasar yang terkenal.',
+        'vi': 'Khu art-deco, quán cà phê độc lập và khu chợ nổi tiếng.',
+        'th': 'ย่านอาร์ตเดโค คาเฟ่อิสระ และตลาดชื่อดัง',
+    },
+}
+
+S = {
+    'Singapore hostel neighbourhoods': {
+        'zh': '新加坡青旅街区', 'ko': '싱가포르 호스텔 지역', 'id': 'Kawasan hostel Singapura',
+        'vi': 'Các khu hostel ở Singapore', 'th': 'ย่านโฮสเทลในสิงคโปร์',
+    },
+    'Hostels by area in Singapore': {
+        'zh': '按街区查找新加坡青旅', 'ko': '싱가포르 지역별 호스텔', 'id': 'Hostel menurut area di Singapura',
+        'vi': 'Hostel theo khu vực tại Singapore', 'th': 'โฮสเทลตามย่านในสิงคโปร์',
+    },
+    'The Hostel Connect guide groups 59 Singapore hostels by neighbourhood. Open an area page for the listings, the area note already used on this site, and the MRT stations named on those listings.': {
+        'zh': 'Hostel Connect 指南按街区整理了 59 家新加坡青旅。打开街区页可查看列表、本站已使用的街区简介，以及这些列表上写明的地铁站。',
+        'ko': 'Hostel Connect 가이드는 싱가포르 호스텔 59곳을 지역별로 묶습니다. 지역 페이지에서 목록, 이 사이트에 이미 있는 지역 소개, 해당 목록에 적힌 MRT역을 볼 수 있습니다.',
+        'id': 'Panduan Hostel Connect mengelompokkan 59 hostel Singapura menurut kawasan. Buka halaman area untuk daftar, catatan area yang sudah dipakai di situs ini, dan stasiun MRT yang disebut pada listing tersebut.',
+        'vi': 'Cẩm nang Hostel Connect nhóm 59 hostel Singapore theo khu vực. Mở trang khu vực để xem danh sách, ghi chú khu vực đã dùng trên trang này, và các ga MRT được nêu trên những listing đó.',
+        'th': 'คู่มือ Hostel Connect จัดโฮสเทลสิงคโปร์ 59 แห่งตามย่าน เปิดหน้าย่านเพื่อดูรายชื่อ คำอธิบายย่านที่มีอยู่แล้วบนเว็บนี้ และสถานี MRT ที่ระบุในรายการเหล่านั้น',
+    },
+    'Concert venues': {
+        'zh': '演唱会场馆', 'ko': '콘서트 공연장', 'id': 'Venue konser', 'vi': 'Địa điểm hòa nhạc', 'th': 'สถานที่จัดคอนเสิร์ต',
+    },
+    'Concert travellers': {
+        'zh': '演唱会旅客', 'ko': '콘서트 여행자', 'id': 'Pelancong konser', 'vi': 'Khách đi hòa nhạc', 'th': 'นักเดินทางมาดูคอนเสิร์ต',
+    },
+    'Hostels near concert venues': {
+        'zh': '演唱会场馆附近的青旅', 'ko': '콘서트 공연장 근처 호스텔', 'id': 'Hostel dekat venue konser',
+        'vi': 'Hostel gần địa điểm hòa nhạc', 'th': 'โฮสเทลใกล้สถานที่จัดคอนเสิร์ต',
+    },
+    'Hostels near Singapore concert venues': {
+        'zh': '新加坡演唱会场馆附近的青旅', 'ko': '싱가포르 콘서트 공연장 근처 호스텔', 'id': 'Hostel dekat venue konser Singapura',
+        'vi': 'Hostel gần địa điểm hòa nhạc Singapore', 'th': 'โฮสเทลใกล้สถานที่จัดคอนเสิร์ตในสิงคโปร์',
+    },
+    'These evergreen pages help backpackers and concert travellers compare Hostel Connect listings near major Singapore venues. They use hostel locations and MRT notes from this guide, plus venue and station names from official venue pages.': {
+        'zh': '这些常青页面帮助背包客和演唱会旅客比较主要新加坡场馆附近的 Hostel Connect 列表。内容使用本指南中的青旅位置和地铁说明，以及官方场馆页面上的场馆与车站名称。',
+        'ko': '이 상시 페이지는 배낭여행자와 콘서트 여행자가 싱가포르 주요 공연장 근처의 Hostel Connect 목록을 비교하도록 돕습니다. 이 가이드의 호스텔 위치와 MRT 정보, 공식 공연장 페이지의 시설명과 역명을 사용합니다.',
+        'id': 'Halaman evergreen ini membantu backpacker dan pelancong konser membandingkan listing Hostel Connect dekat venue utama Singapura. Isinya memakai lokasi hostel dan catatan MRT dari panduan ini, plus nama venue dan stasiun dari halaman resmi venue.',
+        'vi': 'Các trang lâu dài này giúp khách ba lô và khách đi hòa nhạc so sánh listing Hostel Connect gần các địa điểm lớn ở Singapore. Nội dung dùng vị trí hostel và ghi chú MRT từ cẩm nang này, cùng tên địa điểm và nhà ga từ trang chính thức.',
+        'th': 'หน้าเหล่านี้ช่วยนักแบกเป้และผู้มาดูคอนเสิร์ตเปรียบเทียบรายการ Hostel Connect ใกล้สถานที่หลักในสิงคโปร์ โดยใช้ที่ตั้งโฮสเทลและข้อมูล MRT จากคู่มือนี้ รวมถึงชื่อสถานที่และสถานีจากหน้าเว็บทางการ',
+    },
+    'No concert dates, ticket prices, artist names or reviews are listed here. Check the venue for the event you are attending.': {
+        'zh': '这里不列出演唱会日期、票价、艺人名称或评价。请向场馆查询你要参加的活动。',
+        'ko': '여기에는 공연 날짜, 티켓 가격, 아티스트 이름, 후기를 적지 않습니다. 참석할 행사는 공연장에서 확인하세요.',
+        'id': 'Tanggal konser, harga tiket, nama artis, atau ulasan tidak dicantumkan di sini. Cek venue untuk acara yang Anda hadiri.',
+        'vi': 'Trang này không nêu ngày hòa nhạc, giá vé, tên nghệ sĩ hay đánh giá. Hãy kiểm tra địa điểm cho sự kiện bạn sẽ tham dự.',
+        'th': 'หน้านี้ไม่ระบุวันแสดง ราคาบัตร ชื่อศิลปิน หรือรีวิว โปรดตรวจสอบกับสถานที่จัดงานที่คุณจะไป',
+    },
+    'Hostel Connect is not a booking site. Book your bed anywhere, then use this guide to compare hostels and meet other travellers. Listings are compiled from public information.': {
+        'zh': 'Hostel Connect 不是订房网站。你可以在任何地方订床位，再用本指南比较青旅并认识其他旅客。列表整理自公开信息。',
+        'ko': 'Hostel Connect는 예약 사이트가 아닙니다. 숙소는 원하는 곳에서 예약한 뒤, 이 가이드로 호스텔을 비교하고 다른 여행자를 만나세요. 목록은 공개 정보를 바탕으로 정리했습니다.',
+        'id': 'Hostel Connect bukan situs pemesanan. Pesan tempat tidur di mana saja, lalu gunakan panduan ini untuk membandingkan hostel dan bertemu pelancong lain. Listing disusun dari informasi publik.',
+        'vi': 'Hostel Connect không phải trang đặt phòng. Hãy đặt giường ở bất kỳ đâu, rồi dùng cẩm nang này để so sánh hostel và gặp khách khác. Listing được tổng hợp từ thông tin công khai.',
+        'th': 'Hostel Connect ไม่ใช่เว็บจองที่พัก จองเตียงได้ทุกที่ แล้วใช้คู่มือนี้เปรียบเทียบโฮสเทลและพบนักเดินทางคนอื่น รายการรวบรวมจากข้อมูลสาธารณะ',
+    },
+    'All areas': {'zh': '全部街区', 'ko': '모든 지역', 'id': 'Semua area', 'vi': 'Tất cả khu vực', 'th': 'ทุกย่าน'},
+    'Other areas': {'zh': '其他街区', 'ko': '다른 지역', 'id': 'Area lain', 'vi': 'Khu vực khác', 'th': 'ย่านอื่น'},
+    'View listing': {'zh': '查看列表', 'ko': '목록 보기', 'id': 'Lihat listing', 'vi': 'Xem listing', 'th': 'ดูรายการ'},
+    'Capsule and pod stays': {
+        'zh': '胶囊与太空舱住宿', 'ko': '캡슐·포드 숙소', 'id': 'Penginapan kapsul dan pod',
+        'vi': 'Chỗ ở capsule và pod', 'th': 'ที่พักแคปซูลและพ็อด',
+    },
+    'Capsule hostels in Singapore': {
+        'zh': '新加坡胶囊青旅', 'ko': '싱가포르 캡슐 호스텔', 'id': 'Hostel kapsul di Singapura',
+        'vi': 'Hostel capsule tại Singapore', 'th': 'โฮสเทลแคปซูลในสิงคโปร์',
+    },
+    'This page lists Hostel Connect guide entries whose name or short description mentions a capsule, pod or pods. It is a reading list for backpackers comparing compact stays, not a booking page.': {
+        'zh': '本页列出名称或简介中提到 capsule、pod 或 pods 的 Hostel Connect 指南条目。这是给背包客比较紧凑住宿的阅读清单，不是订房页。',
+        'ko': '이 페이지는 이름이나 짧은 소개에 capsule, pod, pods가 나오는 Hostel Connect 가이드 항목을 모았습니다. 작은 숙소를 비교하는 배낭여행자용 목록이며 예약 페이지가 아닙니다.',
+        'id': 'Halaman ini mencantumkan entri panduan Hostel Connect yang nama atau deskripsi singkatnya menyebut capsule, pod, atau pods. Ini daftar bacaan bagi backpacker yang membandingkan penginapan ringkas, bukan halaman pemesanan.',
+        'vi': 'Trang này liệt kê các mục trong cẩm nang Hostel Connect mà tên hoặc mô tả ngắn có chữ capsule, pod hoặc pods. Đây là danh sách để khách ba lô so sánh chỗ ở gọn, không phải trang đặt phòng.',
+        'th': 'หน้านี้รวมรายการในคู่มือ Hostel Connect ที่ชื่อหรือคำอธิบายสั้นมีคำว่า capsule, pod หรือ pods เป็นรายการให้นักแบกเป้เปรียบเทียบที่พักขนาดกะทัดรัด ไม่ใช่หน้าจอง',
+    },
+    '37 of 59 Singapore listings match that wording. Some mix pods with dorms or private rooms. Check each hostel page for the listing details already published on this site.': {
+        'zh': '59 家新加坡列表中有 37 家符合这一用词。有些同时提供太空舱、宿舍或私人房。请打开各青旅页面查看本站已发布的列表详情。',
+        'ko': '싱가포르 목록 59곳 중 37곳이 이 표현과 맞습니다. 일부는 포드와 도미토리 또는 개인실을 함께 운영합니다. 이 사이트에 이미 올라 있는 내용은 각 호스텔 페이지에서 확인하세요.',
+        'id': '37 dari 59 listing Singapura cocok dengan kata itu. Beberapa mencampur pod dengan dorm atau kamar privat. Cek setiap halaman hostel untuk detail listing yang sudah diterbitkan di situs ini.',
+        'vi': '37 trong 59 listing Singapore khớp với cách gọi đó. Một số kết hợp pod với dorm hoặc phòng riêng. Hãy xem từng trang hostel để biết chi tiết listing đã đăng trên trang này.',
+        'th': 'จากรายการสิงคโปร์ 59 แห่ง มี 37 แห่งที่ตรงกับคำนี้ บางแห่งมีทั้งพ็อด ห้องรวม หรือห้องส่วนตัว โปรดเปิดหน้าโฮสเทลแต่ละแห่งเพื่อดูรายละเอียดที่มีอยู่แล้วบนเว็บนี้',
+    },
+    'Closest listed hostels': {
+        'zh': '距离最近的已列青旅', 'ko': '가장 가까운 등록 호스텔', 'id': 'Hostel terdaftar terdekat',
+        'vi': 'Hostel đã liệt kê gần nhất', 'th': 'โฮสเทลในรายการที่ใกล้ที่สุด',
+    },
+    'All concert venues': {
+        'zh': '全部演唱会场馆', 'ko': '모든 콘서트 공연장', 'id': 'Semua venue konser',
+        'vi': 'Tất cả địa điểm hòa nhạc', 'th': 'สถานที่จัดคอนเสิร์ตทั้งหมด',
+    },
+    'How to get there by MRT': {
+        'zh': '如何乘地铁前往', 'ko': 'MRT로 가는 방법', 'id': 'Cara ke sana dengan MRT',
+        'vi': 'Cách đi bằng MRT', 'th': 'วิธีไปด้วย MRT',
+    },
+    'On event days, stations around a venue can be busier than usual. Arrive with time to spare.': {
+        'zh': '活动当天，场馆周边车站可能比平时更繁忙。请预留充足时间。',
+        'ko': '행사일에는 공연장 주변 역이 평소보다 붐빌 수 있습니다. 여유 있게 도착하세요.',
+        'id': 'Pada hari acara, stasiun di sekitar venue bisa lebih ramai dari biasanya. Datanglah lebih awal.',
+        'vi': 'Vào ngày sự kiện, các ga quanh địa điểm có thể đông hơn thường lệ. Hãy đến sớm.',
+        'th': 'วันจัดงาน สถานีรอบสถานที่อาจคนมากกว่าปกติ ควรเผื่อเวลาเดินทาง',
+    },
+    'Distances are straight-line kilometres from the venue coordinates published by OneMap to the listing coordinates in the Hostel Connect guide. They are not walking routes. Only listings with map coordinates are ranked.': {
+        'zh': '距离是 OneMap 公布的场馆坐标与 Hostel Connect 指南中列表坐标之间的直线公里数，不是步行路线。只有带地图坐标的列表会参与排序。',
+        'ko': '거리는 OneMap이 공개한 공연장 좌표와 Hostel Connect 가이드의 목록 좌표 사이 직선 킬로미터이며, 도보 경로가 아닙니다. 지도 좌표가 있는 목록만 순위에 넣습니다.',
+        'id': 'Jarak adalah kilometer garis lurus dari koordinat venue yang diterbitkan OneMap ke koordinat listing di panduan Hostel Connect. Ini bukan rute jalan kaki. Hanya listing dengan koordinat peta yang diurutkan.',
+        'vi': 'Khoảng cách là số km đường thẳng từ tọa độ địa điểm do OneMap công bố tới tọa độ listing trong cẩm nang Hostel Connect. Đây không phải lộ trình đi bộ. Chỉ listing có tọa độ bản đồ mới được xếp hạng.',
+        'th': 'ระยะทางเป็นกิโลเมตรเส้นตรงจากพิกัดสถานที่ที่ OneMap เผยแพร่ ไปยังพิกัดรายการในคู่มือ Hostel Connect ไม่ใช่เส้นทางเดิน มีเฉพาะรายการที่มีพิกัดแผนที่เท่านั้นที่ถูกจัดอันดับ',
+    },
+    'Listings without map coordinates': {
+        'zh': '没有地图坐标的列表', 'ko': '지도 좌표가 없는 목록', 'id': 'Listing tanpa koordinat peta',
+        'vi': 'Listing không có tọa độ bản đồ', 'th': 'รายการที่ไม่มีพิกัดแผนที่',
+    },
+    'These guide listings have no latitude and longitude on Hostel Connect, so they are not ranked by straight-line distance. They are included because their area or nearest MRT is relevant to this venue.': {
+        'zh': '这些指南列表在 Hostel Connect 上没有经纬度，因此不按直线距离排序。收录它们是因为其街区或最近地铁站与该场馆相关。',
+        'ko': '이 가이드 목록은 Hostel Connect에 위도와 경도가 없어 직선 거리로 순위를 매기지 않습니다. 지역 또는 가까운 MRT가 이 공연장과 관련 있어 포함했습니다.',
+        'id': 'Listing panduan ini tidak punya lintang dan bujur di Hostel Connect, jadi tidak diurutkan menurut jarak garis lurus. Mereka disertakan karena area atau MRT terdekatnya relevan dengan venue ini.',
+        'vi': 'Các listing này không có vĩ độ và kinh độ trên Hostel Connect nên không được xếp theo khoảng cách đường thẳng. Chúng được đưa vào vì khu vực hoặc ga MRT gần nhất liên quan tới địa điểm này.',
+        'th': 'รายการเหล่านี้ไม่มีละติจูดและลองจิจูดบน Hostel Connect จึงไม่ถูกจัดอันดับตามระยะเส้นตรง ที่ใส่ไว้เพราะย่านหรือสถานี MRT ที่ใกล้ที่สุดเกี่ยวข้องกับสถานที่นี้',
+    },
+    'Venue and MRT details on this page come from the official venue site:': {
+        'zh': '本页的场馆和地铁信息来自官方场馆网站：',
+        'ko': '이 페이지의 공연장 및 MRT 정보는 공식 공연장 사이트에서 가져왔습니다:',
+        'id': 'Detail venue dan MRT di halaman ini berasal dari situs resmi venue:',
+        'vi': 'Thông tin địa điểm và MRT trên trang này lấy từ trang chính thức:',
+        'th': 'รายละเอียดสถานที่และ MRT ในหน้านี้มาจากเว็บไซต์ทางการ:',
+    },
+    'The Kallang, formerly Singapore Sports Hub': {
+        'zh': 'The Kallang，原新加坡体育城', 'ko': 'The Kallang, 이전 명칭 Singapore Sports Hub',
+        'id': 'The Kallang, sebelumnya Singapore Sports Hub', 'vi': 'The Kallang, trước đây là Singapore Sports Hub',
+        'th': 'The Kallang เดิมชื่อ Singapore Sports Hub',
+    },
+    'The Kallang precinct': {
+        'zh': 'The Kallang 场馆区', 'ko': 'The Kallang 일대', 'id': 'Kawasan The Kallang',
+        'vi': 'Khu The Kallang', 'th': 'บริเวณ The Kallang',
+    },
+    'Esplanade Concert Hall and Theatre': {
+        'zh': '滨海艺术中心音乐厅与剧院', 'ko': '에스플러네이드 콘서트홀과 극장',
+        'id': 'Concert Hall dan Theatre Esplanade', 'vi': 'Concert Hall và Theatre của Esplanade',
+        'th': 'คอนเสิร์ตฮอลล์และโรงละครของเอสพลานาด',
+    },
+    'The Star Performing Arts Centre': {
+        'zh': '星宇表演艺术中心', 'ko': 'The Star Performing Arts Centre',
+        'id': 'The Star Performing Arts Centre', 'vi': 'The Star Performing Arts Centre',
+        'th': 'The Star Performing Arts Centre',
+    },
+    'Apex @ EXPO and Arena @ EXPO': {
+        'zh': 'Apex @ EXPO 与 Arena @ EXPO', 'ko': 'Apex @ EXPO 및 Arena @ EXPO',
+        'id': 'Apex @ EXPO dan Arena @ EXPO', 'vi': 'Apex @ EXPO và Arena @ EXPO',
+        'th': 'Apex @ EXPO และ Arena @ EXPO',
+    },
+    'The National Stadium is part of The Kallang precinct. This page does not list concert dates, ticket prices or event line-ups.': {
+        'zh': '国家体育场属于 The Kallang 场馆区。本页不列出演唱会日期、票价或演出阵容。',
+        'ko': '국립경기장은 The Kallang 일대에 있습니다. 이 페이지는 공연 날짜, 티켓 가격, 출연진을 적지 않습니다.',
+        'id': 'National Stadium berada di kawasan The Kallang. Halaman ini tidak mencantumkan tanggal konser, harga tiket, atau daftar acara.',
+        'vi': 'National Stadium thuộc khu The Kallang. Trang này không nêu ngày hòa nhạc, giá vé hay danh sách sự kiện.',
+        'th': 'สนามกีฬาแห่งชาติอยู่ในบริเวณ The Kallang หน้านี้ไม่ระบุวันแสดง ราคาบัตร หรือรายชื่อการแสดง',
+    },
+    'Singapore Indoor Stadium sits in the same Kallang precinct as the National Stadium. This page does not list concert dates, ticket prices or event line-ups.': {
+        'zh': '新加坡室内体育馆与国家体育场同属加冷场馆区。本页不列出演唱会日期、票价或演出阵容。',
+        'ko': '싱가포르 실내경기장은 국립경기장과 같은 칼랑 일대에 있습니다. 이 페이지는 공연 날짜, 티켓 가격, 출연진을 적지 않습니다.',
+        'id': 'Singapore Indoor Stadium berada di kawasan Kallang yang sama dengan National Stadium. Halaman ini tidak mencantumkan tanggal konser, harga tiket, atau daftar acara.',
+        'vi': 'Singapore Indoor Stadium nằm cùng khu Kallang với National Stadium. Trang này không nêu ngày hòa nhạc, giá vé hay danh sách sự kiện.',
+        'th': 'สิงคโปร์อินดอร์สเตเดียมอยู่ในย่านกัลลังเดียวกับสนามกีฬาแห่งชาติ หน้านี้ไม่ระบุวันแสดง ราคาบัตร หรือรายชื่อการแสดง',
+    },
+    'Esplanade is a performing-arts centre on the bay, with a Concert Hall and a Theatre. This page does not list concert dates, ticket prices or event line-ups.': {
+        'zh': '滨海艺术中心是海湾边的表演艺术场所，设有音乐厅和剧院。本页不列出演唱会日期、票价或演出阵容。',
+        'ko': '에스플러네이드는 만에 있는 공연예술 센터로, 콘서트홀과 극장이 있습니다. 이 페이지는 공연 날짜, 티켓 가격, 출연진을 적지 않습니다.',
+        'id': 'Esplanade adalah pusat seni pertunjukan di tepi teluk, dengan Concert Hall dan Theatre. Halaman ini tidak mencantumkan tanggal konser, harga tiket, atau daftar acara.',
+        'vi': 'Esplanade là trung tâm nghệ thuật biểu diễn bên vịnh, có Concert Hall và Theatre. Trang này không nêu ngày hòa nhạc, giá vé hay danh sách sự kiện.',
+        'th': 'เอสพลานาดเป็นศูนย์ศิลปะการแสดงริมอ่าว มีคอนเสิร์ตฮอลล์และโรงละคร หน้านี้ไม่ระบุวันแสดง ราคาบัตร หรือรายชื่อการแสดง',
+    },
+    'Star Theatre is a large concert and musical-theatre venue in one-north / Buona Vista. Hostel Connect currently lists no hostels in that neighbourhood, so the closest guide listings are farther east. This page does not list concert dates, ticket prices or event line-ups.': {
+        'zh': '星宇剧场是 one-north / 波那维斯达一带的大型演唱会与音乐剧场馆。Hostel Connect 目前没有该街区的青旅列表，因此指南中最近的列表更靠东。本页不列出演唱会日期、票价或演出阵容。',
+        'ko': '스타 시어터는 one-north / 부오나 비스타의 대형 콘서트·뮤지컬 공연장입니다. Hostel Connect에는 현재 그 지역 호스텔이 없어, 가이드에서 가장 가까운 목록은 더 동쪽에 있습니다. 이 페이지는 공연 날짜, 티켓 가격, 출연진을 적지 않습니다.',
+        'id': 'Star Theatre adalah venue konser dan teater musikal besar di one-north / Buona Vista. Hostel Connect saat ini tidak mencantumkan hostel di kawasan itu, jadi listing panduan terdekat berada lebih ke timur. Halaman ini tidak mencantumkan tanggal konser, harga tiket, atau daftar acara.',
+        'vi': 'Star Theatre là địa điểm hòa nhạc và nhạc kịch lớn ở one-north / Buona Vista. Hostel Connect hiện không có hostel trong khu đó, nên listing gần nhất trong cẩm nang nằm xa hơn về phía đông. Trang này không nêu ngày hòa nhạc, giá vé hay danh sách sự kiện.',
+        'th': 'Star Theatre เป็นสถานที่จัดคอนเสิร์ตและละครเพลงขนาดใหญ่ใน one-north / Buona Vista ขณะนี้ Hostel Connect ยังไม่มีโฮสเทลในย่านนั้น รายการที่ใกล้ที่สุดในคู่มือจึงอยู่ทางตะวันออกมากกว่า หน้านี้ไม่ระบุวันแสดง ราคาบัตร หรือรายชื่อการแสดง',
+    },
+    'Singapore EXPO hosts large concerts in halls such as Apex @ EXPO and Arena @ EXPO. Hostel Connect currently lists no hostels at Expo itself. This page does not list concert dates, ticket prices or event line-ups.': {
+        'zh': '新加坡博览中心在 Apex @ EXPO 和 Arena @ EXPO 等场馆举办大型演唱会。Hostel Connect 目前没有博览中心本身的青旅列表。本页不列出演唱会日期、票价或演出阵容。',
+        'ko': '싱가포르 엑스포는 Apex @ EXPO, Arena @ EXPO 같은 홀에서 대형 콘서트를 엽니다. Hostel Connect에는 현재 엑스포 자체 호스텔이 없습니다. 이 페이지는 공연 날짜, 티켓 가격, 출연진을 적지 않습니다.',
+        'id': 'Singapore EXPO menggelar konser besar di aula seperti Apex @ EXPO dan Arena @ EXPO. Hostel Connect saat ini tidak mencantumkan hostel di Expo sendiri. Halaman ini tidak mencantumkan tanggal konser, harga tiket, atau daftar acara.',
+        'vi': 'Singapore EXPO tổ chức hòa nhạc lớn tại các sảnh như Apex @ EXPO và Arena @ EXPO. Hostel Connect hiện không có hostel ngay tại Expo. Trang này không nêu ngày hòa nhạc, giá vé hay danh sách sự kiện.',
+        'th': 'สิงคโปร์เอ็กซ์โปจัดคอนเสิร์ตใหญ่ในฮอลล์อย่าง Apex @ EXPO และ Arena @ EXPO ขณะนี้ Hostel Connect ยังไม่มีโฮสเทลที่เอ็กซ์โปเอง หน้านี้ไม่ระบุวันแสดง ราคาบัตร หรือรายชื่อการแสดง',
+    },
+    'Stadium MRT (CC6) on the Circle Line is the nearest station, with direct access to The Kallang.': {
+        'zh': '环线 Stadium MRT（CC6）是最近的车站，可直接进入 The Kallang。',
+        'ko': '순환선 Stadium MRT(CC6)가 가장 가까운 역이며 The Kallang으로 바로 연결됩니다.',
+        'id': 'Stadium MRT (CC6) di Circle Line adalah stasiun terdekat, dengan akses langsung ke The Kallang.',
+        'vi': 'Ga Stadium MRT (CC6) trên Circle Line là ga gần nhất, đi thẳng vào The Kallang.',
+        'th': 'สถานี Stadium MRT (CC6) บนสาย Circle เป็นสถานีที่ใกล้ที่สุด และเข้า The Kallang ได้โดยตรง',
+    },
+    'Kallang MRT (EW10) on the East–West Line is about a 13-minute sheltered walk (600 m).': {
+        'zh': '东西线 Kallang MRT（EW10）约有 13 分钟有盖步行路程（600 米）。',
+        'ko': '동서선 Kallang MRT(EW10)는 지붕 있는 도보로 약 13분(600m)입니다.',
+        'id': 'Kallang MRT (EW10) di East–West Line sekitar 13 menit jalan kaki tertutup (600 m).',
+        'vi': 'Ga Kallang MRT (EW10) trên East–West Line cách khoảng 13 phút đi bộ có mái che (600 m).',
+        'th': 'สถานี Kallang MRT (EW10) บนสาย East–West เดินมีหลังคาประมาณ 13 นาที (600 ม.)',
+    },
+    'Tanjong Rhu MRT (TE23) on the Thomson–East Coast Line is about a 9-minute walk (350 m) to The Kallang.': {
+        'zh': '汤申－东海岸线 Tanjong Rhu MRT（TE23）步行约 9 分钟（350 米）可到 The Kallang。',
+        'ko': '톰슨-이스트코스트선 Tanjong Rhu MRT(TE23)에서 The Kallang까지 도보 약 9분(350m)입니다.',
+        'id': 'Tanjong Rhu MRT (TE23) di Thomson–East Coast Line sekitar 9 menit jalan kaki (350 m) ke The Kallang.',
+        'vi': 'Ga Tanjong Rhu MRT (TE23) trên Thomson–East Coast Line cách The Kallang khoảng 9 phút đi bộ (350 m).',
+        'th': 'สถานี Tanjong Rhu MRT (TE23) บนสาย Thomson–East Coast เดินประมาณ 9 นาที (350 ม.) ถึง The Kallang',
+    },
+    'Mountbatten MRT (CC7) on the Circle Line is about a 13-minute walk (600 m) to The Kallang.': {
+        'zh': '环线 Mountbatten MRT（CC7）步行约 13 分钟（600 米）可到 The Kallang。',
+        'ko': '순환선 Mountbatten MRT(CC7)에서 The Kallang까지 도보 약 13분(600m)입니다.',
+        'id': 'Mountbatten MRT (CC7) di Circle Line sekitar 13 menit jalan kaki (600 m) ke The Kallang.',
+        'vi': 'Ga Mountbatten MRT (CC7) trên Circle Line cách The Kallang khoảng 13 phút đi bộ (600 m).',
+        'th': 'สถานี Mountbatten MRT (CC7) บนสาย Circle เดินประมาณ 13 นาที (600 ม.) ถึง The Kallang',
+    },
+    'Stadium MRT (CC6) Exit A: walk straight into OCBC Square, then turn left to Singapore Indoor Stadium.': {
+        'zh': 'Stadium MRT（CC6）A 出口：直行进入 OCBC Square，再左转前往新加坡室内体育馆。',
+        'ko': 'Stadium MRT(CC6) A 출구: OCBC Square로 직진한 뒤 왼쪽으로 가면 Singapore Indoor Stadium입니다.',
+        'id': 'Stadium MRT (CC6) Exit A: jalan lurus ke OCBC Square, lalu belok kiri ke Singapore Indoor Stadium.',
+        'vi': 'Ga Stadium MRT (CC6) lối A: đi thẳng vào OCBC Square, rồi rẽ trái tới Singapore Indoor Stadium.',
+        'th': 'สถานี Stadium MRT (CC6) ทางออก A: เดินตรงเข้า OCBC Square แล้วเลี้ยวซ้ายไป Singapore Indoor Stadium',
+    },
+    'Tanjong Rhu MRT (TE23) Exit 2 is about a 5-minute or 350-metre walk.': {
+        'zh': 'Tanjong Rhu MRT（TE23）2 号出口步行约 5 分钟或 350 米。',
+        'ko': 'Tanjong Rhu MRT(TE23) 2번 출구는 도보 약 5분 또는 350m입니다.',
+        'id': 'Tanjong Rhu MRT (TE23) Exit 2 sekitar 5 menit atau 350 meter jalan kaki.',
+        'vi': 'Ga Tanjong Rhu MRT (TE23) lối 2 cách khoảng 5 phút hoặc 350 mét đi bộ.',
+        'th': 'สถานี Tanjong Rhu MRT (TE23) ทางออก 2 เดินประมาณ 5 นาที หรือ 350 เมตร',
+    },
+    'Mountbatten MRT (CC7) Exit A is about a 20-minute or 1.3-kilometre walk.': {
+        'zh': 'Mountbatten MRT（CC7）A 出口步行约 20 分钟或 1.3 公里。',
+        'ko': 'Mountbatten MRT(CC7) A 출구는 도보 약 20분 또는 1.3km입니다.',
+        'id': 'Mountbatten MRT (CC7) Exit A sekitar 20 menit atau 1,3 kilometer jalan kaki.',
+        'vi': 'Ga Mountbatten MRT (CC7) lối A cách khoảng 20 phút hoặc 1,3 km đi bộ.',
+        'th': 'สถานี Mountbatten MRT (CC7) ทางออก A เดินประมาณ 20 นาที หรือ 1.3 กิโลเมตร',
+    },
+    'Kallang MRT (EW10) is listed by The Kallang as about a 13-minute sheltered walk (600 m) to the precinct.': {
+        'zh': 'The Kallang 写明 Kallang MRT（EW10）到场馆区约有 13 分钟有盖步行路程（600 米）。',
+        'ko': 'The Kallang은 Kallang MRT(EW10)에서 단지까지 지붕 있는 도보 약 13분(600m)이라고 안내합니다.',
+        'id': 'The Kallang mencantumkan Kallang MRT (EW10) sekitar 13 menit jalan kaki tertutup (600 m) ke kawasan itu.',
+        'vi': 'The Kallang ghi Ga Kallang MRT (EW10) cách khu này khoảng 13 phút đi bộ có mái che (600 m).',
+        'th': 'The Kallang ระบุว่า Kallang MRT (EW10) เดินมีหลังคาประมาณ 13 นาที (600 ม.) ถึงบริเวณนี้',
+    },
+    'Esplanade MRT (CC3) on the Circle Line is one of the nearest stations.': {
+        'zh': '环线 Esplanade MRT（CC3）是最近的车站之一。',
+        'ko': '순환선 Esplanade MRT(CC3)가 가장 가까운 역 중 하나입니다.',
+        'id': 'Esplanade MRT (CC3) di Circle Line adalah salah satu stasiun terdekat.',
+        'vi': 'Ga Esplanade MRT (CC3) trên Circle Line là một trong các ga gần nhất.',
+        'th': 'สถานี Esplanade MRT (CC3) บนสาย Circle เป็นหนึ่งในสถานีที่ใกล้ที่สุด',
+    },
+    'City Hall MRT (NS25/EW13) on the North-South and East-West lines is the other nearest station.': {
+        'zh': '南北线和东西线的 City Hall MRT（NS25/EW13）是另一个最近车站。',
+        'ko': '남북선과 동서선의 City Hall MRT(NS25/EW13)가 또 다른 가까운 역입니다.',
+        'id': 'City Hall MRT (NS25/EW13) di jalur North-South dan East-West adalah stasiun terdekat lainnya.',
+        'vi': 'Ga City Hall MRT (NS25/EW13) trên tuyến North-South và East-West là ga gần nhất còn lại.',
+        'th': 'สถานี City Hall MRT (NS25/EW13) บนสาย North-South และ East-West เป็นอีกสถานีที่ใกล้ที่สุด',
+    },
+    'Esplanade describes both stations as about a 12-minute walk, with sheltered routes through CityLink Mall and the Esplanade Tunnel.': {
+        'zh': '滨海艺术中心说明两个车站步行均约 12 分钟，并有经 CityLink Mall 和 Esplanade Tunnel 的有盖路线。',
+        'ko': '에스플러네이드는 두 역 모두 도보 약 12분이며, CityLink Mall과 Esplanade Tunnel을 지나는 지붕 있는 경로가 있다고 안내합니다.',
+        'id': 'Esplanade menyebut kedua stasiun sekitar 12 menit jalan kaki, dengan rute tertutup melalui CityLink Mall dan Esplanade Tunnel.',
+        'vi': 'Esplanade mô tả cả hai ga đều khoảng 12 phút đi bộ, với lối có mái che qua CityLink Mall và Esplanade Tunnel.',
+        'th': 'เอสพลานาดระบุว่าทั้งสองสถานีเดินประมาณ 12 นาที และมีเส้นทางมีหลังคาผ่าน CityLink Mall และ Esplanade Tunnel',
+    },
+    'Buona Vista MRT (EW21/CC22) is the nearest station. The Star is directly connected to Buona Vista on the East-West and Circle lines.': {
+        'zh': 'Buona Vista MRT（EW21/CC22）是最近的车站。星宇与东西线和环线的 Buona Vista 直接相连。',
+        'ko': 'Buona Vista MRT(EW21/CC22)가 가장 가까운 역입니다. The Star는 동서선과 순환선의 Buona Vista와 바로 연결됩니다.',
+        'id': 'Buona Vista MRT (EW21/CC22) adalah stasiun terdekat. The Star terhubung langsung ke Buona Vista di jalur East-West dan Circle.',
+        'vi': 'Ga Buona Vista MRT (EW21/CC22) là ga gần nhất. The Star nối thẳng với Buona Vista trên tuyến East-West và Circle.',
+        'th': 'สถานี Buona Vista MRT (EW21/CC22) เป็นสถานีที่ใกล้ที่สุด The Star เชื่อมต่อโดยตรงกับ Buona Vista บนสาย East-West และ Circle',
+    },
+    'Neighbourhood pages for hostels in the Hostel Connect Singapore guide.': {
+        'zh': 'Hostel Connect 新加坡指南中的青旅街区页。',
+        'ko': 'Hostel Connect 싱가포르 가이드의 호스텔 지역 페이지.',
+        'id': 'Halaman kawasan untuk hostel di panduan Hostel Connect Singapura.',
+        'vi': 'Các trang khu vực cho hostel trong cẩm nang Hostel Connect Singapore.',
+        'th': 'หน้าย่านสำหรับโฮสเทลในคู่มือ Hostel Connect สิงคโปร์',
+    },
+    'Evergreen guides to hostels near major Singapore concert venues.': {
+        'zh': '主要新加坡演唱会场馆附近青旅的常青指南。',
+        'ko': '싱가포르 주요 콘서트 공연장 근처 호스텔에 대한 상시 가이드.',
+        'id': 'Panduan evergreen hostel dekat venue konser utama Singapura.',
+        'vi': 'Cẩm nang lâu dài về hostel gần các địa điểm hòa nhạc lớn ở Singapore.',
+        'th': 'คู่มือแบบไม่หมดอายุเรื่องโฮสเทลใกล้สถานที่จัดคอนเสิร์ตหลักในสิงคโปร์',
+    },
+    'Capsule and pod listings from the Hostel Connect Singapore guide.': {
+        'zh': 'Hostel Connect 新加坡指南中的胶囊与太空舱列表。',
+        'ko': 'Hostel Connect 싱가포르 가이드의 캡슐·포드 목록.',
+        'id': 'Listing kapsul dan pod dari panduan Hostel Connect Singapura.',
+        'vi': 'Listing capsule và pod từ cẩm nang Hostel Connect Singapore.',
+        'th': 'รายการแคปซูลและพ็อดจากคู่มือ Hostel Connect สิงคโปร์',
+    },
+    'Expo MRT is directly connected to Singapore EXPO, with East-West Line and Downtown Line services.': {
+        'zh': 'Expo MRT 与新加坡博览中心直接相连，有东西线和滨海市区线服务。',
+        'ko': 'Expo MRT는 싱가포르 엑스포와 바로 연결되며 동서선과 다운타운선이 운행합니다.',
+        'id': 'Expo MRT terhubung langsung ke Singapore EXPO, dengan layanan East-West Line dan Downtown Line.',
+        'vi': 'Ga Expo MRT nối thẳng với Singapore EXPO, có tàu East-West Line và Downtown Line.',
+        'th': 'สถานี Expo MRT เชื่อมต่อโดยตรงกับ Singapore EXPO มีรถไฟสาย East-West และ Downtown',
+    },
+}
+
+PAGE_META = {
+    'singapore-hostel-areas.html': {
+        'zh': ('按街区查找新加坡青旅 | Hostel Connect', '按街区浏览新加坡青旅，包括牛车水、甘榜格南、武吉士、小印度、劳明达、克拉码头和惹兰勿刹。'),
+        'ko': ('싱가포르 지역별 호스텔 | Hostel Connect', '차이나타운, 캄퐁 글람, 부기스, 리틀 인디아, 라벤더, 클라크 키, 잘란 브사르 등 지역별 싱가포르 호스텔.'),
+        'id': ('Hostel menurut Area di Singapura | Hostel Connect', 'Jelajahi hostel Singapura menurut kawasan, termasuk Chinatown, Kampong Glam, Bugis, Little India, Lavender, Clarke Quay, dan Jalan Besar.'),
+        'vi': ('Hostel theo khu vực tại Singapore | Hostel Connect', 'Xem hostel Singapore theo khu vực, gồm Chinatown, Kampong Glam, Bugis, Little India, Lavender, Clarke Quay và Jalan Besar.'),
+        'th': ('โฮสเทลตามย่านในสิงคโปร์ | Hostel Connect', 'ดูโฮสเทลสิงคโปร์ตามย่าน รวมถึงไชน่าทาวน์ กำปงกลาม บูกิส ลิตเติลอินเดีย ลาเวนเดอร์ คลาร์กคีย์ และจาลันเบซาร์'),
+    },
+    'hostels-near-concert-venues.html': {
+        'zh': ('新加坡演唱会场馆附近的青旅 | Hostel Connect', '新加坡演唱会住宿参考：国家体育场、室内体育馆、滨海艺术中心、星宇剧场和博览中心附近的青旅。'),
+        'ko': ('싱가포르 콘서트 공연장 근처 호스텔 | Hostel Connect', '국립경기장, 실내경기장, 에스플러네이드, 스타 시어터, 엑스포 근처 호스텔.'),
+        'id': ('Hostel dekat Venue Konser Singapura | Hostel Connect', 'Hostel dekat National Stadium, Singapore Indoor Stadium, Esplanade, Star Theatre, dan Singapore EXPO.'),
+        'vi': ('Hostel gần địa điểm hòa nhạc Singapore | Hostel Connect', 'Hostel gần National Stadium, Singapore Indoor Stadium, Esplanade, Star Theatre và Singapore EXPO.'),
+        'th': ('โฮสเทลใกล้สถานที่จัดคอนเสิร์ตในสิงคโปร์ | Hostel Connect', 'โฮสเทลใกล้สนามกีฬาแห่งชาติ อินดอร์สเตเดียม เอสพลานาด Star Theatre และสิงคโปร์เอ็กซ์โป'),
+    },
+    'capsule-hostels-singapore.html': {
+        'zh': ('新加坡胶囊青旅 | Hostel Connect', 'Hostel Connect 新加坡指南中的胶囊、太空舱和胶囊旅馆列表，按街区分组。共 37 家。非订房网站。'),
+        'ko': ('싱가포르 캡슐 호스텔 | Hostel Connect', 'Hostel Connect 싱가포르 가이드의 캡슐·포드 숙소 목록, 지역별 정리. 37곳. 예약 사이트 아님.'),
+        'id': ('Hostel Kapsul di Singapura | Hostel Connect', 'Listing kapsul, pod, dan capsule hotel di panduan Hostel Connect Singapura, dikelompokkan menurut area. 37 listing. Bukan situs pemesanan.'),
+        'vi': ('Hostel capsule tại Singapore | Hostel Connect', 'Listing capsule, pod và capsule hotel trong cẩm nang Hostel Connect Singapore, nhóm theo khu vực. 37 listing. Không phải trang đặt phòng.'),
+        'th': ('โฮสเทลแคปซูลในสิงคโปร์ | Hostel Connect', 'รายการแคปซูล พ็อด และโรงแรมแคปซูลในคู่มือ Hostel Connect สิงคโปร์ จัดตามย่าน 37 รายการ ไม่ใช่เว็บจอง'),
+    },
+}
+
+VENUE_TITLES = {
+    'National Stadium': {
+        'zh': '国家体育场', 'ko': '국립경기장', 'id': 'National Stadium', 'vi': 'National Stadium', 'th': 'สนามกีฬาแห่งชาติ',
+    },
+    'Singapore Indoor Stadium': {
+        'zh': '新加坡室内体育馆', 'ko': '싱가포르 실내경기장', 'id': 'Singapore Indoor Stadium', 'vi': 'Singapore Indoor Stadium', 'th': 'สิงคโปร์อินดอร์สเตเดียม',
+    },
+    'Esplanade – Theatres on the Bay': {
+        'zh': '滨海艺术中心', 'ko': '에스플러네이드', 'id': 'Esplanade – Theatres on the Bay', 'vi': 'Esplanade – Theatres on the Bay', 'th': 'เอสพลานาด',
+    },
+    'Star Theatre': {
+        'zh': '星宇剧场', 'ko': '스타 시어터', 'id': 'Star Theatre', 'vi': 'Star Theatre', 'th': 'Star Theatre',
+    },
+    'Singapore EXPO': {
+        'zh': '新加坡博览中心', 'ko': '싱가포르 엑스포', 'id': 'Singapore EXPO', 'vi': 'Singapore EXPO', 'th': 'สิงคโปร์เอ็กซ์โป',
+    },
+}
