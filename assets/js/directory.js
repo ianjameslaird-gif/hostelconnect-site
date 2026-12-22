@@ -138,8 +138,12 @@ function bind(){
   });
   $('#hq').addEventListener('input',e=>{ st.q=e.target.value; renderList(); if(mapReady) renderMap(true); });
   $('#load-map').addEventListener('click',()=>ensureMap());
-  // lazy-load the map when it scrolls near the viewport
-  if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>{ if(es.some(x=>x.isIntersecting)){ io.disconnect(); ensureMap(); } },{rootMargin:'300px'}); io.observe($('#map-wrap')); } else setTimeout(ensureMap,1500);
+  // lazy-load the map when it scrolls near the viewport on larger screens.
+  // On phones the map sits above the list, so wait for "Show map now" or a Map button.
+  const deferMapOnMobile=window.matchMedia&&window.matchMedia('(max-width:959px)').matches;
+  if(!deferMapOnMobile){
+    if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>{ if(es.some(x=>x.isIntersecting)){ io.disconnect(); ensureMap(); } },{rootMargin:'300px'}); io.observe($('#map-wrap')); } else setTimeout(ensureMap,1500);
+  }
 }
 
 document.addEventListener('DOMContentLoaded',()=>{

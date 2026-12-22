@@ -309,7 +309,7 @@
   },
   "hostel": {
     "titleTpl": "{name}（{area}）| Hostel Connect",
-    "descTpl": "{name}，位于新加坡{area}（{address}）：地址、最近地铁站、地图、官方与住客实拍照片及真实评价。",
+    "descTpl": "{name}，位于新加坡{area}：地址、最近地铁站、地图、照片及真实评价。",
     "officialPhotos": "官方照片",
     "travellerPhotos": "住客实拍照片",
     "travellerSub": "真实住客拍摄：看看 {name} 实际长什么样。",
@@ -333,7 +333,13 @@
     "tabIdeas": "💡 结伴与活动",
     "reviewsH": "住客评价与照片上传",
     "reviewsSub": "来自真实住过 {name} 的旅友评价。评价经审核后展示，通过审核的实拍图会自动加入上方“住客实拍照片”。",
-    "loadingIdeas": "正在加载活动点子…"
+    "loadingIdeas": "正在加载活动点子…",
+    "descTplShort": "{name}，新加坡{area}：地址、地图、照片及住客评价。",
+    "moreInArea": "更多{area}青旅",
+    "hostelsInArea": "{area}青旅",
+    "guideLink": "查看青旅指南",
+    "travellerPhotoN": "住客照片 {n}",
+    "starsN": "{n} 星（满分 5 星）"
   },
   "ui": {
     "signIn": "登录",
@@ -468,5 +474,19 @@
     "commentPost": "发布评论",
     "commentEmpty": "请写下你的问题或评论。",
     "commentPosted": "谢谢！你的评论已发布。"
+  },
+  "areas": {
+    "Chinatown": "牛车水",
+    "Clarke Quay": "克拉码头",
+    "Little India": "小印度",
+    "Jalan Besar": "惹兰勿刹",
+    "Lavender": "劳明达",
+    "Kampong Glam": "甘榜格南",
+    "Bugis": "武吉士",
+    "Kallang": "加冷",
+    "Geylang": "芽笼",
+    "Joo Chiat": "如切",
+    "Orchard": "乌节",
+    "Tiong Bahru": "中峇鲁"
   }
 }

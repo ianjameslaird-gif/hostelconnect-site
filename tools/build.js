@@ -1,14 +1,64 @@
 // Static page generator for Hostel Connect. Run: node tools/build.js
 const fs=require('fs'),path=require('path');
 const HC=require('../assets/js/data.js');
-const BASE=HC.base, V='6';
+const BASE=HC.base, V='10';
 const root=path.join(__dirname,'..');
 const w=(f,c)=>{const p=path.join(root,f);fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,c)};
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const jld=o=>`<script type="application/ld+json">${JSON.stringify(o)}</script>`;
+const STORIES=(()=>{try{return JSON.parse(fs.readFileSync(path.join(root,'assets/data/approved-stories.json'),'utf8'));}catch(e){return [];}})();
+const storiesFor=slug=>STORIES.filter(s=>!slug||s.hostel_slug===slug);
+const hostelBySlug=slug=>HC.hostels.find(h=>h.slug===slug);
+const fmtDate=d=>new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+const flagOf=c=>{const x=c&&HC.country(c);return x?`<span title="${esc(x[1])}">${x[2]}</span>`:'';};
+function storyPhotoUrl(p,rp){ return /^assets\//.test(p)? rp+p : p; }
+function storyCardHtml(s,rp,o){ o=o||{}; const h=hostelBySlug(s.hostel_slug);
+  const photos=(s.photos||[]).map((p,i)=>`<a href="${esc(storyPhotoUrl(p,rp))}" data-lb="${esc(storyPhotoUrl(p,rp))}" data-alt="Photo ${i+1} from ${esc(s.display_name)}'s story${h?' about '+esc(h.name):''}"><img src="${esc(storyPhotoUrl(p,rp))}" alt="Traveller photo ${i+1}" loading="lazy" width="160" height="120"></a>`).join('');
+  return `<article class="card story"><header class="row" style="gap:10px;align-items:center"><div style="min-width:0"><b><a href="${rp}member.html?u=${encodeURIComponent(s.username)}">${esc(s.display_name)}</a></b> ${flagOf(s.home_country)} <span class="muted small">@${esc(s.username)}</span><div class="small muted">${esc(fmtDate(s.created_at))}${!o.noHostel&&h?` · <a href="${rp}h/${h.slug}.html#stories">${esc(h.name)}</a>`:''}</div></div><span class="stars" role="img" aria-label="${s.rating} out of 5 stars">${stars(s.rating)}</span></header>
+  <p class="sbody">${esc(s.body).replace(/\n/g,'<br>')}</p>
+  ${photos?`<div class="sphotos" data-lbg>${photos}</div>`:''}</article>`;
+}
+function hostelImage(h){
+  if(h.photo) return BASE+h.photo;
+  if(h.travellerPhotos&&h.travellerPhotos[0]) return BASE+h.travellerPhotos[0].src;
+  const story=storiesFor(h.slug).find(s=>s.photos&&s.photos[0]);
+  if(story) return BASE+story.photos[0];
+  return '';
+}
+function nameHasArea(h){ return String(h.name).toLowerCase().includes(String(h.area).toLowerCase()); }
+function hostelTitle(h){
+  const withArea=`${h.name}, ${h.area} | Hostel Connect`;
+  if(nameHasArea(h) || withArea.length>60) return `${h.name} | Hostel Connect`;
+  return withArea;
+}
+function clipSentence(s,max){
+  s=String(s||'').replace(/\s+/g,' ').trim();
+  if(s.length<=max) return s;
+  const cut=s.slice(0,max);
+  const at=Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('; '), cut.lastIndexOf(', '));
+  const out=(at>40?cut.slice(0,at):cut.replace(/\s+\S*$/,'')).replace(/[.,;:]+$/,'').trim();
+  return out+( /[.!?]$/.test(out)?'':'.');
+}
+function hostelMetaDesc(h){
+  const lead=(h.desc||'').trim();
+  const loc=nameHasArea(h)?`${h.name} in Singapore.`:`${h.name} in ${h.area}, Singapore.`;
+  const bits=[];
+  if(lead) bits.push(/[.!?]$/.test(lead)?lead:lead+'.');
+  const candidates=[
+    bits.concat([loc,'Address, map and traveller stories.']).join(' '),
+    bits.concat([loc]).join(' '),
+    bits.join(' '),
+    loc+' Address, nearest MRT, map and traveller stories.',
+    loc
+  ];
+  for(const c of candidates){ if(c && c.length<=155 && !c.includes('…')) return c; }
+  return clipSentence(candidates.find(Boolean)||loc,155);
+}
 
-function head({title,desc,file,rp='',index=true,ld=[],page,extra=''}){
+function head({title,desc,file,rp='',index=true,ld=[],page,extra='',ogImage=''}){
   const url=BASE+file;
+  const img=ogImage||BASE+'assets/img/og.png';
   return `<!doctype html>
 <html lang="en"><head>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PBX6S2HT82"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PBX6S2HT82');</script>
@@ -31,9 +81,9 @@ function head({title,desc,file,rp='',index=true,ld=[],page,extra=''}){
 <link rel="apple-touch-icon" href="${rp}assets/img/apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Hostel Connect">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
-<meta property="og:url" content="${url}"><meta property="og:image" content="${BASE}assets/img/og.png">
+<meta property="og:url" content="${url}"><meta property="og:image" content="${img}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Hostel Connect: meet the people in your hostel">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${BASE}assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${img}">
 <link rel="preload" href="${rp}assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${rp}assets/css/style.css?v=${V}">
 ${ld.map(jld).join('\n')}${extra}
@@ -43,7 +93,7 @@ ${ld.map(jld).join('\n')}${extra}
 `;}
 
 const nav=(rp,cur)=>{const l=[['explore.html','Explore'],['shopping-guide.html','Save Money'],['stories.html','Stories'],['meetups.html','Ideas & meetups'],['guidelines.html','Safety']];
-return `<header class="hdr"><div class="wrap"><a class="logo" href="${rp}index.html" aria-label="Hostel Connect home"><img src="${rp}assets/img/logo.svg" alt="Hostel Connect" width="170" height="34"></a>
+return `<header class="hdr"><div class="wrap"><a class="logo" href="/" aria-label="Hostel Connect home"><img src="${rp}assets/img/logo.svg" alt="Hostel Connect" width="170" height="34"></a>
 <nav class="nav" aria-label="Main">${l.map(([h,t])=>`<a href="${rp}${h}"${cur===h?' aria-current="page"':''}>${t}</a>`).join('')}</nav>
 <div class="authbox" id="auth-area"></div></div></header>`};
 
@@ -61,7 +111,7 @@ const foot=(rp,scripts)=>`<footer class="ftr"><div class="wrap"><div class="cols
 <div class="legal">Illustrations are original artwork. Hostel Connect is not a booking platform. <a href="${rp}privacy.html">Privacy</a> · <a href="${rp}terms.html">Terms</a></div><p class="visits" id="visits" aria-live="polite" title="Visits, counted once per browser session"></p></div></footer>
 <script src="${rp}assets/js/data.js?v=${V}"></script><script src="${rp}assets/js/app.js?v=${V}"></script><script src="${rp}assets/js/hc-core.js?v=${V}"></script>${(scripts||[]).map(x=>`<script src="${rp}assets/js/${x}?v=${V}"></script>`).join('')}</body></html>`;
 
-const crumbs=(rp,items)=>`<div class="crumbs">${items.map(([h,t],i)=>h?`<a href="${rp}${h}">${t}</a>`:`<span>${t}</span>`).join(' › ')}</div>`;
+const crumbs=(rp,items)=>`<div class="crumbs">${items.map(([h,t])=>h?`<a href="${(h==='/'||h.startsWith('/'))?h:rp+h}">${t}</a>`:`<span>${t}</span>`).join(' › ')}</div>`;
 const bc=(items)=>({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:items.map(([f,n],i)=>({'@type':'ListItem',position:i+1,name:n,item:BASE+f}))});
 const page=(o,body)=>{ const rp=o.rp||''; return head(o)+nav(rp,o.cur||'')+`<main id="main">${body}</main>`+(o.page&&o.page.app?tabbar(rp,o.cur):'')+foot(rp,o.scripts); };
 
@@ -110,7 +160,7 @@ const landing=`
 
 <section><div class="wrap" style="max-width:820px"><span class="eyebrow">FAQ</span><h2>Questions, answered</h2>${HC.faq.map(([q,a])=>`<details class="faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></section>`;
 
-w('index.html',page({title:'Hostel Connect: meet the people in your hostel (Singapore first)',desc:'Hostel Connect is a hostel guide and community for travellers. Find hostels on a map, read real traveller stories and suggest meetups. Not a booking site. Launching in Singapore.',file:'',ld:[orgLd,siteLd,faqLd],page:{name:'landing',app:false},cur:''},landing));
+w('index.html',page({title:'Hostel Connect: Meet People in Your Hostel (Singapore)',desc:'A hostel guide and community for travellers. Find Singapore hostels on a map, read traveller stories and suggest meetups. Not a booking site.',file:'',ld:[orgLd,siteLd,faqLd],page:{name:'landing',app:false},cur:''},landing));
 
 /* ---------- explore (directory) ---------- */
 const sgCount=HC.hostels.length;
@@ -119,14 +169,14 @@ const hostelLd=(h,full)=>{const ap=addrParts(h.address);const o={'@type':'Hostel
   if(h.desc)o.description=h.desc;
   if(h.address)o.address={'@type':'PostalAddress',streetAddress:ap.street,addressLocality:h.city,...(ap.postal?{postalCode:ap.postal}:{}),addressCountry:h.country};
   if(h.lat!==undefined)o.geo={'@type':'GeoCoordinates',latitude:h.lat,longitude:h.lng};
-  if(h.photo)o.image=BASE+h.photo;
+  const img=hostelImage(h); if(img)o.image=img;
   if(full){ if(h.website)o.sameAs=[h.website]; }
   return o;};
 const itemListLd={'@context':'https://schema.org','@type':'ItemList',name:'Hostels in Singapore',description:'Hostels, backpacker hostels and capsule hostels in Singapore, by area.',numberOfItems:sgCount,itemListElement:HC.hostels.map((h,i)=>({'@type':'ListItem',position:i+1,url:BASE+'h/'+h.slug+'.html',item:hostelLd(h,false)}))};
-const exploreTitle='The Ultimate Hostel Guide: Find Hostels by Country, City and Map | Hostel Connect';
-const exploreDesc=`Find your next bed, your next crew and your next story, wherever you travel. Browse ${sgCount} Singapore hostels on an interactive map with photos, ratings and traveller stories. More countries coming soon.`;
+const exploreTitle='Singapore Hostel Guide: 59 Hostels and Map | Hostel Connect';
+const exploreDesc=`Browse ${sgCount} Singapore hostels on an interactive map with address, nearest MRT, photos and ratings. Hostel guide and traveller stories. More countries soon.`;
 w('explore.html',page({title:exploreTitle,desc:exploreDesc,file:'explore.html',ld:[bc([['','Hostel Connect'],['explore.html','Hostel guide']]),{'@context':'https://schema.org','@type':'CollectionPage',name:'The Ultimate Hostel Guide',description:exploreDesc,url:BASE+'explore.html',isPartOf:{'@type':'WebSite',name:'Hostel Connect',url:BASE}},itemListLd],page:{name:'directory',app:true},cur:'explore.html',scripts:['directory.js']},`
-<div class="wrap"><div class="dir-hero">${crumbs('',[['index.html','Home'],[null,'Hostel guide']])}<h1>The Ultimate Hostel Guide</h1><p class="lead">Find your next bed, your next crew and your next story, wherever you travel.</p></div>
+<div class="wrap"><div class="dir-hero">${crumbs('',[['/', 'Home'],[null,'Hostel guide']])}<h1>The Ultimate Hostel Guide</h1><p class="lead">Find your next bed, your next crew and your next story, wherever you travel.</p></div>
 <a class="card shop-callout shop-callout-sm" href="shopping-guide.html"><div class="icon-blob" style="background:var(--mint)" aria-hidden="true">🛍️</div><div><b>Save money in Singapore</b><p class="muted small" style="margin:2px 0 0">Where to shop instead of convenience stores, plus a map of all 108 Valu$ shops. Shopping guide →</p></div></a>
 <div class="dir-bar"><div><label class="small" id="cp-label">Country</label><div id="country-picker" aria-labelledby="cp-label"></div></div>
 <div id="search-row" style="flex:1;min-width:200px;max-width:420px"><label class="small" for="hq">Search</label><input id="hq" type="search" placeholder="Name, area or MRT station" autocomplete="off"></div><span class="muted small" id="count" aria-live="polite"></span></div>
@@ -146,8 +196,18 @@ const gmaps=h=>`https://www.google.com/maps/search/?api=1&query=${encodeURICompo
 HC.hostels.forEach(h=>{
   const file='h/'+h.slug+'.html';
   const cityC=HC.countryName(h.country);
-  const dsc=(h.desc?h.desc+' ':'')+`${h.name} in ${h.area}, ${h.city}. Address, nearest MRT, rating, map and traveller stories.`;
+  const dsc=hostelMetaDesc(h);
   const photo=h.photo?`<div class="hl-photo"><img src="../${h.photo}" alt="${esc(h.photoAlt)}" width="1200" height="800" decoding="async"><div class="credit small muted">Photo: <a href="${esc(h.photoPage||h.photoSource)}" target="_blank" rel="noopener nofollow">${esc(h.photoCredit)}</a></div></div>`:`<div class="hl-photo"><div class="ph-init" style="background:hsl(${Array.from(h.slug).reduce((a,c)=>(a*31+c.charCodeAt(0))%360,7)} 70% 82%)" role="img" aria-label="${esc(h.name)} (no photo yet)"><span>${esc(h.name.replace(/[^A-Za-z0-9 ]/g,'').split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase())}</span></div><div class="credit small muted">No photo yet. Stayed here? Share yours in a traveller story.</div></div>`;
+  const hostelStories=storiesFor(h.slug);
+  const nearby=HC.hostels.filter(x=>x.slug!==h.slug&&x.area===h.area);
+  const nearbyHtml=`<section class="seo-index more-hostels" aria-labelledby="more-h"><h2 id="more-h" style="font-size:1.25rem">${nearby.length?`More hostels in ${esc(h.area)}`:`Hostels in ${esc(h.area)}`}</h2>${nearby.length?`<ul>${nearby.map(x=>`<li><a href="${x.slug}.html">${esc(x.name)}</a></li>`).join('')}</ul>`:''}<p><a href="../explore.html">See the hostel guide</a></p></section>`;
+  const staticStories=hostelStories.length?hostelStories.map(s=>storyCardHtml(s,'../',{noHostel:true})).join(''):'';
+  const staticPhotos=(h.travellerPhotos||[]).length?`<div class="tp-grid" id="tp-grid" data-lbg>${h.travellerPhotos.map((p,i)=>`<figure class="tp-item"><a href="../${esc(p.src)}" data-lb="../${esc(p.src)}" data-alt="${esc(p.alt||('Traveller photo of '+h.name))}" aria-label="Open photo ${i+1} of ${h.travellerPhotos.length}: ${esc(p.alt||h.name)}"><img src="../${esc(p.src)}" alt="${esc(p.alt||('Traveller photo of '+h.name))}" loading="lazy" decoding="async" width="400" height="300"></a></figure>`).join('')}</div>`:`<div class="tp-grid" id="tp-grid"><p class="muted small">Loading photos…</p></div>`;
+  const ldHostel={'@context':'https://schema.org',...hostelLd(h,true)};
+  if(hostelStories.length){
+    ldHostel.review=hostelStories.map(s=>({'@type':'Review',author:{'@type':'Person',name:s.display_name},datePublished:String(s.created_at).slice(0,10),reviewRating:{'@type':'Rating',ratingValue:s.rating,bestRating:5},reviewBody:s.body}));
+    ldHostel.aggregateRating={'@type':'AggregateRating',ratingValue:(hostelStories.reduce((a,s)=>a+Number(s.rating||0),0)/hostelStories.length).toFixed(1),reviewCount:hostelStories.length,bestRating:5};
+  }
   const facts=[`<li><b>Area</b><span>${[...new Set([h.area,h.city,cityC])].map(esc).join(', ')}</span></li>`];
   if(h.address)facts.push(`<li><b>Address</b><span>${esc(h.address)}</span></li>`);
   if(h.mrt)facts.push(`<li><b>Nearest MRT</b><span>${esc(h.mrt)}</span></li>`);
@@ -157,8 +217,8 @@ HC.hostels.forEach(h=>{
   if(h.tripUrl)links.push(`<a class="btn sm ghost" href="${esc(h.tripUrl)}" target="_blank" rel="noopener nofollow">Trip.com</a>`);
   if(h.lat!==undefined){links.push(`<a class="btn sm ghost" href="${osm(h)}" target="_blank" rel="noopener">Open map</a>`);}
   links.push(`<a class="btn sm ghost" href="${gmaps(h)}" target="_blank" rel="noopener nofollow">Directions</a>`);
-  w(file,page({rp:'../',title:`${h.name}, ${h.area} | Hostel Connect`,desc:dsc.length>158?dsc.slice(0,155).replace(/\s+\S*$/,'')+'…':dsc,file,index:true,ld:[bc([['','Hostel Connect'],['explore.html','Hostel guide'],[file,h.name]]),{'@context':'https://schema.org',...hostelLd(h,true)}],page:{name:'hostel',app:true,slug:h.slug},cur:'explore.html'},`
-<div class="wrap"><div class="phead">${crumbs('../',[['index.html','Home'],['explore.html','Hostel guide'],[null,h.name]])}
+  w(file,page({rp:'../',title:hostelTitle(h),desc:dsc,file,index:true,ogImage:hostelImage(h)||'',ld:[bc([['','Hostel Connect'],['explore.html','Hostel guide'],[file,h.name]]),ldHostel],page:{name:'hostel',app:true,slug:h.slug},cur:'explore.html'},`
+<div class="wrap"><div class="phead">${crumbs('../',[['/', 'Home'],['explore.html','Hostel guide'],[null,h.name]])}
 <span class="chip">${esc(h.area)} · ${esc(h.city)}</span>
 <h1 style="margin-top:10px">${esc(h.name)}</h1>
 <div class="hl-hero"><div class="photo-sec official"><h2 class="photo-h">Official Photos</h2>${photo}</div><div>${h.desc?`<p style="font-size:1.1rem">${esc(h.desc)}</p>`:''}<ul class="facts">${facts.join('')}</ul>
@@ -166,23 +226,24 @@ HC.hostels.forEach(h=>{
 <div class="row" style="gap:8px;margin-top:12px">${links.join('')}</div>
 <div class="row" style="margin-top:14px"><a class="btn sun" href="#stories" onclick="document.querySelector('[data-t=stories]').click()">Write a review</a><button class="btn ghost" id="new-idea-top" type="button" onclick="document.querySelector('[data-t=ideas]').click();document.getElementById('new-idea').click()">＋ Suggest an idea</button></div>
 <p class="small muted" style="margin:10px 0 0">Listing compiled from public information; not affiliated with the hostel unless marked.</p></div></div>
-<section class="photo-sec traveller" id="traveller-photos" aria-labelledby="tp-h"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 class="photo-h" id="tp-h">Traveller Photos</h2><span class="muted small" id="tp-count"></span></div><p class="muted small" style="margin:0 0 10px">Real guest photos: what ${esc(h.name)} actually looks like, shared by people who stayed here.</p><div class="tp-grid" id="tp-grid"><p class="muted small">Loading photos…</p></div></section></div>
+<section class="photo-sec traveller" id="traveller-photos" aria-labelledby="tp-h"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 class="photo-h" id="tp-h">Traveller Photos</h2><span class="muted small" id="tp-count"></span></div><p class="muted small" style="margin:0 0 10px">Real guest photos: what ${esc(h.name)} actually looks like, shared by people who stayed here.</p>${staticPhotos}</section></div>
 <div class="tabs" role="tablist" aria-label="Hostel sections">
 <button class="tab" role="tab" data-t="stories" aria-selected="true">⭐ Reviews</button><button class="tab" role="tab" data-t="ideas" aria-selected="false">💡 Ideas &amp; meetups</button></div>
-<div class="panel" id="tab-stories"><h2 class="photo-h" id="reviews">Reviews &amp; Photo Uploads</h2><p class="muted">Real reviews from travellers who stayed at ${esc(h.name)}. Reviews appear after a quick check, and approved review photos are added to Traveller Photos above.</p><div id="hc-stories" class="stack"></div><div id="hc-story-form" style="margin-top:16px"></div></div>
+<div class="panel" id="tab-stories"><h2 class="photo-h" id="reviews">Reviews &amp; Photo Uploads</h2><p class="muted">Real reviews from travellers who stayed at ${esc(h.name)}. Reviews appear after a quick check, and approved review photos are added to Traveller Photos above.</p><div id="hc-stories" class="stack">${staticStories}</div><div id="hc-story-form" style="margin-top:16px"></div></div>
 <div class="panel" id="tab-ideas" hidden><div class="grid g2" id="ideas-list"><p class="muted">Loading ideas…</p></div></div>
+${nearbyHtml}
 </div>`));
 });
 
 /* ---------- meetups ---------- */
 w('meetups.html',page({title:'Ideas & meetups in Singapore | Hostel Connect',desc:'See what travellers in Singapore hostels are planning: food crawls, sunrise walks, quiz nights. Suggest your own on Hostel Connect.',file:'meetups.html',index:false,page:{name:'meetups',app:true},cur:'meetups.html'},`
-<div class="wrap"><div class="phead">${crumbs('',[['index.html','Home'],[null,'Ideas & meetups']])}<h1>Ideas &amp; meetups 🎉</h1><p class="muted">What people in Singapore hostels are up to. Ideas posted by members appear after a quick check.</p>
+<div class="wrap"><div class="phead">${crumbs('',[['/', 'Home'],[null,'Ideas & meetups']])}<h1>Ideas &amp; meetups 🎉</h1><p class="muted">What people in Singapore hostels are up to. Ideas posted by members appear after a quick check.</p>
 <div class="row"><button class="btn" id="new-idea">＋ Suggest an idea</button><div style="min-width:220px"><label class="small" for="scope" style="margin:0">Show</label><select id="scope"></select></div></div>
 <div class="filters" id="type-chips" role="group" aria-label="Filter by type"></div></div><div class="grid g2" id="feed" style="padding-bottom:30px"></div></div>`));
 
 /* ---------- guidelines ---------- */
 w('guidelines.html',page({title:'Community guidelines, privacy & safety | Hostel Connect',desc:'Hostel Connect is 18+ and never shows your room. Read our community guidelines, privacy approach and how to get content removed.',file:'guidelines.html',ld:[bc([['','Hostel Connect'],['guidelines.html','Community guidelines']])],page:{name:'guidelines',app:false},cur:'guidelines.html'},`
-<div class="wrap"><div class="phead">${crumbs('',[['index.html','Home'],[null,'Guidelines']])}<h1>Community guidelines</h1><p class="muted">Short, human and fair. Hostel Connect is 18+ and meant for friendly people.</p></div>
+<div class="wrap"><div class="phead">${crumbs('',[['/', 'Home'],[null,'Guidelines']])}<h1>Community guidelines</h1><p class="muted">Short, human and fair. Hostel Connect is 18+ and meant for friendly people.</p></div>
 <div class="prose" style="padding-bottom:30px">
 <h2>The basics</h2><ul><li><b>18+ only.</b> You must be 18 or over to join.</li><li><b>Be kind.</b> No harassment, bullying, hate or discrimination.</li><li><b>Be real.</b> No fake profiles, impersonation or spam.</li><li><b>Keep it legal.</b> No illegal activity, drugs or dangerous content.</li><li><b>Respect consent.</b> No unwanted contact. A "no" or silence means stop. Do not share someone's photo without their ok.</li></ul>
 <h2 id="privacy">Privacy by design</h2><ul><li><b>Email stays private.</b> You can join with Google or email. Your email address is never shown to other people.</li><li><b>Room hidden.</b> Your room and bed are never shown to anyone.</li><li><b>You control your posts.</b> Delete your own stories and ideas from your account page at any time.</li><li><b>No location tracking.</b> We do not track where you are.</li></ul>
@@ -193,9 +254,10 @@ w('guidelines.html',page({title:'Community guidelines, privacy & safety | Hostel
 
 /* ---------- stories feed ---------- */
 w('stories.html',page({title:'Traveller stories: real hostel experiences | Hostel Connect',desc:'Read real stories and ratings from travellers about hostels in Singapore and share your own, with up to 3 photos. Part of the Hostel Connect hostel guide.',file:'stories.html',ld:[bc([['','Hostel Connect'],['stories.html','Traveller stories']]),{'@context':'https://schema.org','@type':'CollectionPage',name:'Traveller stories',url:BASE+'stories.html',description:'Stories and ratings from travellers about the hostels they stayed in.'}],page:{name:'stories',app:true},cur:'stories.html'},`
-<div class="wrap"><div class="phead">${crumbs('',[['index.html','Home'],[null,'Traveller stories']])}<h1>Traveller stories ✍️</h1><p class="muted" style="max-width:40em">Real experiences from people who stayed in hostels. Rate a hostel, tell your story and add up to 3 photos. Stories appear after a quick check.</p>
+<div class="wrap"><div class="phead">${crumbs('',[['/', 'Home'],[null,'Traveller stories']])}<h1>Traveller stories ✍️</h1><p class="muted" style="max-width:40em">Real experiences from people who stayed in hostels. Rate a hostel, tell your story and add up to 3 photos. Stories appear after a quick check.</p>
 <div class="row"><button class="btn sun" id="share" type="button">Share your story</button><div style="min-width:240px"><label class="small" for="sfilter" style="margin:0">Hostel</label><select id="sfilter"></select></div></div></div>
-<div id="feed" class="stack" style="padding-bottom:24px"></div><div id="story-form" style="padding-bottom:40px"></div></div>`));
+<div class="stories-search" style="margin:6px 0 18px"><label class="small" for="ssearch" style="display:block;margin:0 0 4px">Search stories</label><input type="search" id="ssearch" placeholder="Search by hostel, neighbourhood, reviewer or keyword" autocomplete="off" enterkeyhint="search"><p class="small muted" id="ssearch-status" role="status" aria-live="polite" style="margin:6px 0 0" hidden></p></div>
+<div id="feed" class="stack" style="padding-bottom:24px">${STORIES.map(s=>storyCardHtml(s,'')).join('')}</div><div id="story-form" style="padding-bottom:40px"></div></div>`));
 
 /* ---------- member / account / admin ---------- */
 w('member.html',page({title:'Member profile | Hostel Connect',desc:'A Hostel Connect member profile with approved traveller stories.',file:'member.html',index:false,page:{name:'member',app:true},cur:'stories.html'},`
@@ -239,7 +301,7 @@ w('terms.html',page({title:'Terms of Use | Hostel Connect',desc:'The rules for u
 
 
 /* ---------- shopping guide ---------- */
-w('shopping-guide.html',page({title:'Singapore Budget Shopping Guide: 108 ValuDollar Shops',desc:"Save money in Singapore: why convenience stores cost more for basics, where to shop instead, and a map of all 108 Valu$ shops.",file:'shopping-guide.html',ld:[bc([['','Hostel Connect'],['shopping-guide.html','Shopping guide']]),{"@context": "https://schema.org", "@type": "Article", "headline": "Singapore Budget Shopping Guide: 108 ValuDollar Shops", "description": "How travellers can save money on everyday basics in Singapore, with a map and directory of all 108 ValuDollar (Valu$) shops.", "mainEntityOfPage": "https://hostelconnect.org/shopping-guide.html", "inLanguage": "en", "author": {"@type": "Organization", "name": "Hostel Connect", "url": "https://hostelconnect.org/"}, "publisher": {"@type": "Organization", "name": "Hostel Connect", "url": "https://hostelconnect.org/"}},{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is 7-Eleven expensive for travellers in Singapore?", "acceptedAnswer": {"@type": "Answer", "text": "Convenience stores such as 7-Eleven and Cheers charge for convenience: they are on almost every corner and open long hours. For everyday basics like bottled water, drinks, snacks, toiletries, chargers and umbrellas, discount shops and supermarkets usually charge noticeably less, so buying there instead of at a convenience store saves money over a trip."}}, {"@type": "Question", "name": "What is ValuDollar (Valu$)?", "acceptedAnswer": {"@type": "Answer", "text": "Valu$ is a Singapore discount chain selling snacks, bottled drinks, instant noodles, toiletries, laundry detergent and travel basics, often for much less than convenience stores. This guide maps all 108 Valu$ shops in Singapore."}}, {"@type": "Question", "name": "Where else can I shop cheaply in Singapore?", "acceptedAnswer": {"@type": "Answer", "text": "Local supermarkets such as FairPrice, Sheng Siong and Giant are good for groceries, fruit, bread, drinks and multipacks. Mustafa Centre in Little India is open 24 hours and sells toiletries, adapters, luggage, snacks and souvenirs. Daiso and Don Don Donki are useful for travel-sized essentials, ponchos and adapters, and Don Don Donki often discounts bentos late in the evening."}}, {"@type": "Question", "name": "How can I eat cheaply in Singapore?", "acceptedAnswer": {"@type": "Answer", "text": "Hawker centres serve filling local meals for a few dollars, which is usually much cheaper than restaurants or convenience-store food."}}, {"@type": "Question", "name": "Is tap water safe to drink in Singapore?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Singapore's tap water is safe to drink straight from the tap, so you can refill a bottle instead of buying bottled water."}}]}],page:{name:'shopping',app:true},scripts:['valudollar-data.js','shopping.js'],cur:'shopping-guide.html'},`<div class="wrap"><div class="phead">${crumbs('',[['index.html','Home'],[null,'Shopping guide']])}
+w('shopping-guide.html',page({title:'Singapore Budget Shopping Guide: 108 ValuDollar Shops',desc:"Save money in Singapore: why convenience stores cost more for basics, where to shop instead, and a map of all 108 Valu$ shops.",file:'shopping-guide.html',ld:[bc([['','Hostel Connect'],['shopping-guide.html','Shopping guide']]),{"@context": "https://schema.org", "@type": "Article", "headline": "Singapore Budget Shopping Guide: 108 ValuDollar Shops", "description": "How travellers can save money on everyday basics in Singapore, with a map and directory of all 108 ValuDollar (Valu$) shops.", "mainEntityOfPage": "https://hostelconnect.org/shopping-guide.html", "inLanguage": "en", "author": {"@type": "Organization", "name": "Hostel Connect", "url": "https://hostelconnect.org/"}, "publisher": {"@type": "Organization", "name": "Hostel Connect", "url": "https://hostelconnect.org/"}},{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is 7-Eleven expensive for travellers in Singapore?", "acceptedAnswer": {"@type": "Answer", "text": "Convenience stores such as 7-Eleven and Cheers charge for convenience: they are on almost every corner and open long hours. For everyday basics like bottled water, drinks, snacks, toiletries, chargers and umbrellas, discount shops and supermarkets usually charge noticeably less, so buying there instead of at a convenience store saves money over a trip."}}, {"@type": "Question", "name": "What is ValuDollar (Valu$)?", "acceptedAnswer": {"@type": "Answer", "text": "Valu$ is a Singapore discount chain selling snacks, bottled drinks, instant noodles, toiletries, laundry detergent and travel basics, often for much less than convenience stores. This guide maps all 108 Valu$ shops in Singapore."}}, {"@type": "Question", "name": "Where else can I shop cheaply in Singapore?", "acceptedAnswer": {"@type": "Answer", "text": "Local supermarkets such as FairPrice, Sheng Siong and Giant are good for groceries, fruit, bread, drinks and multipacks. Mustafa Centre in Little India is open 24 hours and sells toiletries, adapters, luggage, snacks and souvenirs. Daiso and Don Don Donki are useful for travel-sized essentials, ponchos and adapters, and Don Don Donki often discounts bentos late in the evening."}}, {"@type": "Question", "name": "How can I eat cheaply in Singapore?", "acceptedAnswer": {"@type": "Answer", "text": "Hawker centres serve filling local meals for a few dollars, which is usually much cheaper than restaurants or convenience-store food."}}, {"@type": "Question", "name": "Is tap water safe to drink in Singapore?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Singapore's tap water is safe to drink straight from the tap, so you can refill a bottle instead of buying bottled water."}}]}],page:{name:'shopping',app:true},scripts:['valudollar-data.js','shopping.js'],cur:'shopping-guide.html'},`<div class="wrap"><div class="phead">${crumbs('',[['/', 'Home'],[null,'Shopping guide']])}
 <span class="chip">🇸🇬 Singapore · money-saving guide</span>
 <h1 style="margin-top:10px">Singapore Money-Saving Shopping Guide</h1>
 <p class="lead">How to save money on everyday basics in Singapore. Convenience stores like 7-Eleven and Cheers are handy, but they charge for that convenience. Here is where to shop instead, plus a map of all 108 Valu$ shops.</p>
@@ -282,7 +344,36 @@ w('404.html',page({title:'Page not found | Hostel Connect',desc:'Page not found.
 const urls=['','explore.html','shopping-guide.html','stories.html','guidelines.html','privacy.html','terms.html'].concat(HC.hostels.map(h=>'h/'+h.slug+'.html'));
 const today=new Date().toISOString().slice(0,10);
 w('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u=>`<url><loc>${BASE}${u}</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>${u===''?'1.0':'0.7'}</priority></url>`).join('\n')}\n</urlset>\n`);
-w('robots.txt',`User-agent: *\nAllow: /\n\nSitemap: ${BASE}sitemap.xml\n`);
+w('robots.txt',`# Hostel Connect: all search and AI crawlers are welcome on public pages.
+User-agent: *
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: ${BASE}sitemap.xml
+`);
 w('llms.txt',`# Hostel Connect
 
 > Hostel Connect is a social network for travellers staying in hostels. Travellers browse hostels on an interactive map, read and share traveller stories, and suggest meetup ideas. It is NOT a booking platform and does not take payments. Launching in Singapore first, with a global vision.

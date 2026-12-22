@@ -308,8 +308,8 @@
     "body": "<p>Dengan menggunakan Hostel Connect, kamu menyetujui ketentuan berikut.</p>\n<h2>Khusus 18+</h2><p>Kamu wajib berusia minimal 18 tahun untuk membuat akun atau memposting konten.</p>\n<h2>Bukan situs pemesanan</h2><p>Hostel Connect tidak menerima pemesanan atau pembayaran dan tidak berafiliasi dengan hostel kecuali disebutkan. Periksa detail langsung dengan hostel sebelum memesan.</p>\n<h2>Konten pengguna</h2><p>Kamu tetap memiliki hak atas ulasan dan foto yang kamu unggah, dan memberi kami izin menampilkannya di situs ini. Unggah hanya foto yang kamu ambil sendiri atau berhak kamu bagikan.</p>\n<h2>Moderasi</h2><p>Postingan baru ditinjau sebelum tayang. Kami berhak menolak atau menghapus konten yang melanggar pedoman.</p>\n<h2>Pertemuan langsung</h2><p>Pertemuan dengan traveler lain di luar situs adalah tanggung jawab masing-masing. Selalu utamakan tempat umum.</p>"
   },
   "hostel": {
-    "titleTpl": "{name}, {area} | Hostel Connect",
-    "descTpl": "{name} di {area}, Singapura ({address}): alamat, MRT terdekat, peta, foto resmi & foto asli tamu, serta ulasan.",
+    "titleTpl": "{name} di {area} | Hostel Connect",
+    "descTpl": "{name} di {area}, Singapura: alamat, MRT terdekat, peta, foto, dan ulasan tamu.",
     "officialPhotos": "Foto Resmi",
     "travellerPhotos": "Foto Traveler",
     "travellerSub": "Foto asli tamu: lihat tampilan sebenarnya dari {name}.",
@@ -333,7 +333,13 @@
     "tabIdeas": "💡 Ide & meetup",
     "reviewsH": "Ulasan & Unggah Foto",
     "reviewsSub": "Ulasan asli dari traveler yang pernah menginap di {name}. Foto ulasan yang disetujui otomatis tampil di galeri Foto Traveler di atas.",
-    "loadingIdeas": "Memuat ide…"
+    "loadingIdeas": "Memuat ide…",
+    "descTplShort": "{name} di {area}: alamat, peta, foto, dan ulasan.",
+    "moreInArea": "Hostel lain di {area}",
+    "hostelsInArea": "Hostel di {area}",
+    "guideLink": "Lihat panduan hostel",
+    "travellerPhotoN": "Foto traveler {n}",
+    "starsN": "{n} dari 5 bintang"
   },
   "ui": {
     "signIn": "Masuk",
@@ -468,5 +474,19 @@
     "commentPost": "Kirim komentar",
     "commentEmpty": "Tulis pertanyaan atau komentar dulu.",
     "commentPosted": "Terima kasih! Komentarmu sudah terkirim."
+  },
+  "areas": {
+    "Chinatown": "Chinatown",
+    "Clarke Quay": "Clarke Quay",
+    "Little India": "Little India",
+    "Jalan Besar": "Jalan Besar",
+    "Lavender": "Lavender",
+    "Kampong Glam": "Kampong Glam",
+    "Bugis": "Bugis",
+    "Kallang": "Kallang",
+    "Geylang": "Geylang",
+    "Joo Chiat": "Joo Chiat",
+    "Orchard": "Orchard",
+    "Tiong Bahru": "Tiong Bahru"
   }
 }

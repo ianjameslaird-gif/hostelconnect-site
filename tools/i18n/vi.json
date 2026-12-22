@@ -308,8 +308,8 @@
     "body": "<p>Khi sử dụng Hostel Connect, bạn đồng ý với các điều khoản dưới đây.</p>\n<h2>Chỉ dành cho 18+</h2><p>Bạn phải đủ 18 tuổi để tạo tài khoản hoặc đăng nội dung.</p>\n<h2>Không phải nền tảng đặt phòng</h2><p>Hostel Connect không nhận đặt phòng hay thanh toán và không liên kết với các hostel trừ khi ghi rõ. Hãy xác nhận trực tiếp với hostel trước khi đặt.</p>\n<h2>Nội dung người dùng</h2><p>Bạn giữ quyền sở hữu với đánh giá và hình ảnh của mình và cấp quyền cho chúng tôi hiển thị trên trang. Chỉ tải lên ảnh do bạn chụp hoặc có quyền đăng.</p>\n<h2>Kiểm duyệt</h2><p>Nội dung mới được kiểm duyệt trước khi hiển thị. Chúng tôi có quyền từ chối hoặc gỡ bỏ nội dung vi phạm.</p>\n<h2>Gặp gỡ ngoài đời</h2><p>Bạn tự chịu trách nhiệm khi gặp gỡ du khách khác. Luôn chọn địa điểm công cộng.</p>"
   },
   "hostel": {
-    "titleTpl": "{name}, {area} | Hostel Connect",
-    "descTpl": "{name} tại {area}, Singapore ({address}): địa chỉ, ga MRT gần nhất, bản đồ, ảnh chính thức, ảnh thực tế từ khách và đánh giá.",
+    "titleTpl": "{name} tại {area} | Hostel Connect",
+    "descTpl": "{name} tại {area}, Singapore: địa chỉ, ga MRT gần nhất, bản đồ, ảnh và đánh giá.",
     "officialPhotos": "Ảnh Chính Thức",
     "travellerPhotos": "Ảnh Thực Tế Từ Du Khách",
     "travellerSub": "Ảnh do khách đã ở chụp: xem {name} ngoài đời thực trông như thế nào.",
@@ -333,7 +333,13 @@
     "tabIdeas": "💡 Ý tưởng & gặp gỡ",
     "reviewsH": "Đánh Giá & Tải Ảnh Lên",
     "reviewsSub": "Đánh giá thật từ du khách đã lưu trú tại {name}. Ảnh trong đánh giá được duyệt sẽ tự động hiển thị ở mục Ảnh Thực Tế Từ Du Khách phía trên.",
-    "loadingIdeas": "Đang tải ý tưởng…"
+    "loadingIdeas": "Đang tải ý tưởng…",
+    "descTplShort": "{name} tại {area}: địa chỉ, bản đồ, ảnh và đánh giá.",
+    "moreInArea": "Hostel khác tại {area}",
+    "hostelsInArea": "Hostel tại {area}",
+    "guideLink": "Xem cẩm nang hostel",
+    "travellerPhotoN": "Ảnh du khách {n}",
+    "starsN": "{n} trên 5 sao"
   },
   "ui": {
     "signIn": "Đăng nhập",
@@ -468,5 +474,19 @@
     "commentPost": "Đăng bình luận",
     "commentEmpty": "Vui lòng viết câu hỏi hoặc bình luận.",
     "commentPosted": "Cảm ơn bạn! Bình luận đã được đăng."
+  },
+  "areas": {
+    "Chinatown": "Chinatown",
+    "Clarke Quay": "Clarke Quay",
+    "Little India": "Little India",
+    "Jalan Besar": "Jalan Besar",
+    "Lavender": "Lavender",
+    "Kampong Glam": "Kampong Glam",
+    "Bugis": "Bugis",
+    "Kallang": "Kallang",
+    "Geylang": "Geylang",
+    "Joo Chiat": "Joo Chiat",
+    "Orchard": "Orchard",
+    "Tiong Bahru": "Tiong Bahru"
   }
 }

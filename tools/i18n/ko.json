@@ -309,7 +309,7 @@
   },
   "hostel": {
     "titleTpl": "{name}, {area} | Hostel Connect",
-    "descTpl": "{name} ({area}, {address}): 주소, 가까운 MRT, 지도, 공식 사진, 투숙객 실사 사진 및 실제 후기.",
+    "descTpl": "{name} ({area}, 싱가포르): 주소, 가까운 MRT, 지도, 사진 및 실제 후기.",
     "officialPhotos": "공식 사진",
     "travellerPhotos": "투숙객 실사 사진",
     "travellerSub": "실제 투숙객이 찍은 사진: {name}의 진짜 모습을 확인해 보세요.",
@@ -333,7 +333,13 @@
     "tabIdeas": "💡 모임 & 번개",
     "reviewsH": "후기 & 사진 업로드",
     "reviewsSub": "{name}에 실제 투숙한 여행자들의 후기입니다. 검토 후 게시되며, 승인된 후기 사진은 위 ‘투숙객 실사 사진’에 자동 추가됩니다.",
-    "loadingIdeas": "모임 아이디어 불러오는 중…"
+    "loadingIdeas": "모임 아이디어 불러오는 중…",
+    "descTplShort": "{name}, {area}: 주소, 지도, 사진 및 숙박 후기.",
+    "moreInArea": "{area}의 다른 호스텔",
+    "hostelsInArea": "{area} 호스텔",
+    "guideLink": "호스텔 가이드 보기",
+    "travellerPhotoN": "여행자 사진 {n}",
+    "starsN": "5점 만점에 {n}점"
   },
   "ui": {
     "signIn": "로그인",
@@ -468,5 +474,19 @@
     "commentPost": "댓글 게시",
     "commentEmpty": "질문이나 댓글을 입력해 주세요.",
     "commentPosted": "감사합니다! 댓글이 게시되었습니다."
+  },
+  "areas": {
+    "Chinatown": "차이나타운",
+    "Clarke Quay": "클라크 키",
+    "Little India": "리틀 인디아",
+    "Jalan Besar": "잘란 브사르",
+    "Lavender": "라벤더",
+    "Kampong Glam": "캄퐁 글람",
+    "Bugis": "부기스",
+    "Kallang": "칼랑",
+    "Geylang": "겔랑",
+    "Joo Chiat": "주 치앗",
+    "Orchard": "오차드",
+    "Tiong Bahru": "티옹 바루"
   }
 }
