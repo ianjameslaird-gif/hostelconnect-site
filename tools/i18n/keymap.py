@@ -205,6 +205,7 @@ K = {
  "💡 Ideas & meetups": "hostel.tabIdeas",
  "Reviews & Photo Uploads": "hostel.reviewsH",
  "Loading ideas…": "hostel.loadingIdeas",
+ "See the hostel guide": "hostel.guideLink",
  "Hostel sections": {"zh": "青旅页面栏目", "ko": "호스텔 섹션", "id": "Bagian hostel", "vi": "Các mục của hostel", "th": "ส่วนต่าง ๆ ของโฮสเทล"},
 ", data from": {"zh": "，数据来自", "ko": ", 데이터 제공:", "id": ", data dari", "vi": ", dữ liệu từ", "th": " ข้อมูลจาก"},
 }

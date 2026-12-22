@@ -15,7 +15,7 @@ const vm = require('vm');
 const SITE = path.resolve(__dirname, '..');
 const DOMAIN = 'https://hostelconnect.org';
 const GA_ID = 'G-PBX6S2HT82';
-const VER = '9';
+const VER = '10';
 const TODAY = new Date().toISOString().slice(0, 10);
 
 const LANGS = [

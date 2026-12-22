@@ -79,7 +79,18 @@ def translate(text, tr, lang, page):
     if m: return tr['hostel']['travellerSub'].format(name=m.group(1))
     m = re.fullmatch(r'Real reviews from travellers who stayed at (.+?)\. Reviews appear after a quick check, and approved review photos are added to Traveller Photos above\.', text)
     if m: return tr['hostel']['reviewsSub'].format(name=m.group(1))
+    m = re.fullmatch(r'More hostels in (.+)', text)
+    if m: return tr['hostel']['moreInArea'].format(area=area_label(m.group(1), tr, lang))
+    m = re.fullmatch(r'Hostels in (.+)', text)
+    if m: return tr['hostel']['hostelsInArea'].format(area=area_label(m.group(1), tr, lang))
+    m = re.fullmatch(r'Traveller photo (\d+)', text)
+    if m: return tr['hostel']['travellerPhotoN'].format(n=m.group(1))
+    m = re.fullmatch(r'(\d+) out of 5 stars', text)
+    if m: return tr['hostel']['starsN'].format(n=m.group(1))
     return None
+
+def area_label(area, tr, lang):
+    return (tr.get('areas') or {}).get(area, area)
 
 def in_switcher(node):
     for p in node.parents:
@@ -114,6 +125,7 @@ def localize(rel, L, tr, untranslated):
         if isinstance(node, Comment): continue
         if node.parent.name in ('script', 'style'): continue
         if in_switcher(node): continue
+        if node.find_parent('article', class_='story'): continue
         raw = str(node); t = norm(raw)
         if not t or not re.search(r'[A-Za-z]', t): continue
         # h1 split across <em>
@@ -151,6 +163,7 @@ def localize(rel, L, tr, untranslated):
             if a in el.attrs and isinstance(el[a], str):
                 t = norm(el[a])
                 if not t or not re.search('[A-Za-z]', t) or in_switcher(el): continue
+                if el.find_parent('article', class_='story'): continue
                 out = translate(t, tr, lang, rel)
                 if out is None and t.endswith(', Singapore') and ', ' in t:
                     out = t[:-len('Singapore')] + SG[lang]
@@ -163,13 +176,24 @@ def localize(rel, L, tr, untranslated):
     title = desc = None
     if is_hostel:
         h1 = s.find('h1'); name = norm(h1.get_text())
-        chip = s.select_one('main .chip'); area = norm(chip.get_text()).split(' · ')[0] if chip else SG[lang]
-        addr = ''
-        for b in s.find_all('b'):
-            if norm(b.get_text()) == tr['hostel']['address']:
-                sp = b.find_next_sibling('span'); addr = norm(sp.get_text()) if sp else ''
-        title = tr['hostel']['titleTpl'].format(name=name, area=area)
+        chip = s.select_one('main .chip'); area_en = ''
+        slug = rel.split('/')[-1][:-5]
+        h = HOSTEL_BY_SLUG.get(slug) or {}
+        area_en = h.get('area') or (norm(chip.get_text()).split(' · ')[0] if chip else '')
+        area = area_label(area_en, tr, lang)
+        addr = h.get('address') or ''
+        name_has_area = area_en and area_en.lower() in name.lower()
+        if name_has_area:
+            title = f"{name} | Hostel Connect"
+        else:
+            title = tr['hostel']['titleTpl'].format(name=name, area=area)
+            if len(title) > 65:
+                title = f"{name} | Hostel Connect"
         desc = tr['hostel']['descTpl'].format(name=name, area=area, address=addr)
+        if len(desc) > 155:
+            desc = tr['hostel'].get('descTplShort', tr['hostel']['descTpl']).format(name=name, area=area, address=addr)
+        if len(desc) > 155:
+            desc = f"{name} · {area}"
     else:
         title = tr[page_key]['title']; desc = tr[page_key]['desc']
     if s.title: s.title.string = title
@@ -247,7 +271,7 @@ def localize(rel, L, tr, untranslated):
 
     # ---- asset paths: one level deeper ----
     html = str(s)
-    html = re.sub(r'\b(href|src|srcset|poster)="(\.\./)?(assets/|favicon)', lambda m: f'{m.group(1)}="../{m.group(2) or ""}{m.group(3)}', html)
+    html = re.sub(r'\b(href|src|srcset|poster|data-lb)="(\.\./)?(assets/|favicon)', lambda m: f'{m.group(1)}="../{m.group(2) or ""}{m.group(3)}', html)
     # body attributes
     def body_fix(m):
         tag = m.group(0)
@@ -264,6 +288,14 @@ def localize(rel, L, tr, untranslated):
     s2 = re.sub(r'<!-- hc:lang-sw -->.*?<!-- /hc:lang-sw -->', lambda m: switcher(code, rel), s2, flags=re.S)
     s2 = re.sub(r'<!-- hc:foot-langs -->.*?<!-- /hc:foot-langs -->', lambda m: switcher(code, rel, True), s2, flags=re.S)
     s2 = s2.replace('{count}', str(len(HOSTELS)))
+    # Prefer language roots over index.html. Leave language-switcher links alone.
+    home = f'/{code}/'
+    def _logo_home(m):
+        return re.sub(r'href="[^"]*"', f'href="{home}"', m.group(0), count=1)
+    s2 = re.sub(r'<a\b[^>]*\bclass="logo"[^>]*>', _logo_home, s2)
+    s2 = re.sub(r'(<div class="crumbs"><a\b[^>]*\bhref=")[^"]+(")', rf'\1{home}\2', s2)
+    s2 = s2.replace('href="index.html"', f'href="{home}"')
+    s2 = s2.replace('href="../index.html"', f'href="{home}"')
     s2 = ensure_drive_snippet(s2)
     return s2
 
@@ -298,6 +330,7 @@ def skip_ok(t, rel):
     if re.search(r'\b(Road|Street|Avenue|Lane|Quay|Gate|Terrace)\b', t) and re.search(r'\d', t): return True
     if re.fullmatch(r'[a-z0-9.-]+\.(com|sg|org|net)', t): return True
     if t.startswith('Google (via') or t in ('Hostelworld',): return True
+    if t.startswith('Open photo ') or t.startswith('Photo ') and ' story' in t: return True
     if re.fullmatch(r'[A-Z0-9]{1,4}', t): return True  # initials
     # hostel names and neighbourhood names
     if t in HOSTEL_NAMES or t in AREAS: return True
@@ -339,6 +372,9 @@ _data = open(os.path.join(SITE, 'assets/js/data.js'), encoding='utf-8').read()
 HOSTEL_NAMES = set(re.findall(r'"?name"?\s*:\s*"([^"]+)"', _data))
 AREAS = set(re.findall(r'"?area"?\s*:\s*"([^"]+)"', _data))
 DESCS = set(norm(x) for x in re.findall(r'"?desc"?\s*:\s*"([^"]+)"', _data))
+_hm = re.search(r'HC\.hostels = (\[.*?\]);\nHC\.areas', _data, re.S)
+HOSTEL_LIST = json.loads(_hm.group(1)) if _hm else []
+HOSTEL_BY_SLUG = {h['slug']: h for h in HOSTEL_LIST}
 def is_desc(t):
     return t in DESCS or any(t.rstrip('…').rstrip('.') and d.startswith(t.rstrip('…').rstrip('.')[:60]) for d in DESCS if len(t) > 25)
 
