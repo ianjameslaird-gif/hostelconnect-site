@@ -11,6 +11,21 @@ sys.path.insert(0, os.path.join(HERE, 'i18n'))
 from keymap import K  # noqa
 
 DOMAIN = 'https://hostelconnect.org'
+# Exact Travelpayouts Drive snippet. BeautifulSoup rewrites attributes, so restore
+# this verbatim after serialization.
+DRIVE_SNIPPET = '''<script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
+  (function () {
+      var script = document.createElement("script");
+      script.async = 1;
+      script.setAttribute("data-cmp-ab","2");
+      script.src = 'https://tp-em.com/NjIyMzQy.js?t=622342';
+      document.head.appendChild(script);
+  })();
+</script>'''
+DRIVE_SNIPPET_RE = re.compile(
+    r'<script\b[^>]*\bnowprocket\b[^>]*>[\s\S]*?tp-em\.com/NjIyMzQy\.js\?t=622342[\s\S]*?</script>\n?',
+    re.I,
+)
 LANGS = [
   dict(code='zh', lang='zh-Hans', hreflang='zh-Hans', og='zh_CN', short='中文'),
   dict(code='ko', lang='ko', hreflang='ko', og='ko_KR', short='한국어'),
@@ -249,7 +264,27 @@ def localize(rel, L, tr, untranslated):
     s2 = re.sub(r'<!-- hc:lang-sw -->.*?<!-- /hc:lang-sw -->', lambda m: switcher(code, rel), s2, flags=re.S)
     s2 = re.sub(r'<!-- hc:foot-langs -->.*?<!-- /hc:foot-langs -->', lambda m: switcher(code, rel, True), s2, flags=re.S)
     s2 = s2.replace('{count}', str(len(HOSTELS)))
+    s2 = ensure_drive_snippet(s2)
     return s2
+
+def ensure_drive_snippet(html):
+    """Keep the Travelpayouts Drive snippet exact inside <head> after BeautifulSoup."""
+    html = DRIVE_SNIPPET_RE.sub('', html)
+    if DRIVE_SNIPPET in html:
+        return html
+    m = re.search(r'<head[^>]*>', html, flags=re.I)
+    if not m:
+        raise RuntimeError('No <head> to insert Travelpayouts Drive snippet')
+    insert_at = m.end()
+    # Prefer placing it immediately after the existing Google Analytics tags.
+    ga = re.search(
+        r"gtag\('config','G-PBX6S2HT82'\);</script>",
+        html[insert_at:insert_at + 800],
+    )
+    if ga:
+        insert_at = insert_at + ga.end()
+    prefix = '' if html[insert_at:insert_at + 1] == '\n' else '\n'
+    return html[:insert_at] + prefix + DRIVE_SNIPPET + '\n' + html[insert_at:].lstrip('\n')
 
 def skip_ok(t, rel):
     """Strings that legitimately stay as they are (proper nouns, codes, numbers)."""

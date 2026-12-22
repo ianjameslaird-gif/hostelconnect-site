@@ -86,6 +86,15 @@ function footerLangBarHtml(curCode, rel) {
 
 const GA_TAG = `<script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');</script>`;
+const DRIVE_TAG = `<script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
+  (function () {
+      var script = document.createElement("script");
+      script.async = 1;
+      script.setAttribute("data-cmp-ab","2");
+      script.src = 'https://tp-em.com/NjIyMzQy.js?t=622342';
+      document.head.appendChild(script);
+  })();
+</script>`;
 
 function buildShell(L, tr, opts) {
   const {
@@ -122,6 +131,7 @@ function buildShell(L, tr, opts) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 ${GA_TAG}
+${DRIVE_TAG}
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 ${noindex ? '<meta name="robots" content="noindex,follow">\n' : ''}<link rel="canonical" href="${canonical}">
@@ -619,6 +629,14 @@ function updateEnglishPages() {
     if (!fs.existsSync(abs)) throw new Error(`Missing English page: ${rel}`);
     let html = fs.readFileSync(abs, 'utf8');
     const aroot = rel.startsWith('h/') ? '../' : '';
+
+    // Keep the Travelpayouts Drive snippet on English pages across i18n rebuilds.
+    html = html.replace(/<script\b[^>]*\bnowprocket\b[^>]*>[\s\S]*?tp-em\.com\/NjIyMzQy\.js\?t=622342[\s\S]*?<\/script>\n?/gi, '');
+    if (!html.includes(DRIVE_TAG)) {
+      const gaEnd = "gtag('config','G-PBX6S2HT82');</script>";
+      if (html.includes(gaEnd)) html = html.replace(gaEnd, gaEnd + '\n' + DRIVE_TAG);
+      else html = html.replace(/<head[^>]*>/i, m => m + '\n' + DRIVE_TAG);
+    }
 
     // Strip previous injected blocks for idempotency
     html = html.replace(/<!-- hc:hreflang -->[\s\S]*?<!-- \/hc:hreflang -->\n?/g, '');
