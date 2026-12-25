@@ -31,6 +31,8 @@ const LANGS = [
 const sandbox = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(SITE, 'assets/js/data.js'), 'utf8'), sandbox);
 const HC = sandbox.window.HC;
+const { landingFiles } = require('./landings.js');
+const LANDING_PAGES = landingFiles(HC);
 if (!HC || !Array.isArray(HC.hostels) || !HC.hostels.length) {
   throw new Error('Failed to load HC.hostels from assets/js/data.js');
 }
@@ -620,7 +622,7 @@ function updateEnglishPages() {
   const rootPages = [
     'index.html', 'explore.html', 'shopping-guide.html', 'stories.html', 'meetups.html',
     'guidelines.html', 'account.html', 'member.html', 'privacy.html', 'terms.html',
-  ];
+  ].concat(LANDING_PAGES);
   const allRel = rootPages.concat(HC.hostels.map(h => `h/${h.slug}.html`));
   let updated = 0;
 
@@ -707,6 +709,7 @@ function generateSitemap() {
     { rel: 'guidelines.html', prio: '0.5', freq: 'monthly' },
     { rel: 'privacy.html', prio: '0.3', freq: 'yearly' },
     { rel: 'terms.html', prio: '0.3', freq: 'yearly' },
+    ...LANDING_PAGES.map(rel => ({ rel, prio: '0.8', freq: 'weekly' })),
     ...HC.hostels.map(h => ({ rel: `h/${h.slug}.html`, prio: '0.8', freq: 'weekly' })),
   ];
 
@@ -747,14 +750,14 @@ function updateLlmsTxt() {
   const block = `
 ## Language Editions
 
-Hostel Connect is available in 6 languages, with full localized directories, all 59 Singapore hostel pages, and the Singapore Money-Saving Shopping Guide (Valu$ / ValuDollar):
+Hostel Connect is available in 6 languages, with full localized directories, all 59 Singapore hostel pages, neighbourhood and concert-venue landing pages, and the Singapore Money-Saving Shopping Guide (Valu$ / ValuDollar):
 
-- English (default): ${DOMAIN}/ | ${DOMAIN}/explore.html | ${DOMAIN}/shopping-guide.html
-- Simplified Chinese (简体中文, zh-Hans): ${DOMAIN}/zh/ | ${DOMAIN}/zh/explore.html | ${DOMAIN}/zh/shopping-guide.html
-- Korean (한국어, ko): ${DOMAIN}/ko/ | ${DOMAIN}/ko/explore.html | ${DOMAIN}/ko/shopping-guide.html
-- Indonesian (Bahasa Indonesia, id): ${DOMAIN}/id/ | ${DOMAIN}/id/explore.html | ${DOMAIN}/id/shopping-guide.html
-- Vietnamese (Tiếng Việt, vi): ${DOMAIN}/vi/ | ${DOMAIN}/vi/explore.html | ${DOMAIN}/vi/shopping-guide.html
-- Thai (ไทย, th): ${DOMAIN}/th/ | ${DOMAIN}/th/explore.html | ${DOMAIN}/th/shopping-guide.html
+- English (default): ${DOMAIN}/ | ${DOMAIN}/explore.html | ${DOMAIN}/singapore-hostel-areas.html | ${DOMAIN}/hostels-near-concert-venues.html | ${DOMAIN}/capsule-hostels-singapore.html | ${DOMAIN}/shopping-guide.html
+- Simplified Chinese (简体中文, zh-Hans): ${DOMAIN}/zh/ | ${DOMAIN}/zh/explore.html | ${DOMAIN}/zh/singapore-hostel-areas.html | ${DOMAIN}/zh/hostels-near-concert-venues.html | ${DOMAIN}/zh/capsule-hostels-singapore.html | ${DOMAIN}/zh/shopping-guide.html
+- Korean (한국어, ko): ${DOMAIN}/ko/ | ${DOMAIN}/ko/explore.html | ${DOMAIN}/ko/singapore-hostel-areas.html | ${DOMAIN}/ko/hostels-near-concert-venues.html | ${DOMAIN}/ko/capsule-hostels-singapore.html | ${DOMAIN}/ko/shopping-guide.html
+- Indonesian (Bahasa Indonesia, id): ${DOMAIN}/id/ | ${DOMAIN}/id/explore.html | ${DOMAIN}/id/singapore-hostel-areas.html | ${DOMAIN}/id/hostels-near-concert-venues.html | ${DOMAIN}/id/capsule-hostels-singapore.html | ${DOMAIN}/id/shopping-guide.html
+- Vietnamese (Tiếng Việt, vi): ${DOMAIN}/vi/ | ${DOMAIN}/vi/explore.html | ${DOMAIN}/vi/singapore-hostel-areas.html | ${DOMAIN}/vi/hostels-near-concert-venues.html | ${DOMAIN}/vi/capsule-hostels-singapore.html | ${DOMAIN}/vi/shopping-guide.html
+- Thai (ไทย, th): ${DOMAIN}/th/ | ${DOMAIN}/th/explore.html | ${DOMAIN}/th/singapore-hostel-areas.html | ${DOMAIN}/th/hostels-near-concert-venues.html | ${DOMAIN}/th/capsule-hostels-singapore.html | ${DOMAIN}/th/shopping-guide.html
 `;
   fs.writeFileSync(p, txt.trimEnd() + '\n' + block, 'utf8');
   console.log('Updated llms.txt with all 6 language editions');

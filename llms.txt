@@ -14,6 +14,26 @@
 ## Pages
 - [Home](https://hostelconnect.org/): what Hostel Connect is, how it works, FAQ
 - [The Ultimate Hostel Guide](https://hostelconnect.org/explore.html): hostels by country, city and area with a map
+- [Hostels by area in Singapore](https://hostelconnect.org/singapore-hostel-areas.html): neighbourhood pages for every area used in the guide
+- [Hostels in Chinatown](https://hostelconnect.org/hostels-in-chinatown.html): 15 listings, area note and MRT stations named on those listings
+- [Hostels in Clarke Quay](https://hostelconnect.org/hostels-in-clarke-quay.html): 10 listings, area note and MRT stations named on those listings
+- [Hostels in Little India](https://hostelconnect.org/hostels-in-little-india.html): 4 listings, area note and MRT stations named on those listings
+- [Hostels in Jalan Besar](https://hostelconnect.org/hostels-in-jalan-besar.html): 4 listings, area note and MRT stations named on those listings
+- [Hostels in Lavender](https://hostelconnect.org/hostels-in-lavender.html): 10 listings, area note and MRT stations named on those listings
+- [Hostels in Kampong Glam](https://hostelconnect.org/hostels-in-kampong-glam.html): 7 listings, area note and MRT stations named on those listings
+- [Hostels in Bugis](https://hostelconnect.org/hostels-in-bugis.html): 3 listings, area note and MRT stations named on those listings
+- [Hostels in Kallang](https://hostelconnect.org/hostels-in-kallang.html): 1 listings, area note and MRT stations named on those listings
+- [Hostels in Geylang](https://hostelconnect.org/hostels-in-geylang.html): 2 listings, area note and MRT stations named on those listings
+- [Hostels in Joo Chiat](https://hostelconnect.org/hostels-in-joo-chiat.html): 1 listings, area note and MRT stations named on those listings
+- [Hostels in Orchard](https://hostelconnect.org/hostels-in-orchard.html): 1 listings, area note and MRT stations named on those listings
+- [Hostels in Tiong Bahru](https://hostelconnect.org/hostels-in-tiong-bahru.html): 1 listings, area note and MRT stations named on those listings
+- [Hostels near Singapore concert venues](https://hostelconnect.org/hostels-near-concert-venues.html): evergreen pages for staying near major concert venues
+- [Hostels near National Stadium](https://hostelconnect.org/hostels-near-national-stadium.html): closest listed hostels and MRT access to The Kallang
+- [Hostels near Singapore Indoor Stadium](https://hostelconnect.org/hostels-near-singapore-indoor-stadium.html): closest listed hostels and MRT access
+- [Hostels near Esplanade](https://hostelconnect.org/hostels-near-esplanade.html): closest listed hostels and MRT access
+- [Hostels near Star Theatre](https://hostelconnect.org/hostels-near-star-theatre.html): closest listed hostels and MRT access
+- [Hostels near Singapore EXPO](https://hostelconnect.org/hostels-near-singapore-expo.html): closest listed hostels and MRT access
+- [Capsule hostels in Singapore](https://hostelconnect.org/capsule-hostels-singapore.html): capsule and pod listings from the guide, grouped by area
 - [Singapore Money-Saving Shopping Guide](https://hostelconnect.org/shopping-guide.html): how to save money on everyday basics in Singapore, where to shop instead of convenience stores, and a map and directory of all 108 ValuDollar (Valu$) shops
 - [Traveller stories](https://hostelconnect.org/stories.html): real hostel experiences
 - [Privacy Policy](https://hostelconnect.org/privacy.html)
@@ -47,11 +67,11 @@ Not yet. The plan is global. Singapore comes first, followed by other major back
 
 ## Language Editions
 
-Hostel Connect is available in 6 languages, with full localized directories, all 59 Singapore hostel pages, and the Singapore Money-Saving Shopping Guide (Valu$ / ValuDollar):
+Hostel Connect is available in 6 languages, with full localized directories, all 59 Singapore hostel pages, neighbourhood and concert-venue landing pages, and the Singapore Money-Saving Shopping Guide (Valu$ / ValuDollar):
 
-- English (default): https://hostelconnect.org/ | https://hostelconnect.org/explore.html | https://hostelconnect.org/shopping-guide.html
-- Simplified Chinese (简体中文, zh-Hans): https://hostelconnect.org/zh/ | https://hostelconnect.org/zh/explore.html | https://hostelconnect.org/zh/shopping-guide.html
-- Korean (한국어, ko): https://hostelconnect.org/ko/ | https://hostelconnect.org/ko/explore.html | https://hostelconnect.org/ko/shopping-guide.html
-- Indonesian (Bahasa Indonesia, id): https://hostelconnect.org/id/ | https://hostelconnect.org/id/explore.html | https://hostelconnect.org/id/shopping-guide.html
-- Vietnamese (Tiếng Việt, vi): https://hostelconnect.org/vi/ | https://hostelconnect.org/vi/explore.html | https://hostelconnect.org/vi/shopping-guide.html
-- Thai (ไทย, th): https://hostelconnect.org/th/ | https://hostelconnect.org/th/explore.html | https://hostelconnect.org/th/shopping-guide.html
+- English (default): https://hostelconnect.org/ | https://hostelconnect.org/explore.html | https://hostelconnect.org/singapore-hostel-areas.html | https://hostelconnect.org/hostels-near-concert-venues.html | https://hostelconnect.org/capsule-hostels-singapore.html | https://hostelconnect.org/shopping-guide.html
+- Simplified Chinese (简体中文, zh-Hans): https://hostelconnect.org/zh/ | https://hostelconnect.org/zh/explore.html | https://hostelconnect.org/zh/singapore-hostel-areas.html | https://hostelconnect.org/zh/hostels-near-concert-venues.html | https://hostelconnect.org/zh/capsule-hostels-singapore.html | https://hostelconnect.org/zh/shopping-guide.html
+- Korean (한국어, ko): https://hostelconnect.org/ko/ | https://hostelconnect.org/ko/explore.html | https://hostelconnect.org/ko/singapore-hostel-areas.html | https://hostelconnect.org/ko/hostels-near-concert-venues.html | https://hostelconnect.org/ko/capsule-hostels-singapore.html | https://hostelconnect.org/ko/shopping-guide.html
+- Indonesian (Bahasa Indonesia, id): https://hostelconnect.org/id/ | https://hostelconnect.org/id/explore.html | https://hostelconnect.org/id/singapore-hostel-areas.html | https://hostelconnect.org/id/hostels-near-concert-venues.html | https://hostelconnect.org/id/capsule-hostels-singapore.html | https://hostelconnect.org/id/shopping-guide.html
+- Vietnamese (Tiếng Việt, vi): https://hostelconnect.org/vi/ | https://hostelconnect.org/vi/explore.html | https://hostelconnect.org/vi/singapore-hostel-areas.html | https://hostelconnect.org/vi/hostels-near-concert-venues.html | https://hostelconnect.org/vi/capsule-hostels-singapore.html | https://hostelconnect.org/vi/shopping-guide.html
+- Thai (ไทย, th): https://hostelconnect.org/th/ | https://hostelconnect.org/th/explore.html | https://hostelconnect.org/th/singapore-hostel-areas.html | https://hostelconnect.org/th/hostels-near-concert-venues.html | https://hostelconnect.org/th/capsule-hostels-singapore.html | https://hostelconnect.org/th/shopping-guide.html

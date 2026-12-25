@@ -206,6 +206,10 @@ K = {
  "Reviews & Photo Uploads": "hostel.reviewsH",
  "Loading ideas…": "hostel.loadingIdeas",
  "See the hostel guide": "hostel.guideLink",
+ "Hostels by area": {"zh": "按街区查找青旅", "ko": "지역별 호스텔", "id": "Hostel menurut area", "vi": "Hostel theo khu vực", "th": "โฮสเทลตามย่าน"},
+ "Hostels near concert venues": {"zh": "演唱会场馆附近的青旅", "ko": "콘서트 공연장 근처 호스텔", "id": "Hostel dekat venue konser", "vi": "Hostel gần địa điểm hòa nhạc", "th": "โฮสเทลใกล้สถานที่จัดคอนเสิร์ต"},
+ "Capsule hostels": {"zh": "胶囊青旅", "ko": "캡슐 호스텔", "id": "Hostel kapsul", "vi": "Hostel capsule", "th": "โฮสเทลแคปซูล"},
+ "Browse hostels by area, capsule stays, or venues used by concert travellers.": {"zh": "可按街区、胶囊住宿，或演唱会旅客常用场馆来浏览青旅。", "ko": "지역, 캡슐 숙소, 콘서트 여행자가 찾는 공연장 기준으로 호스텔을 살펴보세요.", "id": "Jelajahi hostel menurut area, kapsul, atau venue yang dipakai pelancong konser.", "vi": "Xem hostel theo khu vực, chỗ ở capsule, hoặc địa điểm mà khách đi hòa nhạc thường dùng.", "th": "เลือกดูโฮสเทลตามย่าน ที่พักแคปซูล หรือสถานที่ที่นักเดินทางมาดูคอนเสิร์ตใช้"},
  "Hostel sections": {"zh": "青旅页面栏目", "ko": "호스텔 섹션", "id": "Bagian hostel", "vi": "Các mục của hostel", "th": "ส่วนต่าง ๆ ของโฮสเทล"},
 ", data from": {"zh": "，数据来自", "ko": ", 데이터 제공:", "id": ", data dari", "vi": ", dữ liệu từ", "th": " ข้อมูลจาก"},
 }
