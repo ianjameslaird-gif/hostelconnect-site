@@ -1,6 +1,8 @@
 // Crawlable area, concert-venue and capsule landing pages for Hostel Connect.
 'use strict';
 
+const { tripEssentials } = require('./trip-essentials.js');
+
 const AREA_FILE = area => 'hostels-in-' + String(area).toLowerCase().replace(/\s+/g, '-') + '.html';
 const HUB_AREAS = 'singapore-hostel-areas.html';
 const HUB_VENUES = 'hostels-near-concert-venues.html';
@@ -162,7 +164,7 @@ function buildLandings(ctx) {
 <div class="row" style="gap:8px"><a class="btn sun" href="explore.html">Open the hostel guide</a><a class="btn ghost" href="${CAPSULE_FILE}">Capsule hostels</a><a class="btn ghost" href="${HUB_VENUES}">Concert venues</a></div></div>
 <section class="sg-guide"><div class="grid g2">${hubAreaCards}</div>
 ${notBooking()}
-<p class="dir-foot"><a href="${HUB_VENUES}">Hostels near concert venues</a> · <a href="${CAPSULE_FILE}">Capsule hostels</a></p></section></div>`));
+<p class="dir-foot"><a href="${HUB_VENUES}">Hostels near concert venues</a> · <a href="${CAPSULE_FILE}">Capsule hostels</a></p></section></div>${tripEssentials()}`));
   files.push(HUB_AREAS);
 
   areas.forEach(area => {
@@ -196,7 +198,7 @@ ${notBooking()}
 <div class="grid g2">${cards}</div>
 ${notBooking()}
 <h2>Other areas</h2><div class="row" style="gap:8px">${areaLinks(HC, esc, area)}</div>
-<p class="dir-foot"><a href="${HUB_VENUES}">Hostels near concert venues</a> · <a href="${CAPSULE_FILE}">Capsule hostels</a></p></section></div>`));
+<p class="dir-foot"><a href="${HUB_VENUES}">Hostels near concert venues</a> · <a href="${CAPSULE_FILE}">Capsule hostels</a></p></section></div>${tripEssentials()}`));
     files.push(file);
   });
 
@@ -219,7 +221,7 @@ ${notBooking()}
 <p>No concert dates, ticket prices, artist names or reviews are listed here. Check the venue for the event you are attending.</p>
 <div class="row" style="gap:8px"><a class="btn sun" href="explore.html">Open the hostel guide</a><a class="btn ghost" href="${HUB_AREAS}">Hostels by area</a></div></div>
 <section class="sg-guide"><div class="grid g2">${venueCards}</div>
-${notBooking()}</section></div>`));
+${notBooking()}</section></div>${tripEssentials()}`));
   files.push(HUB_VENUES);
 
   VENUES.forEach(v => {
@@ -265,7 +267,7 @@ ${notBooking()}</section></div>`));
 <div class="grid g2">${cards}</div>
 ${unmappedHtml}
 ${notBooking()}
-<p class="dir-foot"><a href="${HUB_AREAS}">Hostels by area</a> · <a href="explore.html">Hostel guide</a></p></section></div>`));
+<p class="dir-foot"><a href="${HUB_AREAS}">Hostels by area</a> · <a href="explore.html">Hostel guide</a></p></section></div>${tripEssentials()}`));
     files.push(v.file);
   });
 
@@ -294,7 +296,7 @@ ${notBooking()}
 <p>${capsules.length} of ${HC.hostels.length} Singapore listings match that wording. Some mix pods with dorms or private rooms. Check each hostel page for the listing details already published on this site.</p>
 <div class="row" style="gap:8px"><a class="btn sun" href="explore.html">Open the hostel guide</a><a class="btn ghost" href="${HUB_AREAS}">Hostels by area</a></div></div>
 <section class="sg-guide">${capsuleByArea}
-${notBooking()}</section></div>`));
+${notBooking()}</section></div>${tripEssentials()}`));
   files.push(CAPSULE_FILE);
 
   return { files, venues: VENUES, AREA_FILE, HUB_AREAS, HUB_VENUES, CAPSULE_FILE };

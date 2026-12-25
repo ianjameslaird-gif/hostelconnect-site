@@ -488,5 +488,15 @@
     "Joo Chiat": "Joo Chiat",
     "Orchard": "Orchard",
     "Tiong Bahru": "Tiong Bahru"
+  },
+  "trip": {
+    "eyebrow": "Tiện ích chuyến đi",
+    "heading": "Lên kế hoạch cho chuyến đi Singapore",
+    "intro": "Tour, vé máy bay và dịch vụ đưa đón sân bay từ các đối tác của chúng tôi. Hostel Connect không nhận đặt chỗ.",
+    "klook": "Tour và điểm tham quan Singapore",
+    "kiwi": "Chuyến bay đến Singapore",
+    "welcome": "Đón tại sân bay Changi",
+    "kiwitaxi": "Đưa đón sân bay và nội thành",
+    "disclosure": "Liên kết đối tác: chúng tôi có thể nhận một khoản hoa hồng nhỏ mà bạn không phải trả thêm phí."
   }
 }

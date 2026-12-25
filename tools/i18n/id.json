@@ -488,5 +488,15 @@
     "Joo Chiat": "Joo Chiat",
     "Orchard": "Orchard",
     "Tiong Bahru": "Tiong Bahru"
+  },
+  "trip": {
+    "eyebrow": "Perlengkapan perjalanan",
+    "heading": "Rencanakan perjalanan Anda ke Singapura",
+    "intro": "Tur, penerbangan, dan antar-jemput bandara dari mitra kami. Hostel Connect tidak menerima pemesanan.",
+    "klook": "Tur & atraksi Singapura",
+    "kiwi": "Penerbangan ke Singapura",
+    "welcome": "Penjemputan di Bandara Changi",
+    "kiwitaxi": "Antar-jemput bandara & kota",
+    "disclosure": "Tautan mitra: kami mungkin mendapat komisi kecil tanpa biaya tambahan bagi Anda."
   }
 }

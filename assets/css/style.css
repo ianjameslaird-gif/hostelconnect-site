@@ -310,3 +310,15 @@ textarea{min-height:90px;resize:vertical}.field{margin-bottom:14px}.hint{font-si
 .scm-form textarea{width:100%;resize:vertical}
 .scm-signin{margin:6px 0 0}
 .scm-signin a{font-weight:700}
+/* Plan your Singapore trip: partner links */
+.trip-ess{padding-top:28px}
+.trip-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:22px}
+.trip-card{display:flex;align-items:center;gap:14px;padding:14px 16px;text-decoration:none;color:var(--ink);min-width:0}
+.trip-card .icon-blob{flex:none;margin-bottom:0;width:48px;height:48px;font-size:1.45rem}
+.trip-txt{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.trip-txt b{font-size:1.05rem}
+.trip-arrow{flex:none;font-weight:800;font-size:1.2rem;color:var(--violet)}
+.trip-card:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.trip-card:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+.trip-disc{margin:16px 0 0}
+@media(max-width:520px){.trip-grid{grid-template-columns:1fr;gap:12px}}

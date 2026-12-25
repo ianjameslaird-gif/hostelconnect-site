@@ -488,5 +488,15 @@
     "Joo Chiat": "如切",
     "Orchard": "乌节",
     "Tiong Bahru": "中峇鲁"
+  },
+  "trip": {
+    "eyebrow": "旅行必备",
+    "heading": "规划你的新加坡之旅",
+    "intro": "通过我们的合作伙伴预订旅游项目、机票和机场接送。Hostel Connect 不提供预订服务。",
+    "klook": "新加坡旅游与景点",
+    "kiwi": "飞往新加坡的航班",
+    "welcome": "樟宜机场接机",
+    "kiwitaxi": "机场及市内接送",
+    "disclosure": "合作伙伴链接：我们可能会获得少量佣金，您无需支付额外费用。"
   }
 }

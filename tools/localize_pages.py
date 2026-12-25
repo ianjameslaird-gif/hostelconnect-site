@@ -515,7 +515,7 @@ def ensure_drive_snippet(html):
 def skip_ok(t, rel):
     """Strings that legitimately stay as they are (proper nouns, codes, numbers)."""
     if t in ('Hostel Connect', 'English', 'Bahasa Indonesia', 'Tiếng Việt', 'Trip.com', 'OpenFreeMap', 'OpenMapTiles', 'OpenStreetMap',
-             'Supabase', 'GitHub Pages', 'Google Analytics', 'summary_large_image', 'EN', 'ID', 'VI'):
+             'Klook', 'Kiwi.com', 'Welcome Pickups', 'Kiwitaxi', 'Supabase', 'GitHub Pages', 'Google Analytics', 'summary_large_image', 'EN', 'ID', 'VI'):
         return True
     if re.fullmatch(r'[\d\W_]+', t): return True
     if t.startswith('http') or t.startswith('#') or re.fullmatch(r'[\d.]+', t): return True

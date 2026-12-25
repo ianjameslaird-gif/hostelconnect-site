@@ -212,10 +212,21 @@ K = {
  "Browse hostels by area, capsule stays, or venues used by concert travellers.": {"zh": "可按街区、胶囊住宿，或演唱会旅客常用场馆来浏览青旅。", "ko": "지역, 캡슐 숙소, 콘서트 여행자가 찾는 공연장 기준으로 호스텔을 살펴보세요.", "id": "Jelajahi hostel menurut area, kapsul, atau venue yang dipakai pelancong konser.", "vi": "Xem hostel theo khu vực, chỗ ở capsule, hoặc địa điểm mà khách đi hòa nhạc thường dùng.", "th": "เลือกดูโฮสเทลตามย่าน ที่พักแคปซูล หรือสถานที่ที่นักเดินทางมาดูคอนเสิร์ตใช้"},
  "Hostel sections": {"zh": "青旅页面栏目", "ko": "호스텔 섹션", "id": "Bagian hostel", "vi": "Các mục của hostel", "th": "ส่วนต่าง ๆ ของโฮสเทล"},
 ", data from": {"zh": "，数据来自", "ko": ", 데이터 제공:", "id": ", data dari", "vi": ", dữ liệu từ", "th": " ข้อมูลจาก"},
+ # ---- Plan your Singapore trip (partner links) ----
+ "Trip essentials": "trip.eyebrow",
+ "Plan your Singapore trip": "trip.heading",
+ "Tours, flights and airport transfers from our partners. Hostel Connect does not take bookings.": "trip.intro",
+ "Singapore tours & attractions": "trip.klook",
+ "Flights to Singapore": "trip.kiwi",
+ "Changi Airport pickup": "trip.welcome",
+ "Airport & city transfers": "trip.kiwitaxi",
+ "Partner links: we may earn a small commission at no extra cost to you.": "trip.disclosure",
+
 }
 
 # NOTE: some English strings appear in several roles ("Community guidelines" nav vs
 # safe button, "Traveller stories" nav vs feature card). Context overrides below.
 CTX = {
  # (page, parent selector hint) -> handled in code by element context
+
 }

@@ -488,5 +488,15 @@
     "Joo Chiat": "주 치앗",
     "Orchard": "오차드",
     "Tiong Bahru": "티옹 바루"
+  },
+  "trip": {
+    "eyebrow": "여행 준비",
+    "heading": "싱가포르 여행 계획하기",
+    "intro": "파트너사의 투어, 항공편, 공항 이동 서비스를 확인하세요. Hostel Connect는 예약을 받지 않습니다.",
+    "klook": "싱가포르 투어 및 관광",
+    "kiwi": "싱가포르행 항공편",
+    "welcome": "창이 공항 픽업",
+    "kiwitaxi": "공항 및 시내 이동",
+    "disclosure": "파트너 링크: 추가 비용 없이 소정의 수수료를 받을 수 있습니다."
   }
 }

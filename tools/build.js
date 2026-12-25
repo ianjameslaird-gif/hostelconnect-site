@@ -2,7 +2,8 @@
 const fs=require('fs'),path=require('path');
 const HC=require('../assets/js/data.js');
 const {buildLandings, AREA_FILE, HUB_AREAS, HUB_VENUES, CAPSULE_FILE}=require('./landings.js');
-const BASE=HC.base, V='10';
+const {tripEssentials}=require('./trip-essentials.js');
+const BASE=HC.base, V='11';
 const root=path.join(__dirname,'..');
 const w=(f,c)=>{const p=path.join(root,f);fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,c)};
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -161,7 +162,7 @@ const landing=`
 <section id="join" class="band"><div class="wrap" style="max-width:640px;text-align:center"><span class="eyebrow" style="color:var(--sun)">Join</span><h2>Join the crew</h2><p class="muted">Create a free account with Google or your email, then pick a username. share your hostel story or suggest an idea.</p>
 <div class="row" style="justify-content:center"><button class="btn sun" type="button" data-auth="up">Join free</button><button class="btn ghost" type="button" data-auth="in">Sign in</button></div></div></section>
 
-<section><div class="wrap" style="max-width:820px"><span class="eyebrow">FAQ</span><h2>Questions, answered</h2>${HC.faq.map(([q,a])=>`<details class="faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></section>`;
+<section><div class="wrap" style="max-width:820px"><span class="eyebrow">FAQ</span><h2>Questions, answered</h2>${HC.faq.map(([q,a])=>`<details class="faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></section>${tripEssentials()}`;
 
 w('index.html',page({title:'Hostel Connect: Meet People in Your Hostel (Singapore)',desc:'A hostel guide and community for travellers. Find Singapore hostels on a map, read traveller stories and suggest meetups. Not a booking site.',file:'',ld:[orgLd,siteLd,faqLd],page:{name:'landing',app:false},cur:''},landing));
 
@@ -236,7 +237,7 @@ HC.hostels.forEach(h=>{
 <div class="panel" id="tab-stories"><h2 class="photo-h" id="reviews">Reviews &amp; Photo Uploads</h2><p class="muted">Real reviews from travellers who stayed at ${esc(h.name)}. Reviews appear after a quick check, and approved review photos are added to Traveller Photos above.</p><div id="hc-stories" class="stack">${staticStories}</div><div id="hc-story-form" style="margin-top:16px"></div></div>
 <div class="panel" id="tab-ideas" hidden><div class="grid g2" id="ideas-list"><p class="muted">Loading ideas…</p></div></div>
 ${nearbyHtml}
-</div>`));
+</div>${tripEssentials()}`));
 });
 
 /* ---------- meetups ---------- */
